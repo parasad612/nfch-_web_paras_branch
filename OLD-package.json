@@ -1,0 +1,60 @@
+{
+  "name": "foundation-sites-template",
+  "version": "1.0.0",
+  "description": "Foundation Projekt Sites project.",
+  "main": "gulpfile.js",
+  "scripts": {
+    "start": "gulp",
+    "build": "gulp build --production"
+  },
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "foundation-sites": "^6.7.5",
+    "jquery": "^3.7.0",
+    "lax.js": "^2.0.3",
+    "motion-ui": "^2.0.3",
+    "slick-carousel": "^1.8.1",
+    "what-input": "^5.2.10"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.1.2",
+    "@babel/preset-env": "^7.1.0",
+    "@babel/register": "^7.9.0",
+    "autoprefixer": "^9.1.5",
+    "babel-loader": "^8.0.4",
+    "browser-sync": "^2.27.10",
+    "gulp": "^4.0.0",
+    "gulp-babel": "^8.0.0",
+    "gulp-clean-css": "^3.3.1",
+    "gulp-cli": "^2.0.1",
+    "gulp-concat": "^2.5.2",
+    "gulp-extname": "^0.2.0",
+    "gulp-if": "^2.0.0",
+    "gulp-load-plugins": "^1.1.0",
+    "gulp-minify-css": "^1.2.4",
+    "gulp-postcss": "^8.0.0",
+    "gulp-sass": "^5.1.0",
+    "gulp-sourcemaps": "^2.6.4",
+    "gulp-terser": "^1.2.0",
+    "js-yaml": "^3.13.1",
+    "panini": "^1.7.2",
+    "rimraf": "^2.4.3",
+    "sass": "^1.54.5",
+    "style-sherpa": "^1.0.0",
+    "uncss": "^0.17.3",
+    "vinyl-named": "^1.1.0",
+    "webpack": "^4.42.1",
+    "webpack-stream": "^5.1.1",
+    "yargs": "^12.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zurb/foundation-zurb-template.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zurb/foundation-sites/issues",
+    "email": "foundation@zurb.com"
+  },
+  "private": true
+}
