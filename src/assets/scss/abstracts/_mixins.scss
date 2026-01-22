@@ -1,0 +1,83 @@
+@mixin respond($breakpoint) {
+ /* @if $breakpoint == phone {
+    @media only screen and (max-width: 37.5em) { @content };    //600px
+  }
+  @if $breakpoint == tab-port {
+    @media only screen and (max-width: 56.25em) { @content };     //900px
+  }
+  @if $breakpoint == tab-land {
+    @media only screen and (max-width: 75em) { @content };    //1200px
+  }
+  @if $breakpoint == big-desktop {
+    @media only screen and (min-width: 112.5em) { @content };    //1800
+  } */
+  @if $breakpoint == ipad-pro {
+    @media only screen and (min-width: 781px) and (max-width: 1169px) { @content };    //1800
+  }
+}
+
+@mixin foundation-prototype-spacing-between {
+  @for $spacer from 0 through $prototype-spacers-count {
+
+    @each $prop in (margin, padding) {
+      // All Sides
+      .#{$prop}-#{$spacer}5 {
+        @if ($prop == margin) {
+          margin: ($spacer + 0.5) * $global-margin !important;
+        }
+        @else if ($prop == padding) {
+          padding: ($spacer + 0.5) * $global-padding !important;
+        }
+      }
+
+      @each $dir in (top, right, bottom, left, horizontal, vertical) {
+        // Top Side
+        .#{$prop}-#{$dir}-#{$spacer}5 {
+          @if ($prop == margin) {
+            @include margin-direction($dir, ($spacer + 0.5));
+          }
+          @else if ($prop == padding) {
+            @include padding-direction($dir, ($spacer + 0.5));
+          }
+        }
+      }
+    }
+  }
+
+  @if ($prototype-spacing-breakpoints) {
+    @for $spacer from 0 through $prototype-spacers-count {
+      // Loop through Responsive Breakpoints
+      @each $size in $breakpoint-classes {
+        @include breakpoint($size) {
+          @if $size != $-zf-zero-breakpoint {
+            .#{$size} {
+              @each $prop in (margin, padding) {
+                // All Sides
+                &-#{$prop}-#{$spacer}5 {
+                  @if ($prop == margin) {
+                    margin: ($spacer + 0.5) * $global-margin !important;
+                  }
+                  @else if ($prop == padding) {
+                    padding: ($spacer + 0.5) * $global-padding !important;
+                  }
+                }
+
+                @each $dir in (top, right, bottom, left, horizontal, vertical) {
+                  // Top Side
+                  &-#{$prop}-#{$dir}-#{$spacer}5 {
+                    @if ($prop == margin) {
+                      @include margin-direction($dir, ($spacer + 0.5));
+                    }
+                    @else if ($prop == padding) {
+                      @include padding-direction($dir, ($spacer + 0.5));
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

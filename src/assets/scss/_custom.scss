@@ -1,0 +1,36 @@
+@import "abstracts/functions";
+@import "abstracts/mixins";
+@import "abstracts/variables";
+@import "layouts/main";
+@import "layouts/header";
+@import "layouts/headerRedesign";
+@import "layouts/footer";
+@import "layouts/footerRedesign";
+
+@import "global/resusable";
+@import "global/typography";
+
+//@include foundation-xy-grid-classes;
+@include foundation-prototype-spacing-between;
+
+/* Overwrite Slick theme */
+@if $slick-font-family == "slick" {
+  @font-face {
+    font-family: "slick";
+    src: slick-font-url("slick.woff") format("woff"), slick-font-url("slick.svg#slick") format("svg");
+    font-weight: normal;
+    font-style: normal;
+  }
+}
+/* Slider */
+.slick-list {
+  .slick-loading & {
+    background: #fff center center no-repeat;
+  }
+}
+
+
+
+
+
+

@@ -1,0 +1,481 @@
+<script>
+  /*  window.onscroll = function(e) {
+        if (screen.width >= 1170) {
+            var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+            var header = document.querySelector('#responsive-topBar');
+            scrollY <= this.lastScroll
+                ? header.style.visibility = 'visible'
+                : header.style.visibility = 'hidden';
+            scrollY <= this.lastScroll
+                ? header.style.position = 'fixed'
+                : header.style.position = 'absolute';
+            if (document.body.scrollTop >= 200 || document.documentElement.scrollTop >= 200) {
+                header.classList.add("nav-colored");
+                header.classList.remove("nav-transparent");
+            } else {
+                header.classList.add("nav-transparent");
+                header.classList.remove("nav-colored");
+            }
+            this.lastScroll = scrollY;
+        }
+    } */
+    function frnOpenSearch() {
+        console.log('inside hi');
+        var element = document.getElementById("responsive-topBar");
+        var element1 = document.getElementsByClassName("search-container");
+        var element2 = document.getElementById("header");
+        element.classList.toggle("search-open");
+        element2.classList.toggle("searchBar-open");
+        var frnimgIcon = document.getElementById('imgSearch');
+        var frnimgIconSmall = document.getElementById('imgSearchMobileTable');
+        if (frnimgIcon.src.indexOf('search1.svg')!=-1 || frnimgIconSmall.src.indexOf('search1.svg')!=-1) {
+            frnimgIcon.src  = '{{root}}assets/img/close.svg';
+            frnimgIcon.style.width="16px";
+            frnimgIconSmall.src  = '{{root}}assets/img/close.svg';
+            frnimgIconSmall.style.width="16px";
+        }
+        else if (frnimgIcon.src.indexOf('close.svg')!=-1 || frnimgIconSmall.src.indexOf('close.svg')!=-1) {
+            frnimgIcon.src = '{{root}}assets/img/search1.svg';
+            frnimgIcon.style.width="20px";
+            frnimgIconSmall.src = '{{root}}assets/img/search1.svg';
+            frnimgIconSmall.style.width="20px";
+        }
+        else {}
+        document.getElementById("frnMain").addEventListener("click", reload);
+    }
+    function reload() {
+        location.reload();
+        return false;
+    }
+
+    function hamburgerMenuChange() {
+        var frnimgIcons = document.getElementById('BurgerMenu');
+        if (frnimgIcons.src.indexOf('icon-burger.svg')!=-1) {
+            frnimgIcons.src  = '{{root}}assets/img/icon-burger-close.svg';
+        }
+        else if (frnimgIcons.src.indexOf('icon-burger-close.svg')!=-1) {
+            frnimgIcons.src = '{{root}}assets/img/icon-burger.svg';
+        }
+        else {
+        }
+    }
+    $(function(){
+        $("#frnKopfUnternehmen").click(function(){
+        });
+    });
+    window.onload=function(){
+        document.getElementById("frnKopfUnternehmen").addEventListener("click", demo);
+        function demo() {
+        }
+    }
+    $(function(){
+        $('.menu > li').click(function(){
+            $('.menu > li').removeClass('active');
+            $(this).addClass('active');
+        });
+    });
+
+
+
+
+</script>
+<div class="header-overlay"></div>
+<header id="header" class="grid-container topbar-sticky-shrink-header">
+    <div class="title-bar" data-responsive-toggle="responsive-topBar" data-hide-for="large">
+        <a href="//www.freenet-group.de/index.html" ><img src="{{root}}assets/img/frn-group-logo.svg" width="146" height="28" alt=""></a>
+        <!--  <button type="button" class="menu-icon" data-toggle="responsive-topBar" style="position: absolute;
+           top: 26px;
+           right: 16px;
+           width: 24px;
+           height: auto;
+           cursor: pointer;
+           z-index: 10000;
+
+           ">
+           </button> -->
+        <!-- added afterwards -->
+        <!-- <a class="hamburger-menu" data-toggle="responsive-topBar" style="    width: 32px;
+           height: 20px;
+           right: 18px;
+           position: absolute;">
+             <img class="hamburger-button" id="BurgerMenu" src="../assets/img/icon-burger.svg" alt="menu">
+           </a> -->
+        <!-- added afterwards ends here -->
+        <a class="hamburger-menu" data-toggle="responsive-topBar">
+            <img class="hamburger-button" src="{{root}}assets/img/icon-burger.svg" alt="menu" />
+            <img class="hamburgerClose-button"  src="{{root}}assets/img/icon-burger-close.svg" alt="menu" />
+        </a>
+    </div>
+    <!--     wrapper start -->
+    <div class="backgroundWrapperSuche"></div>
+    <!-- wrapper ends -->
+    <div class="top-bar" id="responsive-topBar">
+        <div class="top-bar-left show-for-medium">
+            <div class="frnLogo">
+                <a class="frnLogoWhite" href="//www.freenet-group.de/index.html" >
+                    <img src="https://nfchhamburg.wordpress.com/wp-content/uploads/2023/04/nfchlogo.png" width="50" height="28" alt=""></a>
+                <a class="frnLogoBlack" href="//www.freenet-group.de/index.html" >
+                    <img src="https://nfchhamburg.wordpress.com/wp-content/uploads/2023/04/nfchlogo.png" width="50" height="28" alt=""></a>
+            </div>
+        </div>
+        <div class="hide-for-large sucheSmall">
+            <button class="search-open-button" type="button" onclick="frnOpenSearch()">
+                <img id="imgSearchMobileTable" src="{{root}}assets/img/search1.svg" width="20px" height=auto alt="" style="cursor: pointer;">
+            </button>
+        </div>
+        <div class="top-bar-left header-nav">
+            <!-- <div class="frnLogo">
+               <a class="frnLogoWhite" href="//www.freenet-group.de/index.html" >
+                   <img src="{{root}}assets/img/fn-group-logo.svg" width="177" height="24" alt=""></a>
+               <a class="frnLogoBlack" href="//www.freenet-group.de/index.html" >
+                   <img src="{{root}}assets/img/fn-group-logo-black.svg" width="177" height="24" alt=""></a>
+               </div> -->
+            <!-- <ul class="menu accordion-menu vertical large-horizontal" data-submenu-toggle="true" data-responsive-menu="drilldown large-dropdown" data-multi-open="false" data-parent-link="true" data-close-on-click="true"> -->
+            <ul class="menu vertical large-horizontal no-bullet dropdown" data-submenu-toggle="true" data-responsive-menu="drilldown large-dropdown" data-multi-open="false" data-parent-link="true" data-hide-for="large" data-back-button="&lt;li class&#x3D;&quot;js-drilldown-back&quot;&gt;&lt;a tabindex&#x3D;&quot;0&quot;&gt;Zurück&lt;/a&gt;&lt;/li&gt;">
+                <li id="frnKopfUnternehmen" class="frnKopf">
+                    <a href="" onclick="" target="_self"  class="frnKopflink">Home
+                    </a>
+                    <ul  class="menu nested no-bullet" style="">
+                        <!-- <li><a href="//www.freenet-group.de/unternehmen/konzernstruktur/index.html" target="_self" >Über uns</a>
+                           </li> -->
+                        <div class="grid-x grid-padding-x grid-padding-y">
+                            <div class="cell large-3">
+                                <div class="submenu-title">
+                                    <!-- p tag durch editor ... -->
+                                    <p>Alles über die
+                                        <strong>NFCH EV</strong>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="cell large-5 submenu-list">
+                                <li><a href="" target="_self" >About US</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 2</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 3</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 4</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 5</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 6</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 7</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 8</a>
+                                </li>
+                            </div>
+                        </div>
+                    </ul>
+                </li>
+                <li id="frnKopfIR" class="frnKopf">
+                    <a href="" onclick="" target="_self"  class="frnKopflink">News <i></i></a>
+                    <ul class="menu nested no-bullet">
+                        <div class="grid-x grid-padding-x grid-padding-y">
+                            <div class="cell large-3">
+                                <div class="submenu-title">
+                                    <!-- p tag durch editor ... -->
+                                    <p>For Our
+                                        <strong>Investor</strong>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="cell large-5 submenu-list">
+                                <li><a href="" target="_self" >Highlight</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 2</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 3</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 4</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 5</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 6</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 7</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 8</a>
+                                </li>
+                                <li><a href="" target="_self" >subheading 9</a>
+                                </li>
+                            </div>
+                        </div>
+                    </ul>
+                </li>
+                <li id="frnKopfPresse" class="frnKopf">
+                    <a href="" onclick="" target="_self"  class="frnKopflink">Achievements<i></i></a>
+                    <ul class="menu nested no-bullet">
+                        <div class="grid-x grid-padding-x grid-padding-y">
+                            <div class="cell large-3">
+                                <div class="submenu-title">
+                                    <!-- p tag durch editor ... -->
+                                    <p>Our
+                                        <strong>Achievements</strong>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="cell large-5 submenu-list">
+                                <li><a href="" target="_self" >subheading 1</a>
+                                </li>
+                                <li><a href="" target="_self" >......</a>
+                                </li>
+                                <li><a href="" target="_self" >.....</a>
+                                </li>
+                                <li><a href="" target="_self" >......</a>
+                                </li>
+                                <li><a href="" target="_self" >.......</a>
+                                </li>
+                                <li><a href="" target="_self" >......</a>
+                                </li>
+                            </div>
+                        </div>
+                    </ul>
+                </li>
+                <!--  <li id="frnKopfKarriere" class="frnKopf">
+                   <a href="" onclick="" target="_self"  class="frnKopflink">Karriere<i></i></a>
+                   </li> -->
+
+                <li id="frnKopfPresse" class="frnKopf">
+                    <a href="" onclick="" target="_self"  class="frnKopflink">Team<i></i></a>
+                    <ul class="menu nested no-bullet">
+                        <div class="grid-x grid-padding-x grid-padding-y">
+                            <div class="cell large-3">
+                                <div class="submenu-title">
+                                    <!-- p tag durch editor ... -->
+                                    <p>Unsere
+                                        <strong>Team</strong>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="cell large-5 submenu-list">
+                                <li><a href="" target="_self" >......</a>
+                                </li>
+                                <li><a href="" target="_self" >.......</a>
+                                </li>
+                                <li><a href="" target="_self" >.......</a>
+                                </li>
+                                <li><a href="" target="_self" >........</a>
+                                </li>
+                                <li><a href="" target="_self" >........</a>
+                                </li>
+                                <li><a href="" target="_self" >.......</a>
+                                </li>
+                            </div>
+                        </div>
+                    </ul>
+                </li>
+                <li id="frnKopfPresse" class="frnKopf">
+                    <a href="" onclick="" target="_self"  class="frnKopflink">Events<i></i></a>
+                    <ul class="menu nested no-bullet">
+                        <div class="grid-x grid-padding-x grid-padding-y">
+                            <div class="cell large-3">
+                                <div class="submenu-title">
+                                    <!-- p tag durch editor ... -->
+                                    <p>Unsere
+                                        <strong>Events</strong>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="cell large-5 submenu-list">
+                                <li><a href="" target="_self" >.....</a>
+                                </li>
+                                <li><a href="" target="_self" >.</a>
+                                </li>
+                                <li><a href="" target="_self" >.</a>
+                                </li>
+                                <li><a href="" target="_self" >..</a>
+                                </li>
+                                <li><a href="" target="_self" >....</a>
+                                </li>
+                                <li><a href="" target="_self" >....</a>
+                                </li>
+                            </div>
+                        </div>
+                    </ul>
+                </li>
+                <li id="frnKopfPresse" class="frnKopf">
+                    <a href="" onclick="" target="_self"  class="frnKopflink">Gallery<i></i></a>
+                    <ul class="menu nested no-bullet">
+                        <div class="grid-x grid-padding-x grid-padding-y">
+                            <div class="cell large-3">
+                                <div class="submenu-title">
+                                    <!-- p tag durch editor ... -->
+                                    <p>Unsere
+                                        <strong>Gallery</strong>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="cell large-5 submenu-list">
+                                <li><a href="" target="_self" >....</a>
+                                </li>
+
+                                <li><a href="" target="_self" >Kontakt</a>
+                                </li>
+                            </div>
+                        </div>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <form autocomplete="off" class="search-container" action="/search" method="GET">
+            <div class="search-widget  autocomplete">
+            <span>
+            <button class="" type="button"  style="border-radius: 0px; height: 43px;
+               padding-left: 15px; padding-right: 15px; background: white;">
+            <img id="imgSearche" src="{{root}}assets/img/searchBlack.svg"  alt="">
+            </button>
+            </span>
+                <input id="myInput"  class="mdc-textfield__input search-input" type="text" name="myCountry"
+                       placeholder="Suche ..." aria-label="Search Google Design">
+            </div>
+        </form>
+        <div class="top-bar-right header-searchlg">
+            <ul class="menu horizontal no-bullet">
+                <li class="show-for-large">
+                    <button class="search-open-button" type="button" onclick="frnOpenSearch()">
+                        <img id="imgSearch" src="{{root}}assets/img/search1.svg" width="20px" height=auto alt="" style="cursor: pointer;">
+                        <img id="imgSearchMobileTableBlack" src="{{root}}assets/img/searchBlack.svg" width="20px" height=auto alt="" style="cursor: pointer;">
+                    </button>
+                </li>
+                <li>
+                    <div id="frnagGoToD" class="active">
+                        <!--            <a  href="https://www.freenet-group.de/de/index.html"> DE</a>-->
+                        DE
+                    </div>
+                </li>
+                <li>
+                    <div id="frnagGoToE">
+                        <a  href="https://www.freenet-group.de/en/index.html">EN</a>
+                        <!--                EN-->
+                    </div>
+                </li>
+                <li class="karriereButton">
+                    <a href="" target="_blank" rel="noopener nofollow" class="" aria-label="Karriere">
+                        <button type="button" class="button btn-arrow white" tabindex="-1">
+                            Join Us
+                        </button>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- video integration -->
+
+    <!--  <video class="main-video" style="top:50%" autoplay="true" loop="true" muted="true"   src="{{root}}assets/img/headerVideo.mp4">-->
+    <!--      <source src="{{root}}assets/img/headerVideo.mp4" type="video/mp4">-->
+    <!--  </video>-->
+
+    <div class="channel-title">
+        <!-- p tag durch editor ... -->
+        <p>Nepalese Football
+            <strong>Club Hamburg E.V</strong>
+        </p>
+    </div>
+    <div class="main-video">
+        <img data-interchange="[https://nfchhamburg.wordpress.com/wp-content/uploads/2023/04/2-1.jpg, small], [https://nfchhamburg.wordpress.com/wp-content/uploads/2023/04/2-1.jpg, medium], [https://nfchhamburg.wordpress.com/wp-content/uploads/2023/04/2-1.jpg, large]" alt="" data-resize="o8xpb0-interchange" id="o8xpb0-interchange" src="https://nfchhamburg.wordpress.com/wp-content/uploads/2023/04/2-1.jpg" data-events="resize">
+    </div>
+
+    <script>
+        /* added js for search */
+        function autocomplete(inp, arr) {
+            var currentFocus;
+            inp.addEventListener("input", function(e) {
+                var a, b, i, val = this.value;
+                /*close any already open lists of autocompleted values*/
+                closeAllLists();
+                if (!val) { return false;}
+                currentFocus = -1;
+                /*create a DIV element that will contain the items (values):*/
+                a = document.createElement("DIV");
+                a.setAttribute("id", this.id + "autocomplete-list");
+                a.setAttribute("class", "autocomplete-items");
+                /*append the DIV element as a child of the autocomplete container:*/
+                this.parentNode.appendChild(a);
+                /*for each item in the array...*/
+                for (i = 0; i < arr.length; i++) {
+                    /*check if the item starts with the same letters as the text field value:*/
+                    if (arr[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+                        /*create a DIV element for each matching element:*/
+                        b = document.createElement("DIV");
+                        /*make the matching letters bold:*/
+                        b.innerHTML = "<span class= 'SearchresultBold'>" + arr[i].substr(0, val.length) + "</span>";
+                        // b.innerHTML = "<strong>" + arr[i].substr(0, val.length) + "</strong>";
+                        b.innerHTML += "<span class= 'SearchResult'>" + arr[i].substr(val.length) + "</span>";
+                        /*insert a input field that will hold the current array item's value:*/
+                        b.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
+                        /*execute a function when someone clicks on the item value (DIV element):*/
+                        b.addEventListener("click", function(e) {
+                            /*insert the value for the autocomplete text field:*/
+                            inp.value = this.getElementsByTagName("input")[0].value;
+                            /*close the list of autocompleted values,
+                            (or any other open lists of autocompleted values:*/
+                            closeAllLists();
+                        });
+                        a.appendChild(b);
+                    }
+                }
+            });
+            /*execute a function presses a key on the keyboard:*/
+            inp.addEventListener("keydown", function(e) {
+                var x = document.getElementById(this.id + "autocomplete-list");
+                if (x) x = x.getElementsByTagName("div");
+                if (e.keyCode == 40) {
+                    /*If the arrow DOWN key is pressed,
+                    increase the currentFocus variable:*/
+                    currentFocus++;
+                    /*and and make the current item more visible:*/
+                    addActive(x);
+                } else if (e.keyCode == 38) { //up
+                    /*If the arrow UP key is pressed,
+                    decrease the currentFocus variable:*/
+                    currentFocus--;
+                    /*and and make the current item more visible:*/
+                    addActive(x);
+                } else if (e.keyCode == 13) {
+                    /*If the ENTER key is pressed, prevent the form from being submitted,*/
+                    e.preventDefault();
+                    if (currentFocus > -1) {
+                        /*and simulate a click on the "active" item:*/
+                        if (x) x[currentFocus].click();
+                    }
+                }
+            });
+            function addActive(x) {
+                /*a function to classify an item as "active":*/
+                if (!x) return false;
+                /*start by removing the "active" class on all items:*/
+                removeActive(x);
+                if (currentFocus >= x.length) currentFocus = 0;
+                if (currentFocus < 0) currentFocus = (x.length - 1);
+                /*add class "autocomplete-active":*/
+                x[currentFocus].classList.add("autocomplete-active");
+            }
+            function removeActive(x) {
+                /*a function to remove the "active" class from all autocomplete items:*/
+                for (var i = 0; i < x.length; i++) {
+                    x[i].classList.remove("autocomplete-active");
+                }
+            }
+            function closeAllLists(elmnt) {
+                /*close all autocomplete lists in the document,
+                except the one passed as an argument:*/
+                var x = document.getElementsByClassName("autocomplete-items");
+                for (var i = 0; i < x.length; i++) {
+                    if (elmnt != x[i] && elmnt != inp) {
+                        x[i].parentNode.removeChild(x[i]);
+                    }
+                }
+            }
+            /*execute a function when someone clicks in the document:*/
+            document.addEventListener("click", function (e) {
+                closeAllLists(e.target);
+            });
+        }
+        /* An array containing all the country names in the world:*/
+        var countries = ["Afghanistan","Albania","Algeria","Andorra","Angola","Anguilla","Antigua & Barbuda","Argentina","Armenia","Aruba","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bermuda","Bhutan","Bolivia","Bosnia & Herzegovina","Botswana","Brazil","British Virgin Islands","Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada","Cape Verde","Cayman Islands","Central Arfrican Republic","Chad","Chile","China","Colombia","Congo","Cook Islands","Costa Rica","Cote D Ivoire","Croatia","Cuba","Curacao","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Ethiopia","Falkland Islands","Faroe Islands","Fiji","Finland","France","French Polynesia","French West Indies","Gabon","Gambia","Georgia","Germany","Ghana","Gibraltar","Greece","Greenland","Grenada","Guam","Guatemala","Guernsey","Guinea","Guinea Bissau","Guyana","Haiti","Honduras","Hong Kong","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Isle of Man","Israel","Italy","Jamaica","Japan","Jersey","Jordan","Kazakhstan","Kenya","Kiribati","Kosovo","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Macau","Macedonia","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Montserrat","Morocco","Mozambique","Myanmar","Namibia","Nauro","Nepal","Netherlands","Netherlands Antilles","New Caledonia","New Zealand","Nicaragua","Niger","Nigeria","North Korea","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Puerto Rico","Qatar","Reunion","Romania","Russia","Rwanda","Saint Pierre & Miquelon","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","St Kitts & Nevis","St Lucia","St Vincent","Sudan","Suriname","Swaziland","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor L'Este","Togo","Tonga","Trinidad & Tobago","Tunisia","Turkey","Turkmenistan","Turks & Caicos","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States of America","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Virgin Islands (US)","Yemen","Zambia","Zimbabwe"];
+        /* initiate the autocomplete function on the "myInput" element, and pass along the countries array as possible autocomplete values:*/
+        autocomplete(document.getElementById("myInput"), countries);
+        /* added for search close */
+    </script>
+</header>
