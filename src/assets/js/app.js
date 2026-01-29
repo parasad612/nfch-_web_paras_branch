@@ -1,8 +1,8 @@
 import $ from 'jquery';
-import 'what-input';
+
 import '../../../node_modules/slick-carousel/slick/slick.min';
 //import Frn from './global/frn';
-import lax from 'lax.js';
+
 
 
 
