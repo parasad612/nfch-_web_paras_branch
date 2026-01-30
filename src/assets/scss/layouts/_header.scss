@@ -14,7 +14,7 @@
   }
 
   .channel-title {
-    font-family: "canada-type-gibson";
+    font-family: 'Anton', sans-serif;
     font-size: rem-calc(40);
     font-weight: 700;
     line-height: 120%;
@@ -42,14 +42,14 @@
 
     p {
       margin-bottom: 0;
-      color: #FBFDFF;
+      color: #E6ECF2;
       line-height: 1;
     }
 
     strong {
       display: block;
       font-weight: 700;
-      color: #DC143C; // inside primary farbe section
+      color: #C62828; // inside primary farbe section
     }
   }
 
@@ -919,4 +919,20 @@ header .is-drilldown {
       }
     }
   }
+}
+
+.main-video {
+
+  width: 100vw;              // full viewport width
+  height: 80vh;              // adjust height (70–90vh)
+
+  background-size: cover;    // very important
+  background-position: center;
+  background-repeat: no-repeat;
+
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
 }

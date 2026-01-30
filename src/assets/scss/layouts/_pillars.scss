@@ -1,0 +1,275 @@
+
+
+.card-image {
+  min-height: 1px;
+  width: 110px;
+  height: 112px;
+  background: none;
+  margin: 0 auto;
+  border-radius: 80px;
+  margin-top: 0;
+  position: relative;
+  z-index: 4;
+}
+.card.card-badge .card-image {
+  margin-top: -63px;
+  margin-right: 0;
+  width: 116px;
+  height: 128px;
+}
+
+.nfchContentBlock {
+  position: relative;
+  padding-bottom: 0;
+  padding-top: 38px;
+}
+.nfchContentBlock .pillarcarousel {
+  width: 100%;
+  /* margin: 0 auto 0 40px; */
+  margin-left: 0;
+  margin-bottom: 82px;
+
+}
+.nfchContentBlock .nfchPillarsPrinciple {
+  min-width: 250px;
+
+}
+
+.slick_dots_default .slick-dots li button:before {
+  color: #C3CDDB;
+}
+
+.pillarcarousel .leitbild_title {
+  text-align: center;
+}
+.pillarcarousel .card {
+  height: auto;
+  margin-bottom: 0;
+}
+.pillarcarousel .card.card-badge {
+  position: relative;
+  padding-top: 64px;
+  overflow: visible;
+}
+.pillarcarousel .card.card-badge .card-image {
+  position: absolute;
+  top: 65px;
+
+  /*transform: translate(-50%, -50%); */
+  width: 84px;
+  height: 84px;
+  z-index: 1;
+  right: 16px;
+  transform: translateY(-50%);
+}
+.pillarcarousel .card-badge .card-image img {
+  width: 100%;
+  height: auto;
+  position: static;
+}
+.pillarcarousel .card .card-section h3 {
+  font-family: "Open Sans Extrabold", Arial, Helvetica, sans-serif;
+}
+.pillarcarousel .leitbild_content {
+  font-weight: 600;
+  text-align: center;
+}
+.freenetGrpZahlen .nfchcard-carousel {
+  margin-left: 0;
+  width: 100%;
+
+}
+.freenetGrpZahlen .card {
+  text-align: center;
+  padding: 32px 16px 32px 16px;
+  background: #A0C860;
+  /* margin-top: 0; */
+}
+.freenetGrpZahlen .card .freenetGrpZahlen_titel {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 0;
+  font-family: "Open Sans Bold", Arial, Helvetica, sans-serif;
+
+}
+.freenetGrpZahlen .card .freenetGrpZahlen_zahlen {
+  font-size: 56px;
+  margin-bottom: 6px;
+  font-weight: 700;
+
+}
+.freenetGrpZahlen .card .freenetGrpZahlen_euro {
+  font-size: 16px;
+  font-weight: 600;
+
+}
+.freenetGrpZahlenBox .zahlenBoxStand {
+  padding-bottom: 0;
+}
+.zahlenBoxStand .frnGrpButton {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px 24px 16px 32px;
+  margin-bottom: 0;
+
+  bottom: -24px;
+  position: absolute;
+  right: 0;
+}
+/*.zahlenBoxStand .zahlenBoxNummerStand {
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid #84BC34;
+    border-radius: 20px;
+    padding: 4px 8px;
+    color: #092043;
+    background: #FBFDFF;
+    margin-top: 22px;
+} */
+.nfchContentSectionPrinciples header {
+  text-align: center;
+}
+.nfchContentSectionPrinciples .nfchContentTitle {
+  margin-bottom: 32px;
+}
+.nfchContentSectionPrinciples .zahlenBoxNummerStand {
+  font-size: 14px;
+  font-weight: 600;
+  /* border: 2px solid #84BC34; */
+  border-radius: 20px;
+  padding: 4px 8px;
+  color: #092043;
+  background: #FBFDFF;
+  margin-top: 0;
+  display: inline-block;
+  margin-bottom: 28px;
+}
+/* @media screen and (min-width: 769px) {
+     .pillarcarousel .nfchPillarsPrinciple .card:nth-child(1),
+     .pillarcarousel .nfchPillarsPrinciple .card:nth-child(3) {
+         height: 304px;
+     }
+
+     .pillarcarousel .nfchPillarsPrinciple .card:nth-child(2),
+     .pillarcarousel .nfchPillarsPrinciple .card:nth-child(4) {
+         height: 278px;
+     }
+ } */
+@media screen and (min-width: 601px) and (max-width: 768px) {
+  .pillarcarousel .card {
+    height: auto;
+    margin-bottom: 0;
+  }
+  .nfchContentBlock .pillarcarousel {
+    width: 106%;
+
+
+  }
+  .freenetGrpZahlen .nfchcard-carousel {
+    width: 105%;
+  }
+  .nfchcard-carousel .slick-slide {
+    padding: 0 12px 0 12px;
+  }
+  .freenetGrpZahlen .nfchcard-carousel .slick-slide{
+    padding-right: 8px;
+  }
+  .cards_container {
+    padding-left: 0;
+  }
+
+}
+@media screen and (min-width: 769px) {
+  .freenetGrpZahlen .nfchcard-carousel {
+    margin-left: 0;
+  }
+  .pillarcarousel > .cell:nth-of-type(1) .card,
+  .pillarcarousel > .cell:nth-of-type(3) .card {
+    height: auto;
+    margin-top: 0;
+  }
+
+  .pillarcarousel > .cell:nth-of-type(2) .card,
+  .pillarcarousel > .cell:nth-of-type(4) .card {
+    height: auto;
+    margin-top: 0;
+  }
+  .nfchContentBlock .pillarcarousel {
+    width: 105.5%;
+    /* margin: 0 auto 0 40px; */
+    /*  margin-left: 84px; */
+
+    /* margin: 0 auto 0 12px; */
+    margin-bottom: 64px;
+
+
+  }
+  .freenetGrpZahlen .nfchcard-carousel {
+    width: 105%;
+  }
+
+  .pillarcarousel .card {
+    margin-bottom: 0;
+  }
+  .zahlenBoxStand .frnGrpButton {
+    font-size: 20px;
+    font-weight: 600;
+    padding: 16px 24px 16px 32px;
+    margin-bottom: 0;
+    position: static;
+  }
+  .nfchcard-carousel .slick-slide {
+    padding: 0 12px 0 12px;
+  }
+  .cards_container {
+    padding-left: 0;
+  }
+  .nfchContentSectionPrinciples .zahlenBoxNummerStand {
+    margin-bottom: 28px;
+  }
+}
+@media screen and (min-width: 942px) {
+  .nfchContentBlock .pillarcarousel {
+    width: 105%;
+
+
+
+  }
+}
+@media screen and (min-width: 1028px) {
+  .nfchContentBlock .pillarcarousel {
+    width: 104%;
+    margin-bottom: 78px;
+
+
+
+  }
+  .nfchContentSectionPrinciples .zahlenBoxNummerStand {
+    margin-bottom: 6px;
+  }
+}
+
+@media screen and (min-width: 1271px) {
+  .nfchContentBlock .pillarcarousel {
+    width: 90%;
+    /* margin: 0 auto 0 40px; */
+    margin-left: 84px;
+    /*  margin-bottom: 0; */
+    margin-top: 16px;
+    margin-bottom: 58px;
+
+    display: flex
+  ;
+    justify-content: center;
+    align-items: center;
+    /* gap: 20px; */
+    flex-wrap: wrap;
+
+  }
+  .freenetGrpZahlen .nfchcard-carousel {
+    width: initial;
+  }
+  .freenetGrpZahlen .nfchcard-carousel {
+    margin-left: 28px;
+  }
+}

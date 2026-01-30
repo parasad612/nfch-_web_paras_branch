@@ -45,7 +45,7 @@ $(document).ready(function() {
       }
     ]
   });
-    $('.teasercard-carousel ').slick({
+    $('.nfchcard-carousel ').slick({
 
         infinite: false,
         slidesToShow: 1,
