@@ -3,6 +3,8 @@
 <header id="header" class="grid-container topbar-sticky-shrink-header">
     <div class="title-bar" data-responsive-toggle="responsive-topBar" data-hide-for="large">
         <a href="" ><img src="" width="146" height="28" alt=""></a>
+        <!-- Mobile Login link -->
+        <a class="login_btn hide-for-large" href="{{root}}login.html" style="position:absolute; right:56px; top:18px; padding: .4rem .75rem;">Login</a>
         <!--  <button type="button" class="menu-icon" data-toggle="responsive-topBar" style="position: absolute;
            top: 26px;
            right: 16px;
@@ -272,10 +274,8 @@
                     </a>
                 </li>
                 <li class="">
-                    <a href="" target="_blank" rel="noopener nofollow" class="" aria-label="Karriere">
-                        <button type="button" class="login_btn btn-arrow white" tabindex="-1">
-                            Login
-                        </button>
+                    <a href="{{root}}login.html" target="_self" rel="noopener" class="login_link" aria-label="Login">
+                        <span class="login_btn btn-arrow white" role="button" tabindex="-1">Login</span>
                     </a>
                 </li>
             </ul>

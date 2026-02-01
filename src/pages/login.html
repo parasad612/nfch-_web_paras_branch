@@ -1,0 +1,20 @@
+---
+layout: NFH_default
+title: Login
+description: Login page
+---
+
+<main class="grid-container" style="padding-top: 6rem; padding-bottom: 4rem;">
+  <section class="login-page" style="max-width:420px;margin:0 auto;padding:2rem;background:#fff;border-radius:8px;box-shadow:0 6px 30px rgba(0,0,0,0.06);">
+    <h1 style="margin-top:0;">Login</h1>
+    <form action="/login" method="POST" class="login-form" autocomplete="off" style="display:flex;flex-direction:column;gap:1rem;">
+      <label style="font-weight:600;">Email
+        <input type="email" name="email" required style="width:100%;padding:.5rem;border:1px solid #e6e6e6;border-radius:4px;">
+      </label>
+      <label style="font-weight:600;">Password
+        <input type="password" name="password" required style="width:100%;padding:.5rem;border:1px solid #e6e6e6;border-radius:4px;">
+      </label>
+      <button type="submit" class="login_btn" style="align-self:flex-start;">Sign in</button>
+    </form>
+  </section>
+</main>
