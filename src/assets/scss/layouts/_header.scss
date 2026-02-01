@@ -276,6 +276,29 @@
     }
   }
 
+  /* LOGIN BUTTON */
+  .top-bar-right .login_btn {
+    background: #C62828;
+    color: #ffffff;
+    border-radius: 48px;
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+    border: none;
+    box-shadow: 0 2px 8px rgba(198,40,40,0.15);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(198,40,40,0.22);
+    }
+
+    &:focus {
+      outline: 3px solid rgba(198,40,40,0.18);
+      outline-offset: 2px;
+    }
+  }
+
   .top-bar-right li ul.submenu li.is-submenu-parent-item {
     display: none;
   }
