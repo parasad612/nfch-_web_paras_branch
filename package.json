@@ -17,6 +17,7 @@
     "node": ">=18.0"
   },
   "dependencies": {
+    "firebase": "^12.8.0",
     "foundation-sites": "^6.9.0",
     "jquery": "^3.7.1",
     "lax.js": "^2.0.3",
@@ -34,11 +35,11 @@
     "gulp-postcss": "^10.0.0",
     "gulp-sass": "^5.1.0",
     "gulp-sourcemaps": "^3.0.0",
-    "postcss": "^8.4.28",
-    "sass-embedded": "^1.79.3",
     "js-yaml": "^4.1.0",
     "panini": "^1.7.2",
+    "postcss": "^8.4.28",
     "rimraf": "^5.0.5",
+    "sass-embedded": "^1.79.3",
     "vinyl-named": "^1.1.0",
     "webpack": "^5.91.0",
     "webpack-stream": "^7.0.0",
