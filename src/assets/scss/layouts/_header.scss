@@ -390,6 +390,13 @@
     }
   }
 
+  .submenu-list ul,
+  .submenu-list .no-bullet {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+  }
+
 
   //.menu li.frnagGoToELi {
   //  margin-left: 0;
