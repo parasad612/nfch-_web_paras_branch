@@ -1,0 +1,18 @@
+.auth-box {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.auth-box input {
+  width: 100%;
+  margin: 8px 0;
+}
+
+.auth-box .button-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 12px;
+}
