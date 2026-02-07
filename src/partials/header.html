@@ -114,9 +114,17 @@
                     <a href="" target="_blank" rel="noopener nofollow" class="action-pill action-pill-join">
                         <span>Join Us</span>
                     </a>
-                    <a href="{{root}}login.html" class="action-pill action-pill-login" aria-label="Login">
-                        <span>Login</span>
-                    </a>
+                    <div class="nav-item nav-item-auth">
+                        <a href="{{root}}login.html" class="action-pill action-pill-login" aria-label="Login" id="navLoginLink">
+                            <span id="navLoginText">Login</span>
+                        </a>
+                        <div class="nav-dropdown nav-dropdown-auth" id="navAuthDropdown">
+                            <ul class="submenu-list no-bullet">
+                                <li><a href="{{root}}profile.html" id="navProfileLink">My Profile</a></li>
+                                <li><button type="button" class="nav-logout" id="navLogoutBtn">Log Out</button></li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
             <label class="nav-toggle" for="nav-toggle" aria-label="Toggle navigation">

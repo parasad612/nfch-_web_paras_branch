@@ -1,5 +1,10 @@
 import { auth } from "./firebase";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "firebase/auth";
 
 function setMessage(el, text) {
   if (!el) return;
@@ -17,6 +22,26 @@ function toggleForms(loginForm, registerForm, showRegister) {
   }
 }
 
+function updateNavLogin(user) {
+  const loginLink = document.querySelector(".action-pill-login");
+  const loginText = document.getElementById("navLoginText") || loginLink?.querySelector("span");
+  const authMenu = document.querySelector(".nav-item-auth");
+  if (!loginText) return;
+
+  if (user) {
+    const name = user.displayName || user.email || "User";
+    loginText.textContent = `Logged in as : ${name}`;
+    loginLink?.setAttribute("aria-label", `Logged in as ${name}`);
+    authMenu?.classList.remove("is-open");
+    authMenu?.classList.add("is-authenticated");
+  } else {
+    loginText.textContent = "Login";
+    loginLink?.setAttribute("aria-label", "Login");
+    authMenu?.classList.remove("is-open");
+    authMenu?.classList.remove("is-authenticated");
+  }
+}
+
 function initAuthUI() {
   const loginBtn = document.getElementById("loginBtn");
   const registerBtn = document.getElementById("registerBtn");
@@ -25,6 +50,33 @@ function initAuthUI() {
   const loginForm = document.querySelector(".auth-box .login-form");
   const registerForm = document.querySelector(".auth-box .register-form");
   const messageEl = document.getElementById("authMessage");
+  const authMenu = document.querySelector(".nav-item-auth");
+  const loginLink = document.getElementById("navLoginLink");
+  const logoutBtn = document.getElementById("navLogoutBtn");
+
+  onAuthStateChanged(auth, (user) => updateNavLogin(user));
+
+  loginLink?.addEventListener("click", (event) => {
+    if (!auth.currentUser) return;
+    event.preventDefault();
+    authMenu?.classList.toggle("is-open");
+  });
+
+  logoutBtn?.addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+      authMenu?.classList.remove("is-open");
+    } catch (err) {
+      setMessage(messageEl, err?.message || "Logout failed.");
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!authMenu) return;
+    if (!authMenu.contains(event.target)) {
+      authMenu.classList.remove("is-open");
+    }
+  });
 
   if (!loginBtn || !registerBtn) return;
 
