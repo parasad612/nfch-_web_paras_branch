@@ -2,8 +2,7 @@ import { auth } from "./firebase";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
+  signOut
 } from "firebase/auth";
 
 function setMessage(el, text) {
@@ -22,26 +21,6 @@ function toggleForms(loginForm, registerForm, showRegister) {
   }
 }
 
-function updateNavLogin(user) {
-  const loginLink = document.querySelector(".action-pill-login");
-  const loginText = document.getElementById("navLoginText") || loginLink?.querySelector("span");
-  const authMenu = document.querySelector(".nav-item-auth");
-  if (!loginText) return;
-
-  if (user) {
-    const name = user.displayName || user.email || "User";
-    loginText.textContent = `Logged in as : ${name}`;
-    loginLink?.setAttribute("aria-label", `Logged in as ${name}`);
-    authMenu?.classList.remove("is-open");
-    authMenu?.classList.add("is-authenticated");
-  } else {
-    loginText.textContent = "Login";
-    loginLink?.setAttribute("aria-label", "Login");
-    authMenu?.classList.remove("is-open");
-    authMenu?.classList.remove("is-authenticated");
-  }
-}
-
 function initAuthUI() {
   const loginBtn = document.getElementById("loginBtn");
   const registerBtn = document.getElementById("registerBtn");
@@ -53,8 +32,6 @@ function initAuthUI() {
   const authMenu = document.querySelector(".nav-item-auth");
   const loginLink = document.getElementById("navLoginLink");
   const logoutBtn = document.getElementById("navLogoutBtn");
-
-  onAuthStateChanged(auth, (user) => updateNavLogin(user));
 
   loginLink?.addEventListener("click", (event) => {
     if (!auth.currentUser) return;
@@ -92,6 +69,7 @@ function initAuthUI() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
       setMessage(messageEl, "Login successful.");
+      location.assign("profile.html");
     } catch (err) {
       setMessage(messageEl, err?.message || "Login failed.");
     }

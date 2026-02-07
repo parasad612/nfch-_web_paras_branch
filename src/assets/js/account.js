@@ -1,0 +1,115 @@
+import { auth, db } from "./firebase";
+import { onAuthStateChanged } from "firebase/auth";
+import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
+
+const ADMIN_COLLECTION = "admins";
+
+async function isAdminUser(uid) {
+  if (!uid) return false;
+  const adminDoc = await getDoc(doc(db, ADMIN_COLLECTION, uid));
+  if (!adminDoc.exists()) return false;
+  const data = adminDoc.data();
+  return data?.role === "admin" && data?.active !== false;
+}
+
+async function handleAuthChange(user) {
+  if (!user) {
+    updateAccountUI(null, false);
+    return;
+  }
+  try {
+    const isAdmin = await isAdminUser(user.uid);
+    updateAccountUI(user, isAdmin);
+  } catch (err) {
+    console.error("Admin check failed:", err);
+    updateAccountUI(user, false);
+  }
+}
+
+// Main function to update UI based on account role
+
+function updateAccountUI(user, isAdmin) {
+  const loginLink = document.querySelector(".action-pill-login");
+  const loginText = document.getElementById("navLoginText") || loginLink?.querySelector("span");
+  const authMenu = document.querySelector(".nav-item-auth");
+  const name = user?.displayName || user?.email || "User";
+
+  // Navbar
+  if (loginText) {
+    if (user) {
+      loginText.textContent = `Logged in as : ${name}`;
+      loginLink?.setAttribute("aria-label", `Logged in as ${name}`);
+      authMenu?.classList.remove("is-open");
+      authMenu?.classList.add("is-authenticated");
+    } else {
+      loginText.textContent = "Login";
+      loginLink?.setAttribute("aria-label", "Login");
+      authMenu?.classList.remove("is-open");
+      authMenu?.classList.remove("is-authenticated");
+    }
+  }
+
+  // Profile Page
+  const greetEl = document.getElementById("greetUser");
+  if (greetEl) {
+    greetEl.textContent = name;
+  }
+
+  // Admin Panel
+  setAdminUI(isAdmin);
+  const uidEl = document.getElementById("adminUidValue");
+  if (!user) {
+    if (uidEl) uidEl.textContent = "Log in to see UID.";
+    const page = location.pathname
+      .replace(/\/$/, "")
+      .split("/")
+      .pop()
+      ?.toLowerCase();
+    if (page === "profile.html" || page === "profile") {
+      location.replace("index.html");
+    }
+    return;
+  }
+
+  if (uidEl) uidEl.textContent = user.uid;
+}
+
+function setAdminUI(isAdmin) {
+  document.querySelectorAll("[data-admin-only]").forEach((el) => {
+    if (isAdmin) {
+      el.removeAttribute("hidden");
+      el.removeAttribute("aria-hidden");
+    } else {
+      el.setAttribute("hidden", "");
+      el.setAttribute("aria-hidden", "true");
+    }
+  });
+}
+
+export async function setAdminByUid(uid, meta = {}) {
+  if (!uid) throw new Error("uid is required");
+  const payload = {
+    role: "admin",
+    active: true,
+    createdAt: serverTimestamp(),
+    ...meta
+  };
+  await setDoc(doc(db, ADMIN_COLLECTION, uid), payload, { merge: true });
+}
+
+function initAccountUI() {
+  setAdminUI(false);
+  onAuthStateChanged(auth, handleAuthChange);
+}
+
+if (typeof window !== "undefined") {
+  window.NFCHAdmin = {
+    setAdminByUid
+  };
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initAccountUI);
+} else {
+  initAccountUI();
+}
