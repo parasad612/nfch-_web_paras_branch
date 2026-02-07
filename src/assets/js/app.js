@@ -144,6 +144,31 @@ $(document).ready(function() {
 
   $('.fn-transition').addClass('animate');
 
+  (function setActiveGlassNav() {
+    const page = location.pathname
+      .replace(/\/$/, '')
+      .split('/').pop()
+      ?.replace('.html', '') || 'index';
+
+    document
+      .querySelectorAll('#header.site-header .nav-list > .nav-item > a')
+      .forEach(link => {
+        const href = link.getAttribute('href');
+        if (!href || href === '#') return;
+
+        const target = href
+          .replace(/\/$/, '')
+          .split('/').pop()
+          ?.replace('.html', '');
+
+        const isActive =
+          target === page || (page === 'index' && (!target || target === 'index'));
+
+        link.toggleAttribute('aria-current', isActive);
+        link.closest('.nav-item')?.classList.toggle('is-current', isActive);
+      });
+  })();
+
   $('.submenu-toggle').click(function(event) {
     var isActive = $(this).parents('.frn_channel').hasClass('active');
     $('.frn_channel').removeClass('active');

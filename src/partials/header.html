@@ -1,313 +1,149 @@
+<header id="header" class="site-header">
+    <input id="nav-toggle" class="nav-toggle-input" type="checkbox" aria-hidden="true">
+    <div class="glass-nav">
+        <div class="header-inner">
+            <a class="brand" href="{{root}}/index.html" aria-label="NFCH Home">
+                <img src="{{root}}assets/img/logo_new.png" width="46" height="26" alt="NFCH">
+            </a>
 
-<div class="header-overlay"></div>
-<header id="header" class="grid-container topbar-sticky-shrink-header">
-    <div class="title-bar" data-responsive-toggle="responsive-topBar" data-hide-for="large">
-        <a href="" ><img src="" width="146" height="28" alt=""></a>
-        <!-- Mobile Login link -->
-        <a class="login_btn hide-for-large" href="{{root}}login.html" style="position:absolute; right:56px; top:18px; padding: .4rem .75rem;">Login</a>
-        <!--  <button type="button" class="menu-icon" data-toggle="responsive-topBar" style="position: absolute;
-           top: 26px;
-           right: 16px;
-           width: 24px;
-           height: auto;
-           cursor: pointer;
-           z-index: 10000;
-
-           ">
-           </button> -->
-        <!-- added afterwards -->
-        <!-- <a class="hamburger-menu" data-toggle="responsive-topBar" style="    width: 32px;
-           height: 20px;
-           right: 18px;
-           position: absolute;">
-             <img class="hamburger-button" id="BurgerMenu" src="../assets/img/icon-burger.svg" alt="menu">
-           </a> -->
-        <!-- added afterwards ends here -->
-        <a class="hamburger-menu" data-toggle="responsive-topBar">
-            <img class="hamburger-button" src="{{root}}assets/img/icon-burger.svg" alt="menu" />
-            <img class="hamburgerClose-button"  src="{{root}}assets/img/icon-burger-close.svg" alt="menu" />
-        </a>
-    </div>
-    <!--     wrapper start -->
-    <div class="backgroundWrapperSuche"></div>
-    <!-- wrapper ends -->
-    <div class="top-bar" id="responsive-topBar">
-        <div class="top-bar-left show-for-medium">
-            <div class="frnLogo">
-                <a class="frnLogoWhite" href="" >
-                    <img src="{{root}}assets/img/logo_new.png" width="50" height="28" alt=""></a>
-                <a class="frnLogoBlack" href="" >
-                    <img src="{{root}}assets/img/logo_new.png" width="50" height="28" alt=""></a>
-            </div>
-        </div>
-        <div class="hide-for-large sucheSmall">
-            <button class="search-open-button" type="button" onclick="frnOpenSearch()">
-                <img id="imgSearchMobileTable" src="{{root}}assets/img/search1.svg" width="20px" height=auto alt="" style="cursor: pointer;">
-            </button>
-        </div>
-        <div class="top-bar-left header-nav">
-
-            <!-- <ul class="menu accordion-menu vertical large-horizontal" data-submenu-toggle="true" data-responsive-menu="drilldown large-dropdown" data-multi-open="false" data-parent-link="true" data-close-on-click="true"> -->
-            <ul class="menu vertical large-horizontal no-bullet dropdown" data-submenu-toggle="true" data-responsive-menu="drilldown large-dropdown" data-multi-open="false" data-parent-link="true" data-hide-for="large" data-back-button="&lt;li class&#x3D;&quot;js-drilldown-back&quot;&gt;&lt;a tabindex&#x3D;&quot;0&quot;&gt;Zurück&lt;/a&gt;&lt;/li&gt;">
-                <li id="frnKopfUnternehmen" class="frnKopf">
-                    <a href="{{root}}/index.html" onclick="" target="_self"  class="frnKopflink">Home
-                    </a>
-                    <ul class="menu nested no-bullet">
-                        <li class="submenu-content">
-                        <div class="grid-x grid-padding-x grid-padding-y">
-                            <div class="cell large-3">
+            <div class="nav-menu" id="primary-nav">
+                <nav class="nav-pill" aria-label="Primary">
+                    <ul class="nav-list no-bullet">
+                        <li class="nav-item">
+                            <input class="submenu-toggle" type="checkbox" id="nav-home" aria-hidden="true">
+                            <a href="{{root}}/index.html">Home</a>
+                            <label class="submenu-caret" for="nav-home" aria-label="Toggle Home submenu"></label>
+                            <div class="nav-dropdown" id="nav-home-panel">
                                 <div class="submenu-title">
-
-                                    <p>Alles über die
-                                        <strong>NFCH EV</strong>
-                                    </p>
+                                    <p>Alles über die <strong>NFCH EV</strong></p>
                                 </div>
-                            </div>
-                            <div class="cell large-5 submenu-list">
-                                <ul class="no-bullet">
-                                <li><a href="" target="_self" >About US</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 2</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 3</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 4</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 5</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 6</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 7</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 8</a>
-                                </li>
+                                <ul class="submenu-list no-bullet">
+                                    <li><a href="" target="_self">About US</a></li>
+                                    <li><a href="" target="_self">subheading 2</a></li>
+                                    <li><a href="" target="_self">subheading 3</a></li>
+                                    <li><a href="" target="_self">subheading 4</a></li>
+                                    <li><a href="" target="_self">subheading 5</a></li>
+                                    <li><a href="" target="_self">subheading 6</a></li>
+                                    <li><a href="" target="_self">subheading 7</a></li>
+                                    <li><a href="" target="_self">subheading 8</a></li>
                                 </ul>
                             </div>
-                        </div>
                         </li>
-                    </ul>
-                </li>
-                <li id="frnKopfIR" class="frnKopf">
-                    <a href="{{root}}/news.html" onclick="" target="_self"  class="frnKopflink">News <i></i></a>
-                    <ul class="menu nested no-bullet">
-                        <li class="submenu-content">
-                        <div class="grid-x grid-padding-x grid-padding-y">
-                            <div class="cell large-3">
+                        <li class="nav-item">
+                            <input class="submenu-toggle" type="checkbox" id="nav-news" aria-hidden="true">
+                            <a href="{{root}}/news.html">News</a>
+                            <label class="submenu-caret" for="nav-news" aria-label="Toggle News submenu"></label>
+                            <div class="nav-dropdown" id="nav-news-panel">
                                 <div class="submenu-title">
-                                    <!-- p tag durch editor ... -->
-                                    <p>For Our
-                                        <strong>Investor</strong>
-                                    </p>
+                                    <p>For Our <strong>Investor</strong></p>
                                 </div>
-                            </div>
-                            <div class="cell large-5 submenu-list">
-                                <ul class="no-bullet">
-                                <li><a href="" target="_self" >Highlight</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 2</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 3</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 4</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 5</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 6</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 7</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 8</a>
-                                </li>
-                                <li><a href="" target="_self" >subheading 9</a>
-                                </li>
+                                <ul class="submenu-list no-bullet">
+                                    <li><a href="" target="_self">Highlight</a></li>
+                                    <li><a href="" target="_self">subheading 2</a></li>
+                                    <li><a href="" target="_self">subheading 3</a></li>
+                                    <li><a href="" target="_self">subheading 4</a></li>
+                                    <li><a href="" target="_self">subheading 5</a></li>
+                                    <li><a href="" target="_self">subheading 6</a></li>
+                                    <li><a href="" target="_self">subheading 7</a></li>
+                                    <li><a href="" target="_self">subheading 8</a></li>
+                                    <li><a href="" target="_self">subheading 9</a></li>
                                 </ul>
                             </div>
-                        </div>
                         </li>
-                    </ul>
-                </li>
-                <li id="" class="frnKopf">
-                    <a href="" onclick="" target="_self"  class="frnKopflink">Verein<i></i></a>
-                    <ul class="menu nested no-bullet">
-                        <li class="submenu-content">
-                        <div class="grid-x grid-padding-x grid-padding-y">
-                            <div class="cell large-3">
+                        <li class="nav-item">
+                            <input class="submenu-toggle" type="checkbox" id="nav-verein" aria-hidden="true">
+                            <a>Verein</a>
+                            <label class="submenu-caret" for="nav-verein" aria-label="Toggle Verein submenu"></label>
+                            <div class="nav-dropdown" id="nav-verein-panel">
                                 <div class="submenu-title">
-                                    <!-- p tag durch editor ... -->
-                                    <p>Our
-                                        <strong>Club</strong>
-                                    </p>
+                                    <p>Our <strong>Club</strong></p>
                                 </div>
-                            </div>
-                            <div class="cell large-5 submenu-list">
-                                <ul class="no-bullet">
-                                <li><a href="" target="_self" >About Us</a>
-                                </li>
-                                <li><a href="{{root}}assets/pdf/Satzung_Rev02.pdf" target="_blank" >Satzung</a>
-                                </li>
-                                <li><a href="{{root}}/historie.html" target="_self" >History</a>
-                                </li>
-                                <li><a href="" target="_self" >......</a>
-                                </li>
-                                <li><a href="" target="_self" >.......</a>
-                                </li>
-                                <li><a href="" target="_self" >......</a>
-                                </li>
+                                <ul class="submenu-list no-bullet">
+                                    <li><a href="" target="_self">About Us</a></li>
+                                    <li><a href="{{root}}assets/pdf/Satzung_Rev02.pdf" target="_blank">Satzung</a></li>
+                                    <li><a href="{{root}}/historie.html" target="_self">History</a></li>
+                                    <li><a href="" target="_self">......</a></li>
+                                    <li><a href="" target="_self">.......</a></li>
+                                    <li><a href="" target="_self">......</a></li>
                                 </ul>
                             </div>
-                        </div>
+                        </li>
+                        <li class="nav-item">
+                            <input class="submenu-toggle" type="checkbox" id="nav-team" aria-hidden="true">
+                            <a href="{{root}}/team.html">Team</a>
+                            <label class="submenu-caret" for="nav-team" aria-label="Toggle Team submenu"></label>
+                            <div class="nav-dropdown" id="nav-team-panel">
+                                <div class="submenu-title">
+                                    <p>Unsere <strong>Team</strong></p>
+                                </div>
+                                <ul class="submenu-list no-bullet">
+                                    <li><a href="" target="_self">......</a></li>
+                                    <li><a href="" target="_self">.......</a></li>
+                                    <li><a href="" target="_self">.......</a></li>
+                                    <li><a href="" target="_self">........</a></li>
+                                    <li><a href="" target="_self">........</a></li>
+                                    <li><a href="" target="_self">.......</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <input class="submenu-toggle" type="checkbox" id="nav-events" aria-hidden="true">
+                            <a href="">Events</a>
+                            <label class="submenu-caret" for="nav-events" aria-label="Toggle Events submenu"></label>
+                            <div class="nav-dropdown" id="nav-events-panel">
+                                <div class="submenu-title">
+                                    <p>Unsere <strong>Events</strong></p>
+                                </div>
+                                <ul class="submenu-list no-bullet">
+                                    <li><a href="" target="_self">.....</a></li>
+                                    <li><a href="" target="_self">.</a></li>
+                                    <li><a href="" target="_self">.</a></li>
+                                    <li><a href="" target="_self">..</a></li>
+                                    <li><a href="" target="_self">....</a></li>
+                                    <li><a href="" target="_self">....</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <input class="submenu-toggle" type="checkbox" id="nav-gallery" aria-hidden="true">
+                            <a href="">Gallery</a>
+                            <label class="submenu-caret" for="nav-gallery" aria-label="Toggle Gallery submenu"></label>
+                            <div class="nav-dropdown" id="nav-gallery-panel">
+                                <div class="submenu-title">
+                                    <p>Unsere <strong>Gallery</strong></p>
+                                </div>
+                                <ul class="submenu-list no-bullet">
+                                    <li><a href="" target="_self">....</a></li>
+                                    <li><a href="" target="_self">Kontakt</a></li>
+                                </ul>
+                            </div>
                         </li>
                     </ul>
-                </li>
-                <!--  <li id="frnKopfKarriere" class="frnKopf">
-                   <a href="" onclick="" target="_self"  class="frnKopflink">Karriere<i></i></a>
-                   </li> -->
+                </nav>
 
-                <li id="" class="frnKopf">
-                    <a href="{{root}}/team.html" onclick="" target="_self"  class="frnKopflink">Team<i></i></a>
-                    <ul class="menu nested no-bullet">
-                        <li class="submenu-content">
-                        <div class="grid-x grid-padding-x grid-padding-y">
-                            <div class="cell large-3">
-                                <div class="submenu-title">
-                                    <!-- p tag durch editor ... -->
-                                    <p>Unsere
-                                        <strong>Team</strong>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="cell large-5 submenu-list">
-                                <ul class="no-bullet">
-                                <li><a href="" target="_self" >......</a>
-                                </li>
-                                <li><a href="" target="_self" >.......</a>
-                                </li>
-                                <li><a href="" target="_self" >.......</a>
-                                </li>
-                                <li><a href="" target="_self" >........</a>
-                                </li>
-                                <li><a href="" target="_self" >........</a>
-                                </li>
-                                <li><a href="" target="_self" >.......</a>
-                                </li>
-                                </ul>
-                            </div>
-                        </div>
-                        </li>
-                    </ul>
-                </li>
-                <li id="" class="frnKopf">
-                    <a href="" onclick="" target="_self"  class="frnKopflink">Events<i></i></a>
-                    <ul class="menu nested no-bullet">
-                        <li class="submenu-content">
-                        <div class="grid-x grid-padding-x grid-padding-y">
-                            <div class="cell large-3">
-                                <div class="submenu-title">
-                                    <!-- p tag durch editor ... -->
-                                    <p>Unsere
-                                        <strong>Events</strong>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="cell large-5 submenu-list">
-                                <ul class="no-bullet">
-                                <li><a href="" target="_self" >.....</a>
-                                </li>
-                                <li><a href="" target="_self" >.</a>
-                                </li>
-                                <li><a href="" target="_self" >.</a>
-                                </li>
-                                <li><a href="" target="_self" >..</a>
-                                </li>
-                                <li><a href="" target="_self" >....</a>
-                                </li>
-                                <li><a href="" target="_self" >....</a>
-                                </li>
-                                </ul>
-                            </div>
-                        </div>
-                        </li>
-                    </ul>
-                </li>
-                <li id="" class="frnKopf">
-                    <a href="" onclick="" target="_self"  class="frnKopflink">Gallery<i></i></a>
-                    <ul class="menu nested no-bullet">
-                        <li class="submenu-content">
-                        <div class="grid-x grid-padding-x grid-padding-y">
-                            <div class="cell large-3">
-                                <div class="submenu-title">
-                                    <!-- p tag durch editor ... -->
-                                    <p>Unsere
-                                        <strong>Gallery</strong>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="cell large-5 submenu-list">
-                                <ul class="no-bullet">
-                                <li><a href="" target="_self" >....</a>
-                                </li>
-
-                                <li><a href="" target="_self" >Kontakt</a>
-                                </li>
-                                </ul>
-                            </div>
-                        </div>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
-        <form autocomplete="off" class="search-container" action="/search" method="GET">
-            <div class="search-widget  autocomplete">
-            <span>
-            <button class="" type="button"  style="border-radius: 0px; height: 43px;
-               padding-left: 15px; padding-right: 15px; background: white;">
-            <img id="imgSearche" src="{{root}}assets/img/searchBlack.svg"  alt="">
-            </button>
-            </span>
-                <input id="myInput"  class="mdc-textfield__input search-input" type="text" name="myCountry"
-                       placeholder="Suche ..." aria-label="Search Google Design">
-            </div>
-        </form>
-        <div class="top-bar-right header-searchlg">
-            <ul class="menu horizontal no-bullet">
-                <li class="show-for-large">
-                    <button class="search-open-button" type="button" onclick="frnOpenSearch()">
-                        <img id="imgSearch" src="{{root}}assets/img/search1.svg" width="20px" height=auto alt="" style="cursor: pointer;">
-                        <img id="imgSearchMobileTableBlack" src="{{root}}assets/img/searchBlack.svg" width="20px" height=auto alt="" style="cursor: pointer;">
-                    </button>
-                </li>
-                <li>
-                    <div id="" class="active">
-
-                        DE
+                <div class="nav-actions">
+                    <div class="lang-switch">
+                        <span class="lang is-active">DE</span>
+                        <a class="lang" href="">EN</a>
                     </div>
-                </li>
-                <li>
-                    <div id="">
-                        <a  href="">EN</a>
-                        <!--                EN-->
-                    </div>
-                </li>
-                <li class="">
-                    <a href="" target="_blank" rel="noopener nofollow" class="" aria-label="Karriere">
-                        <button type="button" class="button btn-arrow white" tabindex="-1">
-                            Join Us
-                        </button>
+                    <a href="" target="_blank" rel="noopener nofollow" class="action-pill">
+                        Join Us
                     </a>
-                </li>
-                <li class="">
-                    <a href="{{root}}login.html" target="_self" rel="noopener" class="login_link" aria-label="Login">
-                        <span class="login_btn btn-arrow white" role="button" tabindex="-1">Login</span>
+                    <a href="{{root}}login.html" class="action-pill is-accent" aria-label="Login">
+                        Login
                     </a>
-                </li>
-            </ul>
+                </div>
+            </div>
+            <label class="nav-toggle" for="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+            </label>
         </div>
     </div>
 
+    <div class="header-spacer" aria-hidden="true"></div>
 
     <div class="channel-title">
-        <!-- p tag durch editor ... -->
         <p>Nepalese Football
             <strong>Club Hamburg E.V</strong>
         </p>
@@ -315,6 +151,4 @@
     <div class="main-video">
         <img data-interchange="[https://nfchhamburg.wordpress.com/wp-content/uploads/2023/04/2-1.jpg, small], [https://nfchhamburg.wordpress.com/wp-content/uploads/2023/04/2-1.jpg, medium], [https://nfchhamburg.wordpress.com/wp-content/uploads/2023/04/2-1.jpg, large]" alt="" data-resize="o8xpb0-interchange" id="o8xpb0-interchange" src="https://nfchhamburg.wordpress.com/wp-content/uploads/2023/04/2-1.jpg" data-events="resize">
     </div>
-
-
 </header>
