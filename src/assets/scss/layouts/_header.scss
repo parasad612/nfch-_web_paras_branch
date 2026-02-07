@@ -161,15 +161,13 @@
 
   .nav-dropdown {
     position: absolute;
-    top: calc(100% - 1px);
-    left: 0;
+    top: calc(100% + 8px);
+    left: 50%;
     right: auto;
-    transform: none;
+    transform: translateX(-50%);
     width: max-content;
-    max-width: 96vw;
-    min-width: 360px;
-    max-width: 92vw;
-    min-width: 0;
+    min-width: 220px;
+    max-width: 90vw;
     height: auto;
     padding: 10px 0 0;
     overflow: visible;
@@ -189,7 +187,7 @@
     opacity: 1;
     pointer-events: auto;
     visibility: visible;
-    transform: none;
+    transform: translateX(-50%);
   }
 
   .nav-item:before {
@@ -232,14 +230,15 @@
     li {
       margin-bottom: 0;
     }
-    a {
+    a {   // work2
       padding: 8px 12px;
       display: inline-block;
-      border-radius: 999px;
+      border-radius: 5px;
       text-align: center;
       min-width: 70%;
-      background: #ffffff;
-      color: #0f172a;
+      background: rgba(77, 75, 73, 0.9);
+      color: #f7f7f8;
+      border: 1px solid var(--glass-border);
       position: relative;
       font-size: 16px;
       font-weight: 600;
@@ -347,14 +346,21 @@
         transform: translateY(0);
       }
     }
-    &.is-accent {
-      background: rgba(255, 255, 255, 0.12);
-      color: rgba(245, 247, 252, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: none;
-      &:before {
-        background: #d11b3a;
-      }
+  }
+
+  .action-pill-join {
+    &:before {
+      background: #1e4ed8;
+    }
+  }
+
+  .action-pill-login {
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(245, 247, 252, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: none;
+    &:before {
+      background: #d11b3a;
     }
   }
 
