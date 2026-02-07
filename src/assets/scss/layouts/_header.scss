@@ -1,10 +1,10 @@
 #header.site-header {
-  --glass-accent: #ff3b5b;
-  --glass-bg: rgba(18, 20, 24, 0.45);
-  --glass-border: rgba(255, 255, 255, 0.25);
+  --nav-blue: #092043;
+  --nav-blue-soft: #0f2d5a;
+  --nav-blue-accent: #1c3f76;
   --glass-height: 80px;
   --glass-gap: 26px;
-  color: #f6f7fb;
+  color: #e8eef7;
   position: relative;
   z-index: 50;
   a {
@@ -31,15 +31,11 @@
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 18px;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 999px;
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(5, 85, 233, 0.2);
+    background: var(--nav-blue);
+    border: 1px solid var(--nav-blue-accent);
+    border-radius: 10px;
     pointer-events: auto;
     overflow: visible;
-    will-change: transform;
   }
 
   .brand {
@@ -48,8 +44,8 @@
     gap: 10px;
     padding: 6px 8px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--nav-blue-soft);
+    border: 1px solid var(--nav-blue-accent);
   }
 
   .nav-menu {
@@ -61,7 +57,6 @@
     width: 100%;
     background: transparent;
     border: none;
-    border-radius: 0;
     padding: 0;
     display: inline-flex;
     align-items: center;
@@ -121,41 +116,35 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 16px;
+      padding: 8px 10px;
       width: 100%;
       justify-content: center;
-      border-radius: 999px;
+      border-radius: 0;
       position: relative;
       font-size: 16px;
       font-weight: 600;
       letter-spacing: 0.2px;
-      color: rgba(244, 250, 246, 0.92);
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      color: #d7e3f4;
       &:after {
         content: "";
         position: absolute;
-        left: 24px;
-        right: 24px;
-        bottom: 6px;
+        left: 30%;
+        right: 30%;
+        bottom: 4px;
         height: 2px;
         background: currentColor;
         transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.2s ease;
+        transform-origin: center;
       }
     }
     &.is-current > a,
     > a:hover,
-    > a:focus-visible {     //work1
-      background: rgba(255, 255, 255, 0.22);
-      color: #dce0e7;
-      transform: translateY(-1px);
-    }
-    > a:hover,
     > a:focus-visible {
-      &:after {
-        transform: scaleX(1);
-      }
+      color: #ffffff;
+    }
+    > a:hover:after,
+    > a:focus-visible:after {
+      transform: scaleX(1);
     }
   }
 
@@ -174,12 +163,9 @@
     border-radius: 0;
     background: transparent;
     border: none;
-    backdrop-filter: none;
     pointer-events: none;
     visibility: hidden;
     z-index: 10;
-    will-change: opacity, transform;
-    contain: layout paint;
   }
 
   .nav-item:hover .nav-dropdown,
@@ -187,7 +173,6 @@
     opacity: 1;
     pointer-events: auto;
     visibility: visible;
-    transform: translateX(-50%);
   }
 
   .nav-item:before {
@@ -214,7 +199,7 @@
       white-space: nowrap;
     }
     strong {
-      color: var(--glass-accent);
+      color: #c62828;
     }
   }
 
@@ -230,15 +215,16 @@
     li {
       margin-bottom: 0;
     }
-    a {   // work2
+    a,
+    .nav-logout {
       padding: 8px 12px;
       display: inline-block;
-      border-radius: 5px;
+      border-radius: 0;
       text-align: center;
       min-width: 70%;
-      background: rgba(77, 75, 73, 0.9);
-      color: #f7f7f8;
-      border: 1px solid var(--glass-border);
+      background: var(--nav-blue);
+      color: #d7e3f4;
+      border: 1px solid var(--nav-blue-accent);
       position: relative;
       font-size: 16px;
       font-weight: 600;
@@ -252,11 +238,10 @@
         background: currentColor;
         transform: scaleX(0);
         transform-origin: left;
-        transition: transform 0.2s ease;
       }
       &:hover {
-        background: #f8fafc;
-        color: #0f172a;
+        background: var(--nav-blue-soft);
+        color: #ffffff;
         &:after {
           transform: scaleX(1);
         }
@@ -264,37 +249,7 @@
     }
 
     .nav-logout {
-      padding: 8px 12px;
-      display: inline-block;
-      border-radius: 5px;
-      text-align: center;
-      min-width: 70%;
-      background: rgba(77, 75, 73, 0.9);
-      color: #f7f7f8;
-      border: 1px solid var(--glass-border);
-      position: relative;
-      font-size: 16px;
-      font-weight: 600;
       cursor: pointer;
-      &:after {
-        content: "";
-        position: absolute;
-        left: 10px;
-        right: 10px;
-        bottom: 2px;
-        height: 2px;
-        background: currentColor;
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.2s ease;
-      }
-      &:hover {
-        background: #f8fafc;
-        color: #0f172a;
-        &:after {
-          transform: scaleX(1);
-        }
-      }
     }
   }
 
@@ -319,12 +274,6 @@
     min-width: 200px;
   }
 
-  .nav-item-auth .nav-dropdown {
-    opacity: 0;
-    pointer-events: none;
-    visibility: hidden;
-  }
-
   .nav-item-auth:not(.is-authenticated) .nav-dropdown {
     display: none;
   }
@@ -339,22 +288,17 @@
 
   .icon-btn {
     border: none;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: var(--nav-blue);
+    border: 1px solid var(--nav-blue-accent);
     width: 36px;
     height: 36px;
-    border-radius: 50%;
+    border-radius: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
     img {
       filter: brightness(0) invert(1);
-    }
-    &:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
   }
 
@@ -379,23 +323,20 @@
     display: inline-flex;
     align-items: center;
     padding: 9px 18px;
-    border-radius: 999px;
+    border-radius: 0;
     font-size: 14px;
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: rgba(245, 247, 252, 0.95);
+    background: var(--nav-blue);
+    border: 1px solid var(--nav-blue-accent);
+    color: #d7e3f4;
     position: relative;
     overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease;
     &:before {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 100%;
-      background: #1e4ed8;
+      inset: 0;
+      background: var(--nav-blue-accent);
       transform: translateY(100%);
       transition: transform 0.25s ease;
       z-index: 0;
@@ -405,7 +346,6 @@
       z-index: 1;
     }
     &:hover {
-      transform: translateY(-1px);
       color: #ffffff;
       &:before {
         transform: translateY(0);
@@ -413,28 +353,18 @@
     }
   }
 
-  .action-pill-join {
-    &:before {
-      background: #1e4ed8;
-    }
-  }
-
   .action-pill-login {
-    background: rgba(255, 255, 255, 0.12);
-    color: rgba(245, 247, 252, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: none;
+    background: var(--nav-blue-soft);
     &:before {
-      background: #d11b3a;
+      background: #c62828;
     }
   }
 
   .nav-item-login .nav-login {
-    background: linear-gradient(120deg, var(--glass-accent), #ff7b8f);
+    background: var(--nav-blue-accent);
     color: #ffffff;
-    border: none;
+    border: 1px solid #2a4e8a;
     padding: 8px 18px;
-    box-shadow: 0 12px 24px rgba(255, 59, 91, 0.35);
   }
 
   .nav-toggle-input {
@@ -448,9 +378,9 @@
     justify-self: end;
     width: 42px;
     height: 42px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    background: var(--nav-blue);
+    border: 1px solid var(--nav-blue-accent);
     align-items: center;
     justify-content: center;
     gap: 6px;
@@ -472,8 +402,6 @@
     .header-inner {
       grid-template-columns: auto auto;
       padding: 10px 14px;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
     }
 
     .nav-menu {
@@ -482,22 +410,15 @@
       left: 20px;
       right: 20px;
       padding: 12px;
-      border-radius: 24px;
-      background: rgba(12, 14, 18, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border-radius: 0;
+      background: var(--nav-blue);
+      border: 1px solid var(--nav-blue-accent);
       display: flex;
       flex-direction: column;
       gap: 12px;
       opacity: 0;
       pointer-events: none;
       transform: translate3d(0, -8px, 0);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      will-change: opacity, transform;
-      content-visibility: auto;
-      contain: layout paint;
     }
 
     .nav-pill {
@@ -533,26 +454,23 @@
       grid-area: link;
       width: 100%;
       justify-content: space-between;
-      padding: 8px 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 0;
+      background: transparent;
+      border: none;
     }
 
     .nav-dropdown {
       grid-area: dropdown;
-      position: static;
+      position: relative;
       transform: none;
       margin-top: 2px;
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--nav-blue);
       padding: 12px;
       max-height: 0;
       opacity: 0;
       visibility: hidden;
       overflow: hidden;
       pointer-events: none;
-      transition: max-height 0.25s ease, opacity 0.2s ease;
-      content-visibility: auto;
-      contain: layout paint;
     }
 
     .submenu-list li {
@@ -568,13 +486,6 @@
 
     .submenu-toggle:checked ~ .submenu-caret:after {
       transform: rotate(0deg);
-    }
-
-    .submenu-toggle:checked ~ .nav-dropdown {
-      max-height: 520px;
-      opacity: 1;
-      pointer-events: auto;
-      visibility: visible;
     }
 
     .nav-item:hover .nav-dropdown,
