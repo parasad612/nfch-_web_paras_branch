@@ -51,9 +51,9 @@ function updateAccountUI(user, isAdmin) {
 
   // Profile Page
   const greetEl = document.getElementById("greetUser");
-  if (greetEl) {
-    greetEl.textContent = name;
-  }
+  const adminModeEl = document.getElementById("adminModeValue");
+  greetEl.textContent = name;
+  adminModeEl.textContent = isAdmin ? "ON" : "OFF";
 
   // Admin Panel
   setAdminUI(isAdmin);

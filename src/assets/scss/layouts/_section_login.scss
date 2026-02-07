@@ -1,20 +1,76 @@
 .auth-box {
-  max-width: 420px;
-  margin: 0 auto;
-  padding: 24px;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0 40px;
   text-align: center;
+  background: rgb(41, 53, 83);
+  border: 1px solid rgba(110, 124, 151, 0.35);
+  box-shadow: 0 18px 40px rgba(3, 12, 26, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
 }
 
-.auth-box input {
+.auth-inner {
+  max-width: 300px;
   width: 100%;
-  margin: 8px 0;
+  margin: 0 auto;
+}
+
+.auth-box .login-form,
+.auth-box .register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .auth-box .button-row {
   display: flex;
   gap: 12px;
   justify-content: center;
-  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1px solid rgba(110, 124, 151, 0.35);
+  background: rgba(9, 32, 67, 0.6);
+  color: #f6f7fb;
+}
+
+.auth-box button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 28px;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 600;
+  background: rgba(110, 124, 151, 0.22);
+  border: 1px solid rgba(110, 124, 151, 0.38);
+  color: #b8d9ff;
+  transition: transform 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.auth-box button:hover {
+  transform: translateY(-1px);
+  color: rgba(246, 250, 255);
+  background-color: rgba(149, 159, 180, 0.22);
+}
+
+.auth-box h2 {
+  color: #ffffff;
+}
+
+.auth-box button:focus-visible {
+  outline: 2px solid #ff7b8f;
+  outline-offset: 2px;
 }
 
 .auth-box .is-hidden {
