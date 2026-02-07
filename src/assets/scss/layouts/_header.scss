@@ -478,11 +478,12 @@
     border: 1px solid rgba(110, 124, 151, 0.38);
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    flex-direction: column;
+    gap: 4px;
     cursor: pointer;
     span {
       display: block;
-      width: 18px;
+      width: 20px;
       height: 2px;
       border-radius: 2px;
       background: #ffffff;
