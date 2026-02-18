@@ -87,7 +87,7 @@ function initAuthUI() {
   });
 
   if (registerSubmitBtn) registerSubmitBtn.onclick = async () => {
-    if (registerSubmitBtn.disabled) return;
+    if (registerSubmitBtn.disabled || registerSubmitBtn.dataset.busy === "1") return;
 
     const email = document.getElementById("registerEmail")?.value?.trim();
     const password = document.getElementById("registerPassword")?.value;
@@ -99,6 +99,7 @@ function initAuthUI() {
     }
 
     registerSubmitBtn.disabled = true;
+    registerSubmitBtn.dataset.busy = "1";
 
     try {
       let profilePhotoUrl = "";
@@ -115,7 +116,22 @@ function initAuthUI() {
       setMessage(messageEl, "Account created. Redirecting...");
       location.assign("profile.html");
     } catch (err) {
+      /* Error handling to avoid double register calls */
+      const isDuplicateAfterSuccess =
+        err?.code === "auth/email-already-in-use" &&
+        auth.currentUser?.email &&
+        auth.currentUser.email.toLowerCase() === email.toLowerCase();
+
+      if (isDuplicateAfterSuccess) {
+        setMessage(messageEl, "Account created. Redirecting...");
+        location.assign("profile.html");
+        return;
+      }
+
       setMessage(messageEl, err?.message || "Registration failed.");
+    } finally {
+      registerSubmitBtn.disabled = false;
+      delete registerSubmitBtn.dataset.busy;
     }
   };
 
