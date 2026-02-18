@@ -5,6 +5,7 @@ import { uploadJpgToCloudinary } from "./cloudinary";
 
 const ADMIN_COLLECTION = "admins";
 const DEFAULT_PROFILE_PICTURE = "assets/img/logo_new.png";
+const AUTH_UI_HINT_KEY = "nfch_auth_hint";
 
 async function isAdminUser(uid) {
   if (!uid) return false;
@@ -15,8 +16,11 @@ async function isAdminUser(uid) {
 }
 
 async function handleAuthChange(user) {
+  /* To load navbar faster */
+  saveNavbarCache(user);
+  updateAccountUI(user, false);
+
   if (!user) {
-    updateAccountUI(null, false);
     return;
   }
   try {
@@ -108,6 +112,11 @@ export async function setAdminByUid(uid, meta = {}) {
 
 function initAccountUI() {
   setAdminUI(false);
+
+  /* To load navbar faster */
+  updateAccountUI(auth.currentUser || loadNavbarCache(), false);
+
+  /* Main */
   onAuthStateChanged(auth, handleAuthChange);
   initProfilePictureUploader();
 }
@@ -163,4 +172,32 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initAccountUI);
 } else {
   initAccountUI();
+}
+
+/* To load navbar faster */
+function saveNavbarCache(user) {
+  try {
+    if (!user) {
+      localStorage.removeItem(AUTH_UI_HINT_KEY);
+      return;
+    }
+    localStorage.setItem(
+      AUTH_UI_HINT_KEY,
+      JSON.stringify({
+        uid: user.uid || "",
+        displayName: user.displayName || "",
+        email: user.email || "",
+        photoURL: user.photoURL || ""
+      })
+    );
+  } catch (err) {}
+}
+
+function loadNavbarCache() {
+  try {
+    const raw = localStorage.getItem(AUTH_UI_HINT_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (err) {
+    return null;
+  }
 }
