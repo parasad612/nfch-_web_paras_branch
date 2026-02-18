@@ -4,6 +4,7 @@ import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import { uploadJpgToCloudinary } from "./cloudinary";
 
 const ADMIN_COLLECTION = "admins";
+const USER_COLLECTION = "users";
 const DEFAULT_PROFILE_PICTURE = "assets/img/logo_new.png";
 const AUTH_UI_HINT_KEY = "nfch_auth_hint";
 
@@ -15,6 +16,12 @@ async function isAdminUser(uid) {
   return data?.role === "admin" && data?.active !== false;
 }
 
+async function getUserProfileData(uid) {
+  if (!uid) return null;
+  const userDoc = await getDoc(doc(db, USER_COLLECTION, uid));
+  return userDoc.exists() ? userDoc.data() : null;
+}
+
 async function handleAuthChange(user) {
   /* To load navbar faster */
   saveNavbarCache(user);
@@ -24,8 +31,8 @@ async function handleAuthChange(user) {
     return;
   }
   try {
-    const isAdmin = await isAdminUser(user.uid);
-    updateAccountUI(user, isAdmin);
+    const [isAdmin, userProfile] = await Promise.all([isAdminUser(user.uid), getUserProfileData(user.uid)]);
+    updateAccountUI(user, isAdmin, userProfile);
   } catch (err) {
     console.error("Admin check failed:", err);
     updateAccountUI(user, false);
@@ -34,12 +41,15 @@ async function handleAuthChange(user) {
 
 // Main function to update UI based on account role
 
-function updateAccountUI(user, isAdmin) {
+function updateAccountUI(user, isAdmin, userProfile = null) {
   const loginLink = document.querySelector(".action-pill-login");
   const loginText = document.getElementById("navLoginText") || loginLink?.querySelector("span");
   const loginAvatar = document.getElementById("navLoginAvatar");
   const authMenu = document.querySelector(".nav-item-auth");
-  const name = user?.email || "User";
+  const firstName = userProfile?.displayName || user?.displayName || "User";
+  const lastName = userProfile?.lastName || "-";
+  const email = user?.email || userProfile?.email || "-";
+  const name = firstName || user?.email || "User";
 
   // Navbar
   if (loginText) {
@@ -60,9 +70,15 @@ function updateAccountUI(user, isAdmin) {
 
   // Profile Page
   const greetEl = document.getElementById("greetUser");
+  const profileNameEl = document.getElementById("profileNameValue");
+  const profileLastNameEl = document.getElementById("profileLastNameValue");
+  const profileEmailEl = document.getElementById("profileEmailValue");
   const adminModeEl = document.getElementById("adminModeValue");
   const profileImageEl = document.getElementById("profileAvatarImage");
   if (greetEl) greetEl.textContent = name;
+  if (profileNameEl) profileNameEl.textContent = firstName;
+  if (profileLastNameEl) profileLastNameEl.textContent = lastName;
+  if (profileEmailEl) profileEmailEl.textContent = email;
   if (adminModeEl) adminModeEl.textContent = isAdmin ? "ON" : "OFF";
   if (profileImageEl) {
     profileImageEl.src = user?.photoURL || DEFAULT_PROFILE_PICTURE;

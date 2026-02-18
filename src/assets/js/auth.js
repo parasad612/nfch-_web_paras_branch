@@ -1,10 +1,11 @@
-import { auth } from "./firebase";
+import { auth, db } from "./firebase";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
   updateProfile
 } from "firebase/auth";
+import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { uploadJpgToCloudinary } from "./cloudinary";
 
 function setMessage(el, text) {
@@ -89,12 +90,14 @@ function initAuthUI() {
   if (registerSubmitBtn) registerSubmitBtn.onclick = async () => {
     if (registerSubmitBtn.disabled || registerSubmitBtn.dataset.busy === "1") return;
 
+    const firstName = document.getElementById("registerName")?.value?.trim();
+    const lastName = document.getElementById("registerLastName")?.value?.trim();
     const email = document.getElementById("registerEmail")?.value?.trim();
     const password = document.getElementById("registerPassword")?.value;
     const profilePhotoFile = document.getElementById("registerPhoto")?.files?.[0];
     setMessage(messageEl, "");
-    if (!email || !password) {
-      setMessage(messageEl, "Please enter email and password.");
+    if (!firstName || !lastName || !email || !password) {
+      setMessage(messageEl, "Please fill in all required fields.");
       return;
     }
 
@@ -109,9 +112,22 @@ function initAuthUI() {
       }
 
       const createdUser = await createUserWithEmailAndPassword(auth, email, password);
-      if (profilePhotoUrl) {
-        await updateProfile(createdUser.user, { photoURL: profilePhotoUrl });
-      }
+      await updateProfile(createdUser.user, {
+        displayName: firstName,
+        ...(profilePhotoUrl ? { photoURL: profilePhotoUrl } : {})
+      });
+
+      await setDoc(
+        doc(db, "users", createdUser.user.uid),
+        {
+          displayName: firstName,
+          lastName,
+          email,
+          photoURL: profilePhotoUrl || "",
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
 
       setMessage(messageEl, "Account created. Redirecting...");
       location.assign("profile.html");
