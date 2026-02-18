@@ -1,8 +1,10 @@
 import { auth, db } from "./firebase";
-import { onAuthStateChanged } from "firebase/auth";
+import { onAuthStateChanged, updateProfile } from "firebase/auth";
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
+import { uploadJpgToCloudinary } from "./cloudinary";
 
 const ADMIN_COLLECTION = "admins";
+const DEFAULT_PROFILE_PICTURE = "assets/img/logo_new.png";
 
 async function isAdminUser(uid) {
   if (!uid) return false;
@@ -52,8 +54,12 @@ function updateAccountUI(user, isAdmin) {
   // Profile Page
   const greetEl = document.getElementById("greetUser");
   const adminModeEl = document.getElementById("adminModeValue");
-  greetEl.textContent = name;
-  adminModeEl.textContent = isAdmin ? "ON" : "OFF";
+  const profileImageEl = document.getElementById("profileAvatarImage");
+  if (greetEl) greetEl.textContent = name;
+  if (adminModeEl) adminModeEl.textContent = isAdmin ? "ON" : "OFF";
+  if (profileImageEl) {
+    profileImageEl.src = user?.photoURL || DEFAULT_PROFILE_PICTURE;
+  }
 
   // Admin Panel
   setAdminUI(isAdmin);
@@ -100,6 +106,48 @@ export async function setAdminByUid(uid, meta = {}) {
 function initAccountUI() {
   setAdminUI(false);
   onAuthStateChanged(auth, handleAuthChange);
+  initProfilePictureUploader();
+}
+
+function initProfilePictureUploader() {
+  const profilePhotoInput = document.getElementById("profilePhotoInput");
+  const profilePhotoBtn = document.getElementById("profilePhotoSaveBtn");
+  const profilePhotoMessageEl = document.getElementById("profilePhotoMessage");
+
+  if (!profilePhotoInput || !profilePhotoBtn) {
+    return;
+  }
+
+  profilePhotoBtn.addEventListener("click", async () => {
+    const currentUser = auth.currentUser;
+    const selectedFile = profilePhotoInput.files?.[0];
+
+    if (!currentUser) {
+      if (profilePhotoMessageEl) profilePhotoMessageEl.textContent = "Please log in first.";
+      return;
+    }
+    if (!selectedFile) {
+      if (profilePhotoMessageEl) profilePhotoMessageEl.textContent = "Please select a JPG file.";
+      return;
+    }
+
+    try {
+      profilePhotoBtn.disabled = true;
+      if (profilePhotoMessageEl) profilePhotoMessageEl.textContent = "Uploading profile picture...";
+      const imageUrl = await uploadJpgToCloudinary(selectedFile);
+      await updateProfile(currentUser, { photoURL: imageUrl });
+      const profileImageEl = document.getElementById("profileAvatarImage");
+      if (profileImageEl) profileImageEl.src = imageUrl;
+      if (profilePhotoMessageEl) profilePhotoMessageEl.textContent = "Profile picture updated.";
+      profilePhotoInput.value = "";
+    } catch (err) {
+      if (profilePhotoMessageEl) {
+        profilePhotoMessageEl.textContent = err?.message || "Could not update profile picture.";
+      }
+    } finally {
+      profilePhotoBtn.disabled = false;
+    }
+  });
 }
 
 if (typeof window !== "undefined") {

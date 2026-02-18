@@ -1,5 +1,11 @@
 <div class="profile-box">
     <h3>Hello <span id="greetUser"></span>!</h3>
+    <div class="profile-photo-card">
+        <img id="profileAvatarImage" src="assets/img/logo_new.png" alt="Profile picture" width="120" height="120" />
+        <input id="profilePhotoInput" type="file" accept=".jpg,.jpeg,image/jpeg" />
+        <button id="profilePhotoSaveBtn" type="button">Change Profile Picture</button>
+        <p id="profilePhotoMessage"></p>
+    </div>
     <h3>Admin Mode : <span id="adminModeValue"></span>!</h3>
     <div class="callout primary" data-admin-only hidden aria-hidden="true">
         <h3>Admin Panel (Example)</h3>

@@ -1,20 +1,22 @@
 <div class="auth-box">
   <div class="auth-inner">
-    <h2>Login</h2>
-
     <div class="login-form">
+      <h2>Login</h2>
       <input id="email" type="email" placeholder="Email" />
       <input id="password" type="password" placeholder="Password" />
 
       <div class="button-row">
         <button id="loginBtn" type="button">Login</button>
-        <button id="registerBtn" type="button">Register</button>
+        <button id="registerBtn" type="button">Sign Up</button>
       </div>
     </div>
 
     <div class="register-form is-hidden">
+      <h2>Sign Up</h2>
       <input id="registerEmail" type="email" placeholder="Email" />
       <input id="registerPassword" type="password" placeholder="Password" />
+      <small style="color: white; font-weight: bold;" class="auth-help-text">Profile Picture</small>
+      <input id="registerPhoto" type="file" accept=".jpg,.jpeg,image/jpeg" />
 
       <div class="button-row">
         <button id="registerSubmitBtn" type="button">Create Account</button>

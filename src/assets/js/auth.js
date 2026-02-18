@@ -2,8 +2,10 @@ import { auth } from "./firebase";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut
+  signOut,
+  updateProfile
 } from "firebase/auth";
+import { uploadJpgToCloudinary } from "./cloudinary";
 
 function setMessage(el, text) {
   if (!el) return;
@@ -83,6 +85,7 @@ function initAuthUI() {
   registerSubmitBtn?.addEventListener("click", async () => {
     const email = document.getElementById("registerEmail")?.value?.trim();
     const password = document.getElementById("registerPassword")?.value;
+    const profilePhotoFile = document.getElementById("registerPhoto")?.files?.[0];
     setMessage(messageEl, "");
     if (!email || !password) {
       setMessage(messageEl, "Please enter email and password.");
@@ -90,7 +93,17 @@ function initAuthUI() {
     }
 
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      let profilePhotoUrl = "";
+      if (profilePhotoFile) {
+        setMessage(messageEl, "Uploading profile photo...");
+        profilePhotoUrl = await uploadJpgToCloudinary(profilePhotoFile);
+      }
+
+      const createdUser = await createUserWithEmailAndPassword(auth, email, password);
+      if (profilePhotoUrl) {
+        await updateProfile(createdUser.user, { photoURL: profilePhotoUrl });
+      }
+
       setMessage(messageEl, "Account created. You can now log in.");
       toggleForms(loginForm, registerForm, false);
     } catch (err) {
