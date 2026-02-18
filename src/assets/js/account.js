@@ -33,18 +33,21 @@ async function handleAuthChange(user) {
 function updateAccountUI(user, isAdmin) {
   const loginLink = document.querySelector(".action-pill-login");
   const loginText = document.getElementById("navLoginText") || loginLink?.querySelector("span");
+  const loginAvatar = document.getElementById("navLoginAvatar");
   const authMenu = document.querySelector(".nav-item-auth");
-  const name = user?.displayName || user?.email || "User";
+  const name = user?.email || "User";
 
   // Navbar
   if (loginText) {
     if (user) {
-      loginText.textContent = `Logged in as : ${name}`;
+      loginText.textContent = name;
+      if (loginAvatar) loginAvatar.src = user.photoURL || DEFAULT_PROFILE_PICTURE;
       loginLink?.setAttribute("aria-label", `Logged in as ${name}`);
       authMenu?.classList.remove("is-open");
       authMenu?.classList.add("is-authenticated");
     } else {
       loginText.textContent = "Login";
+      if (loginAvatar) loginAvatar.src = "";
       loginLink?.setAttribute("aria-label", "Login");
       authMenu?.classList.remove("is-open");
       authMenu?.classList.remove("is-authenticated");

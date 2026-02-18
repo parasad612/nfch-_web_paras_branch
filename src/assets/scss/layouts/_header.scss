@@ -443,17 +443,41 @@
   }
 
   .action-pill-login {
+    width: 140px;
+    min-width: 140px;
+    max-width: 140px;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    border: none;
     background: rgba(110, 124, 151, 0.22);
     color: rgba(246, 250, 255, 0.95);
-    border: 1px solid rgba(110, 124, 151, 0.38);
     box-shadow: none;
     text-decoration: none;
+    #navLoginAvatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: none;
+      flex: 0 0 24px;
+    }
+    #navLoginText {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     &:after {
       content: none;
     }
     &:before {
       background: #d11b3a;
     }
+  }
+
+  .nav-item-auth.is-authenticated .action-pill-login #navLoginAvatar {
+    display: block;
   }
 
   .nav-item-login .nav-login {
