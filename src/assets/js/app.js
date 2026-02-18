@@ -351,29 +351,31 @@ $(".publicationexpandableButtonUp").click(function() {
     });
 
 /* lax parallex x plugin setup config */
-    lax.init()
-    lax.addDriver('scrollY', function() {
-        return window.scrollY
-    })
-    lax.addElements('.decoration_left', {
-        scrollY: {
-            translateY: [
-                ["elInY", "elCenterY", "elOutY"],
-                ['screenHeight/4', 'screenHeight/10', 0],
+    if (typeof window.lax !== "undefined") {
+        lax.init()
+        lax.addDriver('scrollY', function() {
+            return window.scrollY
+        })
+        lax.addElements('.decoration_left', {
+            scrollY: {
+                translateY: [
+                    ["elInY", "elCenterY", "elOutY"],
+                    ['screenHeight/4', 'screenHeight/10', 0],
 
-            ]
-        }
-    })
+                ]
+            }
+        })
 
-    lax.addElements('.decoration_right', {
-        scrollY: {
+        lax.addElements('.decoration_right', {
+            scrollY: {
 
-            translateY: [
-                ["elInY", "elCenterY", "elOutY"],
-                ['screenHeight/4', 'screenHeight/10', 0],
-            ]
-        }
-    })
+                translateY: [
+                    ["elInY", "elCenterY", "elOutY"],
+                    ['screenHeight/4', 'screenHeight/10', 0],
+                ]
+            }
+        })
+    }
 
 });
 
@@ -394,7 +396,9 @@ $('#frnMain .menu').on('click', 'li', function(){
     $(this).addClass('is-active');
 });
 
-Frn.fireEvent('MainLibLoaded');
+if (window.Frn && typeof window.Frn.fireEvent === "function") {
+  window.Frn.fireEvent('MainLibLoaded');
+}
 
 
 

@@ -24,6 +24,10 @@ function toggleForms(loginForm, registerForm, showRegister) {
 }
 
 function initAuthUI() {
+  const authRoot = document.querySelector(".auth-box");
+  if (authRoot?.dataset.authInit === "1") return;
+  if (authRoot) authRoot.dataset.authInit = "1";
+
   const loginBtn = document.getElementById("loginBtn");
   const registerBtn = document.getElementById("registerBtn");
   const registerSubmitBtn = document.getElementById("registerSubmitBtn");
@@ -82,7 +86,9 @@ function initAuthUI() {
     toggleForms(loginForm, registerForm, true);
   });
 
-  registerSubmitBtn?.addEventListener("click", async () => {
+  if (registerSubmitBtn) registerSubmitBtn.onclick = async () => {
+    if (registerSubmitBtn.disabled) return;
+
     const email = document.getElementById("registerEmail")?.value?.trim();
     const password = document.getElementById("registerPassword")?.value;
     const profilePhotoFile = document.getElementById("registerPhoto")?.files?.[0];
@@ -91,6 +97,8 @@ function initAuthUI() {
       setMessage(messageEl, "Please enter email and password.");
       return;
     }
+
+    registerSubmitBtn.disabled = true;
 
     try {
       let profilePhotoUrl = "";
@@ -104,12 +112,12 @@ function initAuthUI() {
         await updateProfile(createdUser.user, { photoURL: profilePhotoUrl });
       }
 
-      setMessage(messageEl, "Account created. You can now log in.");
-      toggleForms(loginForm, registerForm, false);
+      setMessage(messageEl, "Account created. Redirecting...");
+      location.assign("profile.html");
     } catch (err) {
       setMessage(messageEl, err?.message || "Registration failed.");
     }
-  });
+  };
 
   registerCancelBtn?.addEventListener("click", () => {
     setMessage(messageEl, "");
