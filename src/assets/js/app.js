@@ -1,10 +1,6 @@
 import $ from 'jquery';
 
 import '../../../node_modules/slick-carousel/slick/slick.min';
-import './auth';
-import './account';
-import './news';
-import './gallery';
 //import Frn from './global/frn';
 
 
@@ -400,6 +396,29 @@ $('#frnMain .menu').on('click', 'li', function(){
 
 if (window.Frn && typeof window.Frn.fireEvent === "function") {
   window.Frn.fireEvent('MainLibLoaded');
+}
+
+const page = location.pathname
+  .replace(/\/$/, '')
+  .split('/')
+  .pop()
+  ?.replace('.html', '')
+  .toLowerCase();
+
+if (document.querySelector('.nav-item-auth')) {
+  import('./account').catch((err) => console.error('Failed to load account module', err));
+}
+
+if (page === 'login') {
+  import('./auth').catch((err) => console.error('Failed to load auth module', err));
+}
+
+if (page === 'news' || page === 'news_article') {
+  import('./news').catch((err) => console.error('Failed to load news module', err));
+}
+
+if (page === 'gallery') {
+  import('./gallery').catch((err) => console.error('Failed to load gallery module', err));
 }
 
 
