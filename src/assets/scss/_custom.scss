@@ -18,6 +18,10 @@
 @import "global/resusable";
 @import "global/typography";
 
+[data-admin-only][hidden] {
+  display: none !important;
+}
+
 //@include foundation-xy-grid-classes;
 @include foundation-prototype-spacing-between;
 
