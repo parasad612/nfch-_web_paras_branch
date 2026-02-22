@@ -7,6 +7,7 @@ import {
 } from "firebase/auth";
 import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { uploadJpgToCloudinary } from "./cloudinary";
+import { confirmModal } from "./confirm-modal";
 
 function setMessage(el, text) {
   if (!el) return;
@@ -47,6 +48,13 @@ function initAuthUI() {
   });
 
   logoutBtn?.addEventListener("click", async () => {
+    const confirmed = await confirmModal({
+      title: "Log out",
+      message: "Are you sure you want to log out now?",
+      confirmLabel: "Log out"
+    });
+    if (!confirmed) return;
+
     try {
       await signOut(auth);
       authMenu?.classList.remove("is-open");

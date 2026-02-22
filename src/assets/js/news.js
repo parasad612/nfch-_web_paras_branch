@@ -13,12 +13,32 @@ import {
   serverTimestamp
 } from "firebase/firestore";
 import { uploadImageToCloudinary } from "./cloudinary";
+import { confirmModal } from "./confirm-modal";
 
 const ADMIN_COLLECTION = "admins";
 const NEWS_COLLECTION = "newsArticles";
 const FALLBACK_COVER_IMAGE = "assets/img/logo_new.png";
 const NEWS_LIKES = "likes";
 const NEWS_COMMENTS = "comments";
+let newsInitialized = false;
+const COMMENT_DEDUPE_WINDOW_MS = 15000;
+
+function hashText(input) {
+  let hash = 0;
+  const text = String(input || "");
+  for (let i = 0; i < text.length; i += 1) {
+    hash = (hash << 5) - hash + text.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash).toString(36);
+}
+
+function buildCommentDedupeId(articleId, uid, text) {
+  const bucket = Math.floor(Date.now() / COMMENT_DEDUPE_WINDOW_MS);
+  const compactText = text.replace(/\s+/g, " ").trim().toLowerCase();
+  const digest = hashText(`${articleId}|${uid}|${compactText}`);
+  return `${uid}_${bucket}_${digest}`;
+}
 
 function pageName() {
   return (
@@ -92,7 +112,12 @@ function renderArticleList(articles, canDeleteArticles = false) {
       removeBtn.hidden = false;
       removeBtn.removeAttribute("aria-hidden");
       removeBtn.addEventListener("click", async () => {
-        if (!window.confirm("Remove this article?")) return;
+        const confirmed = await confirmModal({
+          title: "Remove article",
+          message: "Are you sure you want to remove this article?",
+          confirmLabel: "Remove article"
+        });
+        if (!confirmed) return;
         removeBtn.disabled = true;
         try {
           await deleteDoc(doc(db, NEWS_COLLECTION, item.id));
@@ -237,9 +262,16 @@ async function loadArticleDetail() {
     if (removeBtn && canDeleteArticle) {
       removeBtn.hidden = false;
       removeBtn.removeAttribute("aria-hidden");
-      removeBtn.addEventListener("click", async () => {
-        if (!window.confirm("Remove this article?")) return;
+      removeBtn.onclick = async () => {
+        if (removeBtn.disabled || removeBtn.dataset.busy === "1") return;
+        const confirmed = await confirmModal({
+          title: "Remove article",
+          message: "Are you sure you want to remove this article?",
+          confirmLabel: "Remove article"
+        });
+        if (!confirmed) return;
         removeBtn.disabled = true;
+        removeBtn.dataset.busy = "1";
         try {
           await deleteDoc(doc(db, NEWS_COLLECTION, articleId));
           location.assign("news.html");
@@ -247,8 +279,9 @@ async function loadArticleDetail() {
           console.error(err);
           setText(messageEl, "Could not remove article.");
           removeBtn.disabled = false;
+          delete removeBtn.dataset.busy;
         }
-      });
+      };
     }
 
     setupArticleReactions(articleId);
@@ -326,6 +359,12 @@ async function loadComments(articleId, canDelete = false) {
       removeBtn.className = "news-comment__remove";
       removeBtn.textContent = "🗑️ Remove";
       removeBtn.addEventListener("click", async () => {
+        const confirmed = await confirmModal({
+          title: "Remove comment",
+          message: "Are you sure you want to remove this comment?",
+          confirmLabel: "Remove comment"
+        });
+        if (!confirmed) return;
         removeBtn.disabled = true;
         try {
           await deleteDoc(doc(db, NEWS_COLLECTION, articleId, NEWS_COMMENTS, row.id));
@@ -375,7 +414,8 @@ async function setupArticleReactions(articleId) {
     setReactionMessage("Could not load comments.", true);
   });
 
-  likeBtn.addEventListener("click", async () => {
+  likeBtn.onclick = async () => {
+    if (likeBtn.disabled || likeBtn.dataset.busy === "1") return;
     const user = auth.currentUser;
     if (!user) {
       setReactionMessage("Log in to leave a ❤️ or 💬.", true);
@@ -383,6 +423,7 @@ async function setupArticleReactions(articleId) {
     }
 
     likeBtn.disabled = true;
+    likeBtn.dataset.busy = "1";
     try {
       const likeRef = doc(db, NEWS_COLLECTION, articleId, NEWS_LIKES, user.uid);
       if (likeBtn.classList.contains("is-liked")) {
@@ -397,10 +438,12 @@ async function setupArticleReactions(articleId) {
       setReactionMessage("Could not update like.", true);
     } finally {
       likeBtn.disabled = false;
+      delete likeBtn.dataset.busy;
     }
-  });
+  };
 
-  commentBtn.addEventListener("click", async () => {
+  commentBtn.onclick = async () => {
+    if (commentBtn.disabled || commentBtn.dataset.busy === "1") return;
     const user = auth.currentUser;
     if (!user) {
       setReactionMessage("Log in to leave a ❤️ or 💬.", true);
@@ -414,8 +457,17 @@ async function setupArticleReactions(articleId) {
     }
 
     commentBtn.disabled = true;
+    commentBtn.dataset.busy = "1";
     try {
-      await addDoc(collection(db, NEWS_COLLECTION, articleId, NEWS_COMMENTS), {
+      const dedupeId = buildCommentDedupeId(articleId, user.uid, text);
+      const commentRef = doc(db, NEWS_COLLECTION, articleId, NEWS_COMMENTS, dedupeId);
+      const existing = await getDoc(commentRef);
+      if (existing.exists()) {
+        setReactionMessage("Comment already posted just now.");
+        return;
+      }
+
+      await setDoc(commentRef, {
         uid: user.uid,
         authorName: user.displayName || user.email || "User",
         text,
@@ -426,14 +478,23 @@ async function setupArticleReactions(articleId) {
       setReactionMessage("Comment posted 🎉");
     } catch (err) {
       console.error(err);
-      setReactionMessage("Could not post comment.", true);
+      if (err?.code === "permission-denied") {
+        await loadComments(articleId, canDeleteComments);
+        setReactionMessage("Comment already posted just now.");
+      } else {
+        setReactionMessage("Could not post comment.", true);
+      }
     } finally {
       commentBtn.disabled = false;
+      delete commentBtn.dataset.busy;
     }
-  });
+  };
 }
 
 function initNews() {
+  if (newsInitialized) return;
+  newsInitialized = true;
+
   const page = pageName();
   if (page === "news.html" || page === "news") {
     initNewsListPage();
