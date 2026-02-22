@@ -14,15 +14,49 @@ function setMessage(el, text) {
   el.textContent = text;
 }
 
+function animateModeSwap(authRoot) {
+  const shell = authRoot?.querySelector(".auth-shell");
+  if (!shell || typeof Element.prototype.animate !== "function") return;
+
+  const animatedNodes = [
+    shell.querySelector(".auth-visual"),
+    shell.querySelector(".auth-forms")
+  ].filter(Boolean);
+
+  const first = new Map(animatedNodes.map((node) => [node, node.getBoundingClientRect()]));
+
+  requestAnimationFrame(() => {
+    animatedNodes.forEach((node) => {
+      const before = first.get(node);
+      const after = node.getBoundingClientRect();
+      const dx = before.left - after.left;
+      const dy = before.top - after.top;
+      if (!dx && !dy) return;
+
+      node.animate(
+        [
+          { transform: `translate(${dx}px, ${dy}px)` },
+          { transform: "translate(0, 0)" }
+        ],
+        {
+          duration: 360,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+        }
+      );
+    });
+  });
+}
+
 function toggleForms(loginForm, registerForm, showRegister) {
   if (!loginForm || !registerForm) return;
-  if (showRegister) {
-    loginForm.classList.add("is-hidden");
-    registerForm.classList.remove("is-hidden");
-  } else {
-    registerForm.classList.add("is-hidden");
-    loginForm.classList.remove("is-hidden");
-  }
+
+  const authRoot = loginForm.closest(".auth-box");
+  authRoot?.classList.toggle("is-register-mode", showRegister);
+
+  loginForm.setAttribute("aria-hidden", showRegister ? "true" : "false");
+  registerForm.setAttribute("aria-hidden", showRegister ? "false" : "true");
+
+  animateModeSwap(authRoot);
 }
 
 function initAuthUI() {
@@ -40,6 +74,10 @@ function initAuthUI() {
   const authMenu = document.querySelector(".nav-item-auth");
   const loginLink = document.getElementById("navLoginLink");
   const logoutBtn = document.getElementById("navLogoutBtn");
+
+  if (loginForm && registerForm) {
+    toggleForms(loginForm, registerForm, false);
+  }
 
   loginLink?.addEventListener("click", (event) => {
     if (!auth.currentUser) return;

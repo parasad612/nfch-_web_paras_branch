@@ -1,31 +1,49 @@
 <div class="auth-box">
-  <div class="auth-inner">
-    <div class="login-form">
-      <h2>Login</h2>
-      <input id="email" type="email" placeholder="Email" />
-      <input id="password" type="password" placeholder="Password" />
-
-      <div class="button-row">
-        <button id="loginBtn" type="button">Login</button>
-        <button id="registerBtn" type="button">Sign Up</button>
+  <div class="auth-shell">
+    <div class="auth-visual" aria-hidden="true">
+      <img class="auth-visual__img auth-visual__img--login" src="{{root}}assets/img/mens.JPG" alt="NFCH men's team" />
+      <img class="auth-visual__img auth-visual__img--register" src="{{root}}assets/img/womens.JPG" alt="NFCH women's team" />
+      <div class="auth-visual__overlay"></div>
+      <div class="auth-visual__text auth-visual__text--login">
+        <p class="auth-visual__eyebrow">NFCH Community</p>
+        <h2>Welcome Back</h2>
+      </div>
+      <div class="auth-visual__text auth-visual__text--register">
+        <p class="auth-visual__eyebrow">Join NFCH</p>
+        <h2>Create Your Account</h2>
       </div>
     </div>
 
-    <div class="register-form is-hidden">
-      <h2>Sign Up</h2>
-      <input id="registerName" type="text" placeholder="First Name" />
-      <input id="registerLastName" type="text" placeholder="Last Name" />
-      <input id="registerEmail" type="email" placeholder="Email" />
-      <input id="registerPassword" type="password" placeholder="Password" />
-      <small style="color: white; font-weight: bold;" class="auth-help-text">Profile Picture</small>
-      <input id="registerPhoto" type="file" accept=".jpg,.jpeg,image/jpeg" />
+    <div class="auth-forms">
+      <div class="auth-forms__stage">
+        <div class="login-form" aria-hidden="false">
+          <h2>Login</h2>
+          <input id="email" type="email" placeholder="Email" autocomplete="email" />
+          <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
 
-      <div class="button-row">
-        <button id="registerSubmitBtn" type="button">Create Account</button>
-        <button id="registerCancelBtn" type="button">Back to Login</button>
+          <div class="button-row">
+            <button id="loginBtn" type="button">Login</button>
+            <button id="registerBtn" type="button" class="auth-btn-secondary">Sign Up</button>
+          </div>
+        </div>
+
+        <div class="register-form" aria-hidden="true">
+          <h2>Sign Up</h2>
+          <input id="registerName" type="text" placeholder="First Name" autocomplete="given-name" />
+          <input id="registerLastName" type="text" placeholder="Last Name" autocomplete="family-name" />
+          <input id="registerEmail" type="email" placeholder="Email" autocomplete="email" />
+          <input id="registerPassword" type="password" placeholder="Password" autocomplete="new-password" />
+          <label for="registerPhoto" class="auth-help-text">Profile Picture (JPG)</label>
+          <input id="registerPhoto" type="file" accept=".jpg,.jpeg,image/jpeg" />
+
+          <div class="button-row">
+            <button id="registerSubmitBtn" type="button">Create Account</button>
+            <button id="registerCancelBtn" type="button" class="auth-btn-secondary">Back to Login</button>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <p id="authMessage"></p>
+      <p id="authMessage" class="auth-message"></p>
+    </div>
   </div>
 </div>
