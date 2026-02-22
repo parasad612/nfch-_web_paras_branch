@@ -4,6 +4,7 @@ import '../../../node_modules/slick-carousel/slick/slick.min';
 import './auth';
 import './account';
 import './news';
+import './gallery';
 //import Frn from './global/frn';
 
 

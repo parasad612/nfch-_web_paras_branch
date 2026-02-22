@@ -1,0 +1,22 @@
+<section class="news-reactions {{reaction_block_class}}" aria-label="Likes and comments">
+  <button id="{{like_btn_id}}" class="news-reactions__like" type="button">
+    <span id="{{like_label_id}}">Like</span>
+    <span id="{{like_count_id}}">0</span>
+  </button>
+  <p id="{{message_id}}" class="news-reactions__message"></p>
+  <p id="{{login_hint_id}}" class="news-reactions__login" hidden aria-hidden="true">
+    Log in to leave a like or comment.
+  </p>
+
+  <h3>{{comments_heading}}</h3>
+  <div id="{{comments_id}}" class="news-comments"></div>
+  <div class="news-comments__form">
+    <textarea
+      id="{{comment_input_id}}"
+      rows="3"
+      maxlength="500"
+      placeholder="{{comment_placeholder}}"
+    ></textarea>
+    <button id="{{comment_btn_id}}" class="news-comments__submit" type="button">{{comment_button_label}}</button>
+  </div>
+</section>

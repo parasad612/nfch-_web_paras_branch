@@ -315,7 +315,7 @@ async function refreshLikes(articleId) {
   }
 
   setText(likeCount, String(likesSnapshot.size));
-  setText(likeLabel, isLiked ? "💖 Liked" : "❤️ Like");
+  setText(likeLabel, isLiked ? "Liked" : "Like");
   likeBtn.classList.toggle("is-liked", isLiked);
   likeBtn.setAttribute("aria-pressed", isLiked ? "true" : "false");
 }
@@ -332,7 +332,7 @@ async function loadComments(articleId, canDelete = false) {
   const snapshot = await getDocs(commentsQuery);
 
   if (!snapshot.size) {
-    commentsEl.innerHTML = '<p class="news-comments__empty">No comments yet. Be the first! ✨</p>';
+    commentsEl.innerHTML = '<p class="news-comments__empty">No comments yet. Be the first.</p>';
     return;
   }
 
@@ -344,7 +344,7 @@ async function loadComments(articleId, canDelete = false) {
 
     const meta = document.createElement("p");
     meta.className = "news-comment__meta";
-    meta.textContent = `🙂 ${data?.authorName || "User"} • ${formatDate(data?.createdAt)}`;
+    meta.textContent = `${data?.authorName || "User"} - ${formatDate(data?.createdAt)}`;
 
     const text = document.createElement("p");
     text.className = "news-comment__text";
@@ -357,7 +357,7 @@ async function loadComments(articleId, canDelete = false) {
       const removeBtn = document.createElement("button");
       removeBtn.type = "button";
       removeBtn.className = "news-comment__remove";
-      removeBtn.textContent = "🗑️ Remove";
+      removeBtn.textContent = "Remove";
       removeBtn.addEventListener("click", async () => {
         const confirmed = await confirmModal({
           title: "Remove comment",
@@ -389,6 +389,7 @@ async function setupArticleReactions(articleId) {
   const likeBtn = document.getElementById("newsLikeBtn");
   const commentBtn = document.getElementById("newsCommentBtn");
   const commentInput = document.getElementById("newsCommentInput");
+  const loginHint = document.getElementById("newsLoginHint");
   if (!likeBtn || !commentBtn || !commentInput) return;
 
   const user = auth.currentUser;
@@ -398,11 +399,18 @@ async function setupArticleReactions(articleId) {
   commentBtn.disabled = !canInteract;
   commentInput.disabled = !canInteract;
 
-  if (!canInteract) {
-    setReactionMessage("Log in to leave a ❤️ or 💬.");
-  } else {
-    setReactionMessage("");
+  if (loginHint) {
+    if (canInteract) {
+      loginHint.hidden = true;
+      loginHint.setAttribute("aria-hidden", "true");
+    } else {
+      loginHint.hidden = false;
+      loginHint.setAttribute("aria-hidden", "false");
+    }
   }
+
+  if (!canInteract) setReactionMessage("Log in to leave a like or comment.");
+  else setReactionMessage("");
 
   refreshLikes(articleId).catch((err) => {
     console.error(err);
@@ -418,7 +426,7 @@ async function setupArticleReactions(articleId) {
     if (likeBtn.disabled || likeBtn.dataset.busy === "1") return;
     const user = auth.currentUser;
     if (!user) {
-      setReactionMessage("Log in to leave a ❤️ or 💬.", true);
+      setReactionMessage("Log in to leave a like or comment.", true);
       return;
     }
 
@@ -446,7 +454,7 @@ async function setupArticleReactions(articleId) {
     if (commentBtn.disabled || commentBtn.dataset.busy === "1") return;
     const user = auth.currentUser;
     if (!user) {
-      setReactionMessage("Log in to leave a ❤️ or 💬.", true);
+      setReactionMessage("Log in to leave a like or comment.", true);
       return;
     }
 
@@ -475,7 +483,7 @@ async function setupArticleReactions(articleId) {
       });
       commentInput.value = "";
       await loadComments(articleId, canDeleteComments);
-      setReactionMessage("Comment posted 🎉");
+      setReactionMessage("Comment posted.");
     } catch (err) {
       console.error(err);
       if (err?.code === "permission-denied") {

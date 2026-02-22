@@ -1,0 +1,73 @@
+{{> section_news_intro}}
+
+<section class="news-page gallery-page">
+  <div class="news-page__inner">
+    <div class="gallery-admin-panel news-admin-panel callout primary" data-admin-only hidden aria-hidden="true">
+      <h3>Upload Photo</h3>
+      <div class="gallery-form news-form">
+        <label for="galleryFile">Photo</label>
+        <input id="galleryFile" type="file" accept="image/*" />
+
+        <p class="gallery-form__hint">Choose an image and publish it in the gallery.</p>
+        <button id="galleryUploadBtn" class="news-form__publish" type="button">Upload photo</button>
+        <p id="galleryUploadMessage"></p>
+      </div>
+    </div>
+
+    <div class="news-list-head">
+      <h2>Media</h2>
+      <p id="galleryMediaMessage">Loading media...</p>
+    </div>
+
+    <div id="galleryMediaList" class="gallery-list" aria-live="polite"></div>
+  </div>
+
+  <template id="galleryCardTemplate">
+    <article class="gallery-card">
+      <button class="gallery-card__trigger" type="button">
+        <img class="gallery-card__image" src="" alt="" loading="lazy" />
+      </button>
+    </article>
+  </template>
+</section>
+
+<div id="galleryModal" class="gallery-modal" hidden aria-hidden="true">
+  <div class="gallery-modal__backdrop" data-gallery-close="1"></div>
+  <div class="gallery-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <button id="galleryModalCloseBtn" class="gallery-modal__close" type="button" aria-label="Close media dialog">
+      Close
+    </button>
+    <figure class="gallery-modal__media-wrap">
+      <img id="galleryModalImage" class="gallery-modal__image" src="" alt="" loading="lazy" />
+      <figcaption class="gallery-modal__caption">
+        <h3 id="galleryModalTitle">Photo</h3>
+        <p id="galleryModalMeta"></p>
+      </figcaption>
+    </figure>
+
+    <button
+      id="galleryModalRemoveBtn"
+      class="gallery-modal__remove"
+      type="button"
+      hidden
+      aria-hidden="true"
+    >
+      Remove media
+    </button>
+
+    {{> reactions_panel
+      reaction_block_class="gallery-modal__reactions"
+      like_btn_id="galleryLikeBtn"
+      like_label_id="galleryLikeLabel"
+      like_count_id="galleryLikeCount"
+      message_id="galleryReactionMessage"
+      login_hint_id="galleryLoginHint"
+      comments_heading="Comments"
+      comments_id="galleryComments"
+      comment_input_id="galleryCommentInput"
+      comment_btn_id="galleryCommentBtn"
+      comment_placeholder="Write a comment..."
+      comment_button_label="Post Comment"
+    }}
+  </div>
+</div>

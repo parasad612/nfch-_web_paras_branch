@@ -2,26 +2,33 @@
 
 <section class="news-page">
   <div class="news-page__inner">
-    <p class="news-article__back"><a class="news-article__back-link" href="{{root}}news.html">Back to all articles</a></p>
+    <p class="news-article__back">
+      <a class="news-article__back-link" href="{{root}}news.html">Back to all articles</a>
+    </p>
 
     <article id="newsArticle" class="news-article" hidden aria-hidden="true">
       <img id="newsArticleCover" class="news-article__cover" src="" alt="" loading="lazy" />
       <h2 id="newsArticleTitle"></h2>
       <p id="newsArticleMeta" class="news-article__meta"></p>
-      <button id="newsArticleRemoveBtn" class="news-article__remove" type="button" hidden aria-hidden="true">🗑️ Remove article</button>
+      <button id="newsArticleRemoveBtn" class="news-article__remove" type="button" hidden aria-hidden="true">
+        Remove article
+      </button>
       <div id="newsArticleBody" class="news-article__body"></div>
 
-      <section class="news-reactions" aria-label="Likes and comments">
-        <button id="newsLikeBtn" class="news-reactions__like" type="button"><span id="newsLikeLabel">❤️ Like</span> <span id="newsLikeCount">0</span></button>
-        <p id="newsReactionMessage" class="news-reactions__message"></p>
-
-        <h3>💬 Comments</h3>
-        <div id="newsComments" class="news-comments"></div>
-        <div class="news-comments__form">
-          <textarea id="newsCommentInput" rows="3" maxlength="500" placeholder="Write a comment..."></textarea>
-          <button id="newsCommentBtn" type="button">📝 Post Comment</button>
-        </div>
-      </section>
+      {{> reactions_panel
+        reaction_block_class="news-reactions--article"
+        like_btn_id="newsLikeBtn"
+        like_label_id="newsLikeLabel"
+        like_count_id="newsLikeCount"
+        message_id="newsReactionMessage"
+        login_hint_id="newsLoginHint"
+        comments_heading="Comments"
+        comments_id="newsComments"
+        comment_input_id="newsCommentInput"
+        comment_btn_id="newsCommentBtn"
+        comment_placeholder="Write a comment..."
+        comment_button_label="Post Comment"
+      }}
     </article>
 
     <p id="newsArticleMessage">Loading article...</p>
