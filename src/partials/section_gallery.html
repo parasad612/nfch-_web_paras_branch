@@ -37,37 +37,43 @@
     <button id="galleryModalCloseBtn" class="gallery-modal__close" type="button" aria-label="Close media dialog">
       Close
     </button>
-    <figure class="gallery-modal__media-wrap">
-      <img id="galleryModalImage" class="gallery-modal__image" src="" alt="" loading="lazy" />
-      <figcaption class="gallery-modal__caption">
-        <h3 id="galleryModalTitle">Photo</h3>
-        <p id="galleryModalMeta"></p>
-      </figcaption>
-    </figure>
+    <div class="gallery-modal__content">
+      <section class="gallery-modal__main">
+        <figure class="gallery-modal__media-wrap">
+          <img id="galleryModalImage" class="gallery-modal__image" src="" alt="" loading="lazy" />
+          <figcaption class="gallery-modal__caption">
+            <h3 id="galleryModalTitle">Photo</h3>
+            <p id="galleryModalMeta"></p>
+          </figcaption>
+        </figure>
 
-    <button
-      id="galleryModalRemoveBtn"
-      class="gallery-modal__remove"
-      type="button"
-      hidden
-      aria-hidden="true"
-    >
-      Remove media
-    </button>
+        <button
+          id="galleryModalRemoveBtn"
+          class="gallery-modal__remove"
+          type="button"
+          hidden
+          aria-hidden="true"
+        >
+          Remove media
+        </button>
+      </section>
 
-    {{> reactions_panel
-      reaction_block_class="gallery-modal__reactions"
-      like_btn_id="galleryLikeBtn"
-      like_label_id="galleryLikeLabel"
-      like_count_id="galleryLikeCount"
-      message_id="galleryReactionMessage"
-      login_hint_id="galleryLoginHint"
-      comments_heading="Comments"
-      comments_id="galleryComments"
-      comment_input_id="galleryCommentInput"
-      comment_btn_id="galleryCommentBtn"
-      comment_placeholder="Write a comment..."
-      comment_button_label="Post Comment"
-    }}
+      <aside class="gallery-modal__side">
+        {{> reactions_panel
+          reaction_block_class="gallery-modal__reactions"
+          like_btn_id="galleryLikeBtn"
+          like_label_id="galleryLikeLabel"
+          like_count_id="galleryLikeCount"
+          message_id="galleryReactionMessage"
+          login_hint_id="galleryLoginHint"
+          comments_heading="Comments"
+          comments_id="galleryComments"
+          comment_input_id="galleryCommentInput"
+          comment_btn_id="galleryCommentBtn"
+          comment_placeholder="Write a comment..."
+          comment_button_label="Post Comment"
+        }}
+      </aside>
+    </div>
   </div>
 </div>
