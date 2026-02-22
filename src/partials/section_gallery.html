@@ -39,9 +39,20 @@
 <div id="galleryModal" class="gallery-modal" hidden aria-hidden="true">
   <div class="gallery-modal__backdrop" data-gallery-close="1"></div>
   <div class="gallery-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
-    <button id="galleryModalCloseBtn" class="gallery-modal__close" type="button" aria-label="Close media dialog">
-      Close
-    </button>
+    <div class="gallery-modal__actions">
+      <button
+        id="galleryModalRemoveBtn"
+        class="gallery-modal__remove"
+        type="button"
+        hidden
+        aria-hidden="true"
+      >
+        Remove media
+      </button>
+      <button id="galleryModalCloseBtn" class="gallery-modal__close" type="button" aria-label="Close media dialog">
+        Close
+      </button>
+    </div>
     <div class="gallery-modal__content">
       <section class="gallery-modal__main">
         <figure class="gallery-modal__media-wrap">
@@ -59,20 +70,9 @@
             aria-hidden="true"
           ></iframe>
           <figcaption class="gallery-modal__caption">
-            <h3 id="galleryModalTitle">Photo</h3>
             <p id="galleryModalMeta"></p>
           </figcaption>
         </figure>
-
-        <button
-          id="galleryModalRemoveBtn"
-          class="gallery-modal__remove"
-          type="button"
-          hidden
-          aria-hidden="true"
-        >
-          Remove media
-        </button>
       </section>
 
       <aside class="gallery-modal__side">

@@ -212,12 +212,12 @@
   margin-top: 2px;
 }
 
-.auth-box input[type="file"] {
+input[type="file"] {
   padding: 10px;
   cursor: pointer;
 }
 
-.auth-box input[type="file"]::file-selector-button {
+input[type="file"]::file-selector-button {
   margin-right: 10px;
   border: 1px solid rgba(110, 124, 151, 0.48);
   background: rgba(110, 124, 151, 0.2);

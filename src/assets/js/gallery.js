@@ -14,6 +14,18 @@ import {
 } from "firebase/firestore";
 import { uploadImageToCloudinary } from "./cloudinary";
 import { confirmModal } from "./confirm-modal";
+import {
+  beginCommentSubmit,
+  buildCommentDedupeId,
+  buildCommentGuardKey,
+  endCommentSubmit,
+  formatReactionDate,
+  markRecentCommentSubmit,
+  refreshReactionLikes,
+  renderReactionComments,
+  setReactionInteractionState,
+  setReactionMessage as setPanelMessage
+} from "./reaction-panel-utils";
 
 const ADMIN_COLLECTION = "admins";
 const MEDIA_COLLECTION = "galleryMedia";
@@ -36,12 +48,6 @@ function pageName() {
 
 function setText(el, text) {
   if (el) el.textContent = text;
-}
-
-function formatDate(value) {
-  if (!value) return "Just now";
-  if (typeof value.toDate === "function") return value.toDate().toLocaleDateString();
-  return new Date(value).toLocaleDateString();
 }
 
 async function isAdminUser(uid) {
@@ -81,9 +87,7 @@ function cacheDom() {
 }
 
 function setReactionMessage(text, isError = false) {
-  if (!dom.reactionMessage) return;
-  dom.reactionMessage.classList.toggle("is-error", isError);
-  setText(dom.reactionMessage, text);
+  setPanelMessage(dom.reactionMessage, text, isError);
 }
 
 function getYouTubeVideoId(rawUrl) {
@@ -116,91 +120,57 @@ function getYouTubeData(rawUrl) {
   };
 }
 
-function setInteractionState(canInteract) {
-  if (dom.likeBtn) dom.likeBtn.disabled = !canInteract;
-  if (dom.commentBtn) dom.commentBtn.disabled = !canInteract;
-  if (dom.commentInput) dom.commentInput.disabled = !canInteract;
-  if (!dom.loginHint) return;
-  dom.loginHint.hidden = canInteract;
-  dom.loginHint.setAttribute("aria-hidden", canInteract ? "true" : "false");
-}
-
 async function refreshLikes(mediaId) {
-  if (!dom.likeBtn || !dom.likeLabel || !dom.likeCount) return;
-  const likesRef = collection(db, MEDIA_COLLECTION, mediaId, "likes");
-  const likesSnapshot = await getDocs(likesRef);
-  let liked = false;
-  if (auth.currentUser) {
-    liked = (await getDoc(doc(db, MEDIA_COLLECTION, mediaId, "likes", auth.currentUser.uid))).exists();
-  }
-
-  setText(dom.likeCount, String(likesSnapshot.size));
-  setText(dom.likeLabel, liked ? "Liked" : "Like");
-  dom.likeBtn.classList.toggle("is-liked", liked);
-  dom.likeBtn.setAttribute("aria-pressed", liked ? "true" : "false");
+  await refreshReactionLikes({
+    db,
+    rootCollection: MEDIA_COLLECTION,
+    itemId: mediaId,
+    likeBtn: dom.likeBtn,
+    likeLabel: dom.likeLabel,
+    likeCount: dom.likeCount,
+    currentUser: auth.currentUser
+  });
 }
 
 async function loadComments(mediaId) {
   if (!dom.comments) return;
-  dom.comments.innerHTML = "";
   const commentsQuery = query(collection(db, MEDIA_COLLECTION, mediaId, "comments"), orderBy("createdAt", "desc"));
   const snapshot = await getDocs(commentsQuery);
-
-  if (!snapshot.size) {
-    dom.comments.innerHTML = '<p class="news-comments__empty">No comments yet. Be the first.</p>';
-    return;
-  }
-
-  const fragment = document.createDocumentFragment();
-  snapshot.docs.forEach((row) => {
-    const data = row.data();
-    const item = document.createElement("article");
-    item.className = "news-comment";
-
-    const meta = document.createElement("p");
-    meta.className = "news-comment__meta";
-    meta.textContent = `${data?.authorName || "User"} - ${formatDate(data?.createdAt)}`;
-
-    const text = document.createElement("p");
-    text.className = "news-comment__text";
-    text.textContent = data?.text || "";
-
-    item.appendChild(meta);
-    item.appendChild(text);
-
-    if (activeIsAdmin) {
-      const removeBtn = document.createElement("button");
-      removeBtn.type = "button";
-      removeBtn.className = "news-comment__remove";
-      removeBtn.textContent = "Remove";
-      removeBtn.onclick = async () => {
-        const confirmed = await confirmModal({
-          title: "Remove comment",
-          message: "Are you sure you want to remove this comment?",
-          confirmLabel: "Remove comment"
-        });
-        if (!confirmed) return;
-        removeBtn.disabled = true;
-        try {
-          await deleteDoc(doc(db, MEDIA_COLLECTION, mediaId, "comments", row.id));
-          await loadComments(mediaId);
-        } catch (err) {
-          console.error(err);
-          setReactionMessage("Could not remove comment.", true);
-          removeBtn.disabled = false;
-        }
-      };
-      item.appendChild(removeBtn);
+  renderReactionComments({
+    commentsEl: dom.comments,
+    rows: snapshot.docs,
+    canDelete: activeIsAdmin,
+    onRemove: async ({ rowId, removeBtn }) => {
+      const confirmed = await confirmModal({
+        title: "Remove comment",
+        message: "Are you sure you want to remove this comment?",
+        confirmLabel: "Remove comment"
+      });
+      if (!confirmed) return;
+      removeBtn.disabled = true;
+      try {
+        await deleteDoc(doc(db, MEDIA_COLLECTION, mediaId, "comments", rowId));
+        await loadComments(mediaId);
+      } catch (err) {
+        console.error(err);
+        setReactionMessage("Could not remove comment.", true);
+        removeBtn.disabled = false;
+      }
     }
-
-    fragment.appendChild(item);
   });
-  dom.comments.appendChild(fragment);
 }
 
 async function wireModalActions(mediaId) {
   const canInteract = !!auth.currentUser;
-  setInteractionState(canInteract);
+  setReactionInteractionState(
+    {
+      likeBtn: dom.likeBtn,
+      commentBtn: dom.commentBtn,
+      commentInput: dom.commentInput,
+      loginHint: dom.loginHint
+    },
+    canInteract
+  );
   setReactionMessage(canInteract ? "" : "Log in to leave a like or comment.");
 
   await Promise.all([refreshLikes(mediaId), loadComments(mediaId)]);
@@ -226,27 +196,52 @@ async function wireModalActions(mediaId) {
 
   if (dom.commentBtn && dom.commentInput) {
     dom.commentBtn.onclick = async () => {
+      if (dom.commentBtn.disabled || dom.commentBtn.dataset.busy === "1") return;
       const user = auth.currentUser;
       if (!user) return setReactionMessage("Log in to leave a like or comment.", true);
       const text = dom.commentInput.value.trim();
       if (!text) return setReactionMessage("Please write a comment first.", true);
+      const guardKey = buildCommentGuardKey(`gallery:${mediaId}`, user.uid, text);
+      if (!beginCommentSubmit(guardKey)) {
+        setReactionMessage("Comment already posted just now.");
+        return;
+      }
 
       dom.commentBtn.disabled = true;
+      dom.commentBtn.dataset.busy = "1";
       try {
-        await addDoc(collection(db, MEDIA_COLLECTION, mediaId, "comments"), {
+        const dedupeId = buildCommentDedupeId(mediaId, user.uid, text);
+        const commentRef = doc(db, MEDIA_COLLECTION, mediaId, "comments", dedupeId);
+        const existing = await getDoc(commentRef);
+        if (existing.exists()) {
+          markRecentCommentSubmit(guardKey);
+          setReactionMessage("Comment already posted just now.");
+          return;
+        }
+
+        await setDoc(commentRef, {
           uid: user.uid,
           authorName: user.displayName || user.email || "User",
           text,
           createdAt: serverTimestamp()
         });
+        markRecentCommentSubmit(guardKey);
         dom.commentInput.value = "";
         await loadComments(mediaId);
         setReactionMessage("Comment posted.");
       } catch (err) {
         console.error(err);
-        setReactionMessage("Could not post comment.", true);
+        if (err?.code === "permission-denied") {
+          markRecentCommentSubmit(guardKey);
+          await loadComments(mediaId);
+          setReactionMessage("Comment already posted just now.");
+        } else {
+          setReactionMessage("Could not post comment.", true);
+        }
       } finally {
-        dom.commentBtn.disabled = false;
+        endCommentSubmit(guardKey);
+        dom.commentBtn.disabled = !auth.currentUser;
+        delete dom.commentBtn.dataset.busy;
       }
     };
   }
@@ -291,7 +286,7 @@ async function openMediaModal(mediaId) {
   dom.modalImage.alt = "Gallery photo";
 
   setText(dom.modalTitle, showVideo ? "Video" : showImage ? "Photo" : "Media");
-  setText(dom.modalMeta, `Uploaded ${formatDate(data?.createdAt)} by ${data?.authorName || "Admin"}`);
+  setText(dom.modalMeta, `Uploaded ${formatReactionDate(data?.createdAt)} by ${data?.authorName || "Admin"}`);
 
   if (activeIsAdmin) {
     dom.modalRemove.hidden = false;

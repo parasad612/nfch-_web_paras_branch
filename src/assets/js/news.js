@@ -14,6 +14,18 @@ import {
 } from "firebase/firestore";
 import { uploadImageToCloudinary } from "./cloudinary";
 import { confirmModal } from "./confirm-modal";
+import {
+  beginCommentSubmit,
+  buildCommentDedupeId,
+  buildCommentGuardKey,
+  endCommentSubmit,
+  formatReactionDate,
+  markRecentCommentSubmit,
+  refreshReactionLikes,
+  renderReactionComments,
+  setReactionInteractionState,
+  setReactionMessage as setPanelMessage
+} from "./reaction-panel-utils";
 
 const ADMIN_COLLECTION = "admins";
 const NEWS_COLLECTION = "newsArticles";
@@ -21,24 +33,6 @@ const FALLBACK_COVER_IMAGE = "assets/img/logo_new.png";
 const NEWS_LIKES = "likes";
 const NEWS_COMMENTS = "comments";
 let newsInitialized = false;
-const COMMENT_DEDUPE_WINDOW_MS = 15000;
-
-function hashText(input) {
-  let hash = 0;
-  const text = String(input || "");
-  for (let i = 0; i < text.length; i += 1) {
-    hash = (hash << 5) - hash + text.charCodeAt(i);
-    hash |= 0;
-  }
-  return Math.abs(hash).toString(36);
-}
-
-function buildCommentDedupeId(articleId, uid, text) {
-  const bucket = Math.floor(Date.now() / COMMENT_DEDUPE_WINDOW_MS);
-  const compactText = text.replace(/\s+/g, " ").trim().toLowerCase();
-  const digest = hashText(`${articleId}|${uid}|${compactText}`);
-  return `${uid}_${bucket}_${digest}`;
-}
 
 function pageName() {
   return (
@@ -53,14 +47,6 @@ function pageName() {
 function setText(el, text) {
   if (!el) return;
   el.textContent = text;
-}
-
-function formatDate(value) {
-  if (!value) return "Just now";
-  if (typeof value.toDate === "function") {
-    return value.toDate().toLocaleDateString();
-  }
-  return new Date(value).toLocaleDateString();
 }
 
 async function isAdminUser(uid) {
@@ -105,7 +91,7 @@ function renderArticleList(articles, canDeleteArticles = false) {
       image.alt = item.title ? `${item.title} cover photo` : "Article cover photo";
     }
     setText(title, item.title || "Untitled");
-    setText(meta, `Published ${formatDate(item.createdAt)}`);
+    setText(meta, `Published ${formatReactionDate(item.createdAt)}`);
     setText(excerpt, toExcerpt(item.body));
 
     if (removeBtn && canDeleteArticles) {
@@ -250,7 +236,7 @@ async function loadArticleDetail() {
     setText(titleEl, data?.title || "Untitled");
     coverEl.src = data?.coverImageUrl || FALLBACK_COVER_IMAGE;
     coverEl.alt = data?.title ? `${data.title} cover photo` : "Article cover photo";
-    setText(metaEl, `Published ${formatDate(data?.createdAt)} by ${data?.authorName || "Admin"}`);
+    setText(metaEl, `Published ${formatReactionDate(data?.createdAt)} by ${data?.authorName || "Admin"}`);
     bodyEl.textContent = data?.body || "";
 
     articleEl.removeAttribute("hidden");
@@ -293,96 +279,56 @@ async function loadArticleDetail() {
 
 function setReactionMessage(text, isError = false) {
   const messageEl = document.getElementById("newsReactionMessage");
-  if (!messageEl) return;
-  messageEl.classList.toggle("is-error", isError);
-  setText(messageEl, text);
+  setPanelMessage(messageEl, text, isError);
 }
 
 async function refreshLikes(articleId) {
   const likeBtn = document.getElementById("newsLikeBtn");
   const likeLabel = document.getElementById("newsLikeLabel");
   const likeCount = document.getElementById("newsLikeCount");
-  if (!likeBtn || !likeLabel || !likeCount) return;
-
-  const likesRef = collection(db, NEWS_COLLECTION, articleId, NEWS_LIKES);
-  const likesSnapshot = await getDocs(likesRef);
-  const user = auth.currentUser;
-  let isLiked = false;
-
-  if (user) {
-    const likedDoc = await getDoc(doc(db, NEWS_COLLECTION, articleId, NEWS_LIKES, user.uid));
-    isLiked = likedDoc.exists();
-  }
-
-  setText(likeCount, String(likesSnapshot.size));
-  setText(likeLabel, isLiked ? "Liked" : "Like");
-  likeBtn.classList.toggle("is-liked", isLiked);
-  likeBtn.setAttribute("aria-pressed", isLiked ? "true" : "false");
+  await refreshReactionLikes({
+    db,
+    rootCollection: NEWS_COLLECTION,
+    itemId: articleId,
+    likeBtn,
+    likeLabel,
+    likeCount,
+    currentUser: auth.currentUser
+  });
 }
 
 async function loadComments(articleId, canDelete = false) {
   const commentsEl = document.getElementById("newsComments");
   if (!commentsEl) return;
 
-  commentsEl.innerHTML = "";
   const commentsQuery = query(
     collection(db, NEWS_COLLECTION, articleId, NEWS_COMMENTS),
     orderBy("createdAt", "desc")
   );
   const snapshot = await getDocs(commentsQuery);
-
-  if (!snapshot.size) {
-    commentsEl.innerHTML = '<p class="news-comments__empty">No comments yet. Be the first.</p>';
-    return;
-  }
-
-  const fragment = document.createDocumentFragment();
-  snapshot.docs.forEach((row) => {
-    const data = row.data();
-    const item = document.createElement("article");
-    item.className = "news-comment";
-
-    const meta = document.createElement("p");
-    meta.className = "news-comment__meta";
-    meta.textContent = `${data?.authorName || "User"} - ${formatDate(data?.createdAt)}`;
-
-    const text = document.createElement("p");
-    text.className = "news-comment__text";
-    text.textContent = data?.text || "";
-
-    item.appendChild(meta);
-    item.appendChild(text);
-
-    if (canDelete) {
-      const removeBtn = document.createElement("button");
-      removeBtn.type = "button";
-      removeBtn.className = "news-comment__remove";
-      removeBtn.textContent = "Remove";
-      removeBtn.addEventListener("click", async () => {
-        const confirmed = await confirmModal({
-          title: "Remove comment",
-          message: "Are you sure you want to remove this comment?",
-          confirmLabel: "Remove comment"
-        });
-        if (!confirmed) return;
-        removeBtn.disabled = true;
-        try {
-          await deleteDoc(doc(db, NEWS_COLLECTION, articleId, NEWS_COMMENTS, row.id));
-          await loadComments(articleId, canDelete);
-          setReactionMessage("Comment removed.");
-        } catch (err) {
-          console.error(err);
-          setReactionMessage("Could not remove comment.", true);
-          removeBtn.disabled = false;
-        }
+  renderReactionComments({
+    commentsEl,
+    rows: snapshot.docs,
+    canDelete,
+    onRemove: async ({ rowId, removeBtn }) => {
+      const confirmed = await confirmModal({
+        title: "Remove comment",
+        message: "Are you sure you want to remove this comment?",
+        confirmLabel: "Remove comment"
       });
-      item.appendChild(removeBtn);
+      if (!confirmed) return;
+      removeBtn.disabled = true;
+      try {
+        await deleteDoc(doc(db, NEWS_COLLECTION, articleId, NEWS_COMMENTS, rowId));
+        await loadComments(articleId, canDelete);
+        setReactionMessage("Comment removed.");
+      } catch (err) {
+        console.error(err);
+        setReactionMessage("Could not remove comment.", true);
+        removeBtn.disabled = false;
+      }
     }
-
-    fragment.appendChild(item);
   });
-
-  commentsEl.appendChild(fragment);
 }
 
 async function setupArticleReactions(articleId) {
@@ -395,19 +341,7 @@ async function setupArticleReactions(articleId) {
   const user = auth.currentUser;
   const canInteract = !!user;
   const canDeleteComments = user ? await isAdminUser(user.uid) : false;
-  likeBtn.disabled = !canInteract;
-  commentBtn.disabled = !canInteract;
-  commentInput.disabled = !canInteract;
-
-  if (loginHint) {
-    if (canInteract) {
-      loginHint.hidden = true;
-      loginHint.setAttribute("aria-hidden", "true");
-    } else {
-      loginHint.hidden = false;
-      loginHint.setAttribute("aria-hidden", "false");
-    }
-  }
+  setReactionInteractionState({ likeBtn, commentBtn, commentInput, loginHint }, canInteract);
 
   if (!canInteract) setReactionMessage("Log in to leave a like or comment.");
   else setReactionMessage("");
@@ -463,6 +397,11 @@ async function setupArticleReactions(articleId) {
       setReactionMessage("Please write a comment first.", true);
       return;
     }
+    const guardKey = buildCommentGuardKey(`news:${articleId}`, user.uid, text);
+    if (!beginCommentSubmit(guardKey)) {
+      setReactionMessage("Comment already posted just now.");
+      return;
+    }
 
     commentBtn.disabled = true;
     commentBtn.dataset.busy = "1";
@@ -471,6 +410,7 @@ async function setupArticleReactions(articleId) {
       const commentRef = doc(db, NEWS_COLLECTION, articleId, NEWS_COMMENTS, dedupeId);
       const existing = await getDoc(commentRef);
       if (existing.exists()) {
+        markRecentCommentSubmit(guardKey);
         setReactionMessage("Comment already posted just now.");
         return;
       }
@@ -481,18 +421,21 @@ async function setupArticleReactions(articleId) {
         text,
         createdAt: serverTimestamp()
       });
+      markRecentCommentSubmit(guardKey);
       commentInput.value = "";
       await loadComments(articleId, canDeleteComments);
       setReactionMessage("Comment posted.");
     } catch (err) {
       console.error(err);
       if (err?.code === "permission-denied") {
+        markRecentCommentSubmit(guardKey);
         await loadComments(articleId, canDeleteComments);
         setReactionMessage("Comment already posted just now.");
       } else {
         setReactionMessage("Could not post comment.", true);
       }
     } finally {
+      endCommentSubmit(guardKey);
       commentBtn.disabled = false;
       delete commentBtn.dataset.busy;
     }
