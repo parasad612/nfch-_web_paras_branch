@@ -3,6 +3,7 @@ import $ from 'jquery';
 import '../../../node_modules/slick-carousel/slick/slick.min';
 import './auth';
 import './account';
+import './news';
 //import Frn from './global/frn';
 
 

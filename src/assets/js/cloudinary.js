@@ -16,12 +16,14 @@ export function isJpgFile(file) {
   return hasJpgMime || hasJpgExtension;
 }
 
-export async function uploadJpgToCloudinary(file) {
+export async function uploadImageToCloudinary(file) {
   if (!file) {
-    throw new Error("Please select a JPG file.");
+    throw new Error("Please select an image file.");
   }
-  if (!isJpgFile(file)) {
-    throw new Error("Only JPG files are allowed.");
+
+  const mimeType = (file.type || "").toLowerCase();
+  if (!mimeType.startsWith("image/")) {
+    throw new Error("Only image files are allowed.");
   }
 
   const { cloudName, uploadPreset, folder } = getCloudinaryConfig();
@@ -50,4 +52,14 @@ export async function uploadJpgToCloudinary(file) {
   }
 
   return imageUrl;
+}
+
+export async function uploadJpgToCloudinary(file) {
+  if (!file) {
+    throw new Error("Please select a JPG file.");
+  }
+  if (!isJpgFile(file)) {
+    throw new Error("Only JPG files are allowed.");
+  }
+  return uploadImageToCloudinary(file);
 }

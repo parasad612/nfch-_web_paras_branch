@@ -1,0 +1,42 @@
+{{> section_news_intro}}
+
+<section class="news-page">
+  <div class="news-page__inner">
+    <div class="news-admin-panel callout primary" data-admin-only hidden aria-hidden="true">
+      <h3>Create Article</h3>
+      <div class="news-form">
+        <label for="newsTitle">Title</label>
+        <input id="newsTitle" type="text" placeholder="Article title" />
+
+        <label for="newsCover">Cover photo</label>
+        <input id="newsCover" type="file" accept="image/*" />
+
+        <label for="newsBody">Body</label>
+        <textarea id="newsBody" rows="8" placeholder="Write article content"></textarea>
+
+        <button id="newsCreateBtn" type="button">Publish</button>
+        <p id="newsCreateMessage"></p>
+      </div>
+    </div>
+
+    <div class="news-list-head">
+      <h2>Articles</h2>
+      <p id="newsListMessage">Loading articles...</p>
+    </div>
+
+    <div id="newsList" class="news-list" aria-live="polite"></div>
+  </div>
+
+  <template id="newsCardTemplate">
+    <article class="news-card">
+      <a class="news-card__link" href="#">
+        <img class="news-card__image" src="" alt="" loading="lazy" />
+        <div class="news-card__content">
+          <h3 class="news-card__title"></h3>
+          <p class="news-card__meta"></p>
+          <p class="news-card__excerpt"></p>
+        </div>
+      </a>
+    </article>
+  </template>
+</section>
