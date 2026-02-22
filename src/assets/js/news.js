@@ -1,12 +1,15 @@
 import { auth, db } from "./firebase";
+import { onAuthStateChanged } from "firebase/auth";
 import {
   addDoc,
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
   orderBy,
   query,
+  setDoc,
   serverTimestamp
 } from "firebase/firestore";
 import { uploadImageToCloudinary } from "./cloudinary";
@@ -14,6 +17,8 @@ import { uploadImageToCloudinary } from "./cloudinary";
 const ADMIN_COLLECTION = "admins";
 const NEWS_COLLECTION = "newsArticles";
 const FALLBACK_COVER_IMAGE = "assets/img/logo_new.png";
+const NEWS_LIKES = "likes";
+const NEWS_COMMENTS = "comments";
 
 function pageName() {
   return (
@@ -52,7 +57,7 @@ function toExcerpt(body, maxLength = 170) {
   return `${text.slice(0, maxLength)}...`;
 }
 
-function renderArticleList(articles) {
+function renderArticleList(articles, canDeleteArticles = false) {
   const listEl = document.getElementById("newsList");
   const messageEl = document.getElementById("newsListMessage");
   const template = document.getElementById("newsCardTemplate");
@@ -72,6 +77,7 @@ function renderArticleList(articles) {
     const title = node.querySelector(".news-card__title");
     const meta = node.querySelector(".news-card__meta");
     const excerpt = node.querySelector(".news-card__excerpt");
+    const removeBtn = node.querySelector(".news-card__remove");
 
     if (link) link.href = `news_article.html?id=${encodeURIComponent(item.id)}`;
     if (image) {
@@ -81,6 +87,25 @@ function renderArticleList(articles) {
     setText(title, item.title || "Untitled");
     setText(meta, `Published ${formatDate(item.createdAt)}`);
     setText(excerpt, toExcerpt(item.body));
+
+    if (removeBtn && canDeleteArticles) {
+      removeBtn.hidden = false;
+      removeBtn.removeAttribute("aria-hidden");
+      removeBtn.addEventListener("click", async () => {
+        if (!window.confirm("Remove this article?")) return;
+        removeBtn.disabled = true;
+        try {
+          await deleteDoc(doc(db, NEWS_COLLECTION, item.id));
+          setText(messageEl, "Article removed.");
+          await loadArticleList();
+        } catch (err) {
+          console.error(err);
+          setText(messageEl, "Could not remove article.");
+          removeBtn.disabled = false;
+        }
+      });
+    }
+
     fragment.appendChild(node);
   });
 
@@ -91,10 +116,12 @@ function renderArticleList(articles) {
 async function loadArticleList() {
   const messageEl = document.getElementById("newsListMessage");
   try {
+    const user = auth.currentUser;
+    const canDeleteArticles = user ? await isAdminUser(user.uid) : false;
     const q = query(collection(db, NEWS_COLLECTION), orderBy("createdAt", "desc"));
     const snapshot = await getDocs(q);
     const rows = snapshot.docs.map((row) => ({ id: row.id, ...row.data() }));
-    renderArticleList(rows);
+    renderArticleList(rows, canDeleteArticles);
   } catch (err) {
     console.error(err);
     setText(messageEl, "Could not load articles.");
@@ -166,6 +193,9 @@ function initNewsListPage() {
   }
 
   loadArticleList();
+  onAuthStateChanged(auth, () => {
+    loadArticleList();
+  });
 }
 
 async function loadArticleDetail() {
@@ -174,6 +204,7 @@ async function loadArticleDetail() {
   const titleEl = document.getElementById("newsArticleTitle");
   const coverEl = document.getElementById("newsArticleCover");
   const metaEl = document.getElementById("newsArticleMeta");
+  const removeBtn = document.getElementById("newsArticleRemoveBtn");
   const bodyEl = document.getElementById("newsArticleBody");
   if (!articleEl || !messageEl || !titleEl || !coverEl || !metaEl || !bodyEl) return;
 
@@ -200,10 +231,206 @@ async function loadArticleDetail() {
     articleEl.removeAttribute("hidden");
     articleEl.removeAttribute("aria-hidden");
     setText(messageEl, "");
+
+    const user = auth.currentUser;
+    const canDeleteArticle = user ? await isAdminUser(user.uid) : false;
+    if (removeBtn && canDeleteArticle) {
+      removeBtn.hidden = false;
+      removeBtn.removeAttribute("aria-hidden");
+      removeBtn.addEventListener("click", async () => {
+        if (!window.confirm("Remove this article?")) return;
+        removeBtn.disabled = true;
+        try {
+          await deleteDoc(doc(db, NEWS_COLLECTION, articleId));
+          location.assign("news.html");
+        } catch (err) {
+          console.error(err);
+          setText(messageEl, "Could not remove article.");
+          removeBtn.disabled = false;
+        }
+      });
+    }
+
+    setupArticleReactions(articleId);
   } catch (err) {
     console.error(err);
     setText(messageEl, "Could not load this article.");
   }
+}
+
+function setReactionMessage(text, isError = false) {
+  const messageEl = document.getElementById("newsReactionMessage");
+  if (!messageEl) return;
+  messageEl.classList.toggle("is-error", isError);
+  setText(messageEl, text);
+}
+
+async function refreshLikes(articleId) {
+  const likeBtn = document.getElementById("newsLikeBtn");
+  const likeLabel = document.getElementById("newsLikeLabel");
+  const likeCount = document.getElementById("newsLikeCount");
+  if (!likeBtn || !likeLabel || !likeCount) return;
+
+  const likesRef = collection(db, NEWS_COLLECTION, articleId, NEWS_LIKES);
+  const likesSnapshot = await getDocs(likesRef);
+  const user = auth.currentUser;
+  let isLiked = false;
+
+  if (user) {
+    const likedDoc = await getDoc(doc(db, NEWS_COLLECTION, articleId, NEWS_LIKES, user.uid));
+    isLiked = likedDoc.exists();
+  }
+
+  setText(likeCount, String(likesSnapshot.size));
+  setText(likeLabel, isLiked ? "💖 Liked" : "❤️ Like");
+  likeBtn.classList.toggle("is-liked", isLiked);
+  likeBtn.setAttribute("aria-pressed", isLiked ? "true" : "false");
+}
+
+async function loadComments(articleId, canDelete = false) {
+  const commentsEl = document.getElementById("newsComments");
+  if (!commentsEl) return;
+
+  commentsEl.innerHTML = "";
+  const commentsQuery = query(
+    collection(db, NEWS_COLLECTION, articleId, NEWS_COMMENTS),
+    orderBy("createdAt", "desc")
+  );
+  const snapshot = await getDocs(commentsQuery);
+
+  if (!snapshot.size) {
+    commentsEl.innerHTML = '<p class="news-comments__empty">No comments yet. Be the first! ✨</p>';
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  snapshot.docs.forEach((row) => {
+    const data = row.data();
+    const item = document.createElement("article");
+    item.className = "news-comment";
+
+    const meta = document.createElement("p");
+    meta.className = "news-comment__meta";
+    meta.textContent = `🙂 ${data?.authorName || "User"} • ${formatDate(data?.createdAt)}`;
+
+    const text = document.createElement("p");
+    text.className = "news-comment__text";
+    text.textContent = data?.text || "";
+
+    item.appendChild(meta);
+    item.appendChild(text);
+
+    if (canDelete) {
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "news-comment__remove";
+      removeBtn.textContent = "🗑️ Remove";
+      removeBtn.addEventListener("click", async () => {
+        removeBtn.disabled = true;
+        try {
+          await deleteDoc(doc(db, NEWS_COLLECTION, articleId, NEWS_COMMENTS, row.id));
+          await loadComments(articleId, canDelete);
+          setReactionMessage("Comment removed.");
+        } catch (err) {
+          console.error(err);
+          setReactionMessage("Could not remove comment.", true);
+          removeBtn.disabled = false;
+        }
+      });
+      item.appendChild(removeBtn);
+    }
+
+    fragment.appendChild(item);
+  });
+
+  commentsEl.appendChild(fragment);
+}
+
+async function setupArticleReactions(articleId) {
+  const likeBtn = document.getElementById("newsLikeBtn");
+  const commentBtn = document.getElementById("newsCommentBtn");
+  const commentInput = document.getElementById("newsCommentInput");
+  if (!likeBtn || !commentBtn || !commentInput) return;
+
+  const user = auth.currentUser;
+  const canInteract = !!user;
+  const canDeleteComments = user ? await isAdminUser(user.uid) : false;
+  likeBtn.disabled = !canInteract;
+  commentBtn.disabled = !canInteract;
+  commentInput.disabled = !canInteract;
+
+  if (!canInteract) {
+    setReactionMessage("Log in to leave a ❤️ or 💬.");
+  } else {
+    setReactionMessage("");
+  }
+
+  refreshLikes(articleId).catch((err) => {
+    console.error(err);
+    setReactionMessage("Could not load likes.", true);
+  });
+
+  loadComments(articleId, canDeleteComments).catch((err) => {
+    console.error(err);
+    setReactionMessage("Could not load comments.", true);
+  });
+
+  likeBtn.addEventListener("click", async () => {
+    const user = auth.currentUser;
+    if (!user) {
+      setReactionMessage("Log in to leave a ❤️ or 💬.", true);
+      return;
+    }
+
+    likeBtn.disabled = true;
+    try {
+      const likeRef = doc(db, NEWS_COLLECTION, articleId, NEWS_LIKES, user.uid);
+      if (likeBtn.classList.contains("is-liked")) {
+        await deleteDoc(likeRef);
+      } else {
+        await setDoc(likeRef, { uid: user.uid, createdAt: serverTimestamp() });
+      }
+      await refreshLikes(articleId);
+      setReactionMessage("");
+    } catch (err) {
+      console.error(err);
+      setReactionMessage("Could not update like.", true);
+    } finally {
+      likeBtn.disabled = false;
+    }
+  });
+
+  commentBtn.addEventListener("click", async () => {
+    const user = auth.currentUser;
+    if (!user) {
+      setReactionMessage("Log in to leave a ❤️ or 💬.", true);
+      return;
+    }
+
+    const text = commentInput.value.trim();
+    if (!text) {
+      setReactionMessage("Please write a comment first.", true);
+      return;
+    }
+
+    commentBtn.disabled = true;
+    try {
+      await addDoc(collection(db, NEWS_COLLECTION, articleId, NEWS_COMMENTS), {
+        uid: user.uid,
+        authorName: user.displayName || user.email || "User",
+        text,
+        createdAt: serverTimestamp()
+      });
+      commentInput.value = "";
+      await loadComments(articleId, canDeleteComments);
+      setReactionMessage("Comment posted 🎉");
+    } catch (err) {
+      console.error(err);
+      setReactionMessage("Could not post comment.", true);
+    } finally {
+      commentBtn.disabled = false;
+    }
+  });
 }
 
 function initNews() {

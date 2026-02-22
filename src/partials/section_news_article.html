@@ -8,7 +8,20 @@
       <img id="newsArticleCover" class="news-article__cover" src="" alt="" loading="lazy" />
       <h2 id="newsArticleTitle"></h2>
       <p id="newsArticleMeta" class="news-article__meta"></p>
+      <button id="newsArticleRemoveBtn" class="news-article__remove" type="button" hidden aria-hidden="true">🗑️ Remove article</button>
       <div id="newsArticleBody" class="news-article__body"></div>
+
+      <section class="news-reactions" aria-label="Likes and comments">
+        <button id="newsLikeBtn" class="news-reactions__like" type="button"><span id="newsLikeLabel">❤️ Like</span> <span id="newsLikeCount">0</span></button>
+        <p id="newsReactionMessage" class="news-reactions__message"></p>
+
+        <h3>💬 Comments</h3>
+        <div id="newsComments" class="news-comments"></div>
+        <div class="news-comments__form">
+          <textarea id="newsCommentInput" rows="3" maxlength="500" placeholder="Write a comment..."></textarea>
+          <button id="newsCommentBtn" type="button">📝 Post Comment</button>
+        </div>
+      </section>
     </article>
 
     <p id="newsArticleMessage">Loading article...</p>
