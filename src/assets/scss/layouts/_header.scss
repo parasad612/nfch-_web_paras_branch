@@ -1,8 +1,11 @@
+:root {
+  --glass-height: 80px;
+}
+
 #header.site-header {
   --glass-accent: #ff3b5b;
   --glass-bg: rgba(9, 32, 67, 0.9);
   --glass-border: rgba(255, 255, 255, 0.18);
-  --glass-height: 80px;
   --glass-gap: 0;
   color: #f6f7fb;
   position: relative;
