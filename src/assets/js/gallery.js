@@ -60,9 +60,12 @@ function cacheDom() {
   dom.uploadBtn = document.getElementById("galleryUploadBtn");
   dom.uploadMessage = document.getElementById("galleryUploadMessage");
   dom.uploadFile = document.getElementById("galleryFile");
+  dom.uploadYoutubeUrl = document.getElementById("galleryYoutubeUrl");
 
   dom.modal = document.getElementById("galleryModal");
   dom.modalImage = document.getElementById("galleryModalImage");
+  dom.modalVideo = document.getElementById("galleryModalVideo");
+  dom.modalTitle = document.getElementById("galleryModalTitle");
   dom.modalMeta = document.getElementById("galleryModalMeta");
   dom.modalClose = document.getElementById("galleryModalCloseBtn");
   dom.modalRemove = document.getElementById("galleryModalRemoveBtn");
@@ -81,6 +84,36 @@ function setReactionMessage(text, isError = false) {
   if (!dom.reactionMessage) return;
   dom.reactionMessage.classList.toggle("is-error", isError);
   setText(dom.reactionMessage, text);
+}
+
+function getYouTubeVideoId(rawUrl) {
+  if (!rawUrl) return "";
+  try {
+    const url = new URL(rawUrl.trim());
+    const host = url.hostname.replace(/^www\./, "");
+
+    if (host === "youtu.be") return url.pathname.split("/").filter(Boolean)[0] || "";
+    if (host === "youtube.com" || host === "m.youtube.com") {
+      if (url.pathname === "/watch") return url.searchParams.get("v") || "";
+      if (url.pathname.startsWith("/shorts/")) return url.pathname.split("/")[2] || "";
+      if (url.pathname.startsWith("/embed/")) return url.pathname.split("/")[2] || "";
+    }
+    return "";
+  } catch {
+    return "";
+  }
+}
+
+function getYouTubeData(rawUrl) {
+  const videoId = getYouTubeVideoId(rawUrl);
+  if (!videoId) return null;
+  return {
+    mediaType: "youtube",
+    videoId,
+    videoUrl: `https://www.youtube.com/watch?v=${videoId}`,
+    videoEmbedUrl: `https://www.youtube.com/embed/${videoId}`,
+    thumbnailUrl: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+  };
 }
 
 function setInteractionState(canInteract) {
@@ -231,17 +264,33 @@ function closeModal() {
   dom.modal.classList.remove("is-open");
   dom.modal.setAttribute("aria-hidden", "true");
   activeMediaId = "";
+  if (dom.modalVideo) dom.modalVideo.src = "";
   dom.modal.addEventListener("transitionend", () => (dom.modal.hidden = true), { once: true });
 }
 
 async function openMediaModal(mediaId) {
   const mediaDoc = await getDoc(doc(db, MEDIA_COLLECTION, mediaId));
-  if (!mediaDoc.exists() || !dom.modalImage || !dom.modalMeta || !dom.modalRemove) return;
+  if (!mediaDoc.exists() || !dom.modalImage || !dom.modalVideo || !dom.modalMeta || !dom.modalRemove) return;
 
   const data = mediaDoc.data();
   activeMediaId = mediaId;
-  dom.modalImage.src = data?.imageUrl || FALLBACK_IMAGE;
+  const imageUrl = (data?.imageUrl || "").trim();
+  const videoUrl = (data?.videoEmbedUrl || "").trim();
+  const showVideo = data?.mediaType === "youtube" && !!videoUrl;
+  const showImage = !showVideo && !!imageUrl;
+
+  dom.modalVideo.hidden = !showVideo;
+  dom.modalVideo.setAttribute("aria-hidden", showVideo ? "false" : "true");
+  dom.modalVideo.style.display = showVideo ? "block" : "none";
+  dom.modalVideo.src = showVideo ? videoUrl : "";
+
+  dom.modalImage.hidden = !showImage;
+  dom.modalImage.setAttribute("aria-hidden", showImage ? "false" : "true");
+  dom.modalImage.style.display = showImage ? "block" : "none";
+  dom.modalImage.src = showImage ? imageUrl : "";
   dom.modalImage.alt = "Gallery photo";
+
+  setText(dom.modalTitle, showVideo ? "Video" : showImage ? "Photo" : "Media");
   setText(dom.modalMeta, `Uploaded ${formatDate(data?.createdAt)} by ${data?.authorName || "Admin"}`);
 
   if (activeIsAdmin) {
@@ -285,20 +334,27 @@ function renderGallery(items) {
   }
 
   const fragment = document.createDocumentFragment();
+  let visibleCount = 0;
   items.forEach((item) => {
+    const isVideo = item.mediaType === "youtube";
+    const previewUrl = (isVideo ? item.thumbnailUrl || FALLBACK_IMAGE : item.imageUrl || "").trim();
+    if (!previewUrl) return;
+
     const card = dom.template.content.firstElementChild.cloneNode(true);
     const trigger = card.querySelector(".gallery-card__trigger");
     const image = card.querySelector(".gallery-card__image");
     if (image) {
-      image.src = item.imageUrl || FALLBACK_IMAGE;
-      image.alt = "Gallery photo";
+      image.src = previewUrl;
+      image.alt = isVideo ? "Gallery video thumbnail" : "Gallery photo";
     }
+    card.classList.toggle("gallery-card--video", isVideo);
     trigger?.addEventListener("click", () => openMediaModal(item.id).catch(console.error));
     fragment.appendChild(card);
+    visibleCount += 1;
   });
 
   dom.list.appendChild(fragment);
-  setText(dom.listMessage, `${items.length} item(s)`);
+  setText(dom.listMessage, visibleCount ? `${visibleCount} item(s)` : "No media available yet.");
 }
 
 async function loadGallery() {
@@ -313,29 +369,46 @@ async function loadGallery() {
 }
 
 async function uploadPhoto() {
-  if (!dom.uploadBtn || !dom.uploadFile || !dom.uploadMessage) return;
+  if (!dom.uploadBtn || !dom.uploadFile || !dom.uploadMessage || !dom.uploadYoutubeUrl) return;
   const user = auth.currentUser;
   if (!user) return setText(dom.uploadMessage, "Please log in to upload media.");
   if (!activeIsAdmin) return setText(dom.uploadMessage, "Only admins can upload media.");
   const file = dom.uploadFile.files?.[0];
-  if (!file) return setText(dom.uploadMessage, "Photo is required.");
+  const youtubeUrl = dom.uploadYoutubeUrl.value.trim();
+  if (!file && !youtubeUrl) return setText(dom.uploadMessage, "Add a photo file or a YouTube URL.");
+  if (file && youtubeUrl) return setText(dom.uploadMessage, "Use either photo upload or YouTube URL, not both.");
 
   dom.uploadBtn.disabled = true;
-  setText(dom.uploadMessage, "Uploading photo...");
+  setText(dom.uploadMessage, "Publishing media...");
   try {
-    const imageUrl = await uploadImageToCloudinary(file);
-    await addDoc(collection(db, MEDIA_COLLECTION), {
-      imageUrl,
-      authorUid: user.uid,
-      authorName: user.displayName || user.email || "Admin",
-      createdAt: serverTimestamp()
-    });
+    if (file) {
+      const imageUrl = await uploadImageToCloudinary(file);
+      await addDoc(collection(db, MEDIA_COLLECTION), {
+        mediaType: "image",
+        imageUrl,
+        authorUid: user.uid,
+        authorName: user.displayName || user.email || "Admin",
+        createdAt: serverTimestamp()
+      });
+      setText(dom.uploadMessage, "Photo uploaded.");
+    } else {
+      const videoData = getYouTubeData(youtubeUrl);
+      if (!videoData) return setText(dom.uploadMessage, "Enter a valid YouTube video URL.");
+      await addDoc(collection(db, MEDIA_COLLECTION), {
+        ...videoData,
+        authorUid: user.uid,
+        authorName: user.displayName || user.email || "Admin",
+        createdAt: serverTimestamp()
+      });
+      setText(dom.uploadMessage, "YouTube video added.");
+    }
+
     dom.uploadFile.value = "";
-    setText(dom.uploadMessage, "Photo uploaded.");
+    dom.uploadYoutubeUrl.value = "";
     await loadGallery();
   } catch (err) {
     console.error(err);
-    setText(dom.uploadMessage, "Could not upload photo.");
+    setText(dom.uploadMessage, "Could not publish media.");
   } finally {
     dom.uploadBtn.disabled = false;
   }

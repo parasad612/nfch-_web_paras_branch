@@ -3,13 +3,18 @@
 <section class="news-page gallery-page">
   <div class="news-page__inner">
     <div class="gallery-admin-panel news-admin-panel callout primary" data-admin-only hidden aria-hidden="true">
-      <h3>Upload Photo</h3>
+      <h3>Add Media</h3>
       <div class="gallery-form news-form">
         <label for="galleryFile">Photo</label>
         <input id="galleryFile" type="file" accept="image/*" />
 
         <p class="gallery-form__hint">Choose an image and publish it in the gallery.</p>
-        <button id="galleryUploadBtn" class="news-form__publish" type="button">Upload photo</button>
+        <p class="gallery-form__divider">or</p>
+
+        <label for="galleryYoutubeUrl">YouTube video URL</label>
+        <input id="galleryYoutubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+
+        <button id="galleryUploadBtn" class="news-form__publish" type="button">Publish media</button>
         <p id="galleryUploadMessage"></p>
       </div>
     </div>
@@ -41,6 +46,18 @@
       <section class="gallery-modal__main">
         <figure class="gallery-modal__media-wrap">
           <img id="galleryModalImage" class="gallery-modal__image" src="" alt="" loading="lazy" />
+          <iframe
+            id="galleryModalVideo"
+            class="gallery-modal__video"
+            src=""
+            title="Gallery video"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            hidden
+            aria-hidden="true"
+          ></iframe>
           <figcaption class="gallery-modal__caption">
             <h3 id="galleryModalTitle">Photo</h3>
             <p id="galleryModalMeta"></p>
