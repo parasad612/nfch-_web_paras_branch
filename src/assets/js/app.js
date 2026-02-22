@@ -407,9 +407,6 @@ const page = location.pathname
 
 if (document.querySelector('.nav-item-auth')) {
   import('./account').catch((err) => console.error('Failed to load account module', err));
-}
-
-if (page === 'login') {
   import('./auth').catch((err) => console.error('Failed to load auth module', err));
 }
 
