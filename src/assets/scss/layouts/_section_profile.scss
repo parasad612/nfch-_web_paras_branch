@@ -8,6 +8,7 @@
     "avatar intro intro"
     "avatar name lastname"
     "avatar email email"
+    "account-actions email email"
     "admin-title admin-title admin-title"
     "admin-panel admin-panel admin-panel";
   gap: 0.85rem 1rem;
@@ -87,6 +88,17 @@
   background: #f8fbff;
 }
 
+.profile-account-actions {
+  grid-area: account-actions;
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  padding: 0.9rem;
+  border-radius: 12px;
+  border: 1px solid #dde5f2;
+  background: #f8fbff;
+}
+
 .profile-photo-card img {
   width: clamp(120px, 16vw, 170px);
   height: clamp(120px, 16vw, 170px);
@@ -103,7 +115,8 @@
   font-size: 0.9rem;
 }
 
-.profile-photo-card button {
+.profile-photo-card button,
+.profile-account-actions button {
   width: 100%;
   max-width: 230px;
   padding: 0.65rem 0.85rem;
@@ -117,7 +130,9 @@
 }
 
 .profile-photo-card button:hover,
-.profile-photo-card button:focus-visible {
+.profile-photo-card button:focus-visible,
+.profile-account-actions button:hover,
+.profile-account-actions button:focus-visible {
   background: #173b62;
   box-shadow: 0 8px 18px rgba(23, 59, 98, 0.3);
   transform: translateY(-1px);
@@ -127,6 +142,13 @@
   margin: 0;
   width: 100%;
   text-align: center;
+  font-size: 0.88rem;
+  color: #4b5563;
+  min-height: 1.35rem;
+}
+
+#profileDeleteAccountMessage {
+  margin: 0;
   font-size: 0.88rem;
   color: #4b5563;
   min-height: 1.35rem;
@@ -150,11 +172,13 @@
       "avatar avatar"
       "name lastname"
       "email email"
+      "account-actions account-actions"
       "admin-title admin-title"
       "admin-panel admin-panel";
   }
 
-  .profile-photo-card {
+  .profile-photo-card,
+  .profile-account-actions {
     justify-items: start;
   }
 
@@ -174,11 +198,13 @@
       "name"
       "lastname"
       "email"
+      "account-actions"
       "admin-title"
       "admin-panel";
   }
 
   .profile-photo-card,
+  .profile-account-actions,
   .profile-box > p {
     padding: 0.85rem;
   }

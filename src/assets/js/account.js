@@ -1,7 +1,8 @@
 import { auth, db } from "./firebase";
-import { onAuthStateChanged, updateProfile } from "firebase/auth";
-import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
+import { deleteUser, onAuthStateChanged, updateProfile } from "firebase/auth";
+import { deleteDoc, doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import { uploadJpgToCloudinary } from "./cloudinary";
+import { confirmModal } from "./confirm-modal";
 
 const ADMIN_COLLECTION = "admins";
 const USER_COLLECTION = "users";
@@ -135,6 +136,7 @@ function initAccountUI() {
   /* Main */
   onAuthStateChanged(auth, handleAuthChange);
   initProfilePictureUploader();
+  initDeleteAccountButton();
 }
 
 function initProfilePictureUploader() {
@@ -174,6 +176,49 @@ function initProfilePictureUploader() {
       }
     } finally {
       profilePhotoBtn.disabled = false;
+    }
+  });
+}
+
+function initDeleteAccountButton() {
+  const deleteAccountBtn = document.getElementById("profileDeleteAccountBtn");
+  const deleteAccountMessageEl = document.getElementById("profileDeleteAccountMessage");
+  if (!deleteAccountBtn) return;
+
+  deleteAccountBtn.addEventListener("click", async () => {
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      if (deleteAccountMessageEl) deleteAccountMessageEl.textContent = "Please log in first.";
+      return;
+    }
+
+    const confirmed = await confirmModal({
+      title: "Delete account",
+      message: "This action is permanent. Do you want to delete your account now?",
+      confirmLabel: "Delete account"
+    });
+    if (!confirmed) return;
+
+    deleteAccountBtn.disabled = true;
+    if (deleteAccountMessageEl) deleteAccountMessageEl.textContent = "Deleting account...";
+
+    try {
+      await deleteDoc(doc(db, USER_COLLECTION, currentUser.uid)).catch(() => {});
+      await deleteUser(currentUser);
+      if (deleteAccountMessageEl) deleteAccountMessageEl.textContent = "Account deleted.";
+      location.replace("index.html");
+    } catch (err) {
+      if (err?.code === "auth/requires-recent-login") {
+        if (deleteAccountMessageEl) {
+          deleteAccountMessageEl.textContent = "Please log in again, then retry account deletion.";
+        }
+      } else {
+        if (deleteAccountMessageEl) {
+          deleteAccountMessageEl.textContent = err?.message || "Could not delete account.";
+        }
+      }
+    } finally {
+      deleteAccountBtn.disabled = false;
     }
   });
 }
