@@ -1,0 +1,71 @@
+.team-page .team-admin-form__category {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid #d9e2ef;
+  border-radius: 12px;
+  display: grid;
+  gap: 0.65rem;
+  background: #f8fbff;
+}
+
+.news-page .admin-panel[data-admin-only] .team-admin-form__category legend {
+  padding: 0 0.35rem;
+  color: #5b6b82;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.team-page .team-admin-form__category-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.news-page .admin-panel[data-admin-only] .team-admin-form__category label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.75rem 0.8rem;
+  border: 1px solid #d7e1ee;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #24405f;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.news-page .admin-panel[data-admin-only] .team-admin-form__category input[type="radio"] {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  accent-color: #0f2f55;
+}
+
+.news-page .admin-panel[data-admin-only] .team-admin-form__category input[type="radio"]:focus-visible {
+  outline: 2px solid rgba(15, 47, 85, 0.25);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (max-width: 780px) {
+  .team-page .team-admin-form__category-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.team-page .team-player-remove {
+  border: 1px solid #ffd0d5;
+  background: #fff5f6;
+  color: #a6162b;
+  border-radius: 6px;
+  padding: 0.3rem 0.55rem;
+}

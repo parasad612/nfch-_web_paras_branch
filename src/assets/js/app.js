@@ -418,5 +418,8 @@ if (page === 'gallery') {
   import('./gallery').catch((err) => console.error('Failed to load gallery module', err));
 }
 
+if (page === 'team') {
+  import('./team').catch((err) => console.error('Failed to load team module', err));
+}
 
 

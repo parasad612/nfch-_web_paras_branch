@@ -8,7 +8,98 @@ is_homepage: true
 ---
 
 
-<div style="width: 50%; margin: 0 auto; text-align: center;">
-    <h1>Team</h1>
-    <p>Meet the dedicated team behind our project. Our team consists of passionate individuals with diverse skills and expertise, working together to bring our vision to life. From developers and designers to marketers and support staff, we are committed to delivering the best experience for our users.</p>
-</div>
+<section style="width: 50%; margin: 0 auto; text-align: center;">
+  <h1>Team</h1>
+  <p>
+    Meet the dedicated team behind our project. Our team consists of passionate individuals with diverse skills and expertise, working together to bring our vision to life. From developers and designers to marketers and support staff, we are committed to delivering the best experience for our users.
+  </p>
+</section>
+
+<section class="news-page team-page">
+  <div class="admin-panel callout primary" data-admin-only hidden aria-hidden="true">
+    <h3>Add Player</h3>
+
+    <div class="news-form team-admin-form">
+      <fieldset class="team-admin-form__category">
+        <legend>Team Category</legend>
+        <div class="team-admin-form__category-options">
+          <label>
+            <input type="radio" name="teamCategory" value="mens" checked />
+            <span>Mens Team</span>
+          </label>
+          <label>
+            <input type="radio" name="teamCategory" value="womens" />
+            <span>Womens Team</span>
+          </label>
+          <label>
+            <input type="radio" name="teamCategory" value="veteran" />
+            <span>Veteran</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div>
+        <label for="teamPlayerName">Name</label>
+        <input id="teamPlayerName" type="text" />
+      </div>
+
+      <div>
+        <label for="teamPlayerPhoto">Upload photo</label>
+        <input id="teamPlayerPhoto" type="file" accept="image/*" />
+      </div>
+
+      <div>
+        <label for="teamPlayerJerseyNr">Jersey nr</label>
+        <input id="teamPlayerJerseyNr" type="number" min="0" step="1" />
+      </div>
+
+      <div>
+        <label for="teamPlayerDebutDate">Debut date</label>
+        <input id="teamPlayerDebutDate" type="date" />
+      </div>
+
+      <div>
+        <label for="teamPlayerCaps">Caps</label>
+        <input id="teamPlayerCaps" type="number" min="0" step="1" />
+      </div>
+
+      <div>
+        <label for="teamPlayerDescription">Description</label>
+        <textarea id="teamPlayerDescription" rows="5"></textarea>
+      </div>
+
+      <button id="teamPlayerSaveBtn" class="news-form__publish" type="button">Save player</button>
+      <p id="teamPlayerSaveMessage"></p>
+    </div>
+  </div>
+
+  <div>
+    <h2>Mens Team</h2>
+    <p id="teamMensMessage">Loading players...</p>
+    <div id="teamMensList" aria-live="polite"></div>
+  </div>
+
+  <div>
+    <h2>Womens Team</h2>
+    <p id="teamWomensMessage">Loading players...</p>
+    <div id="teamWomensList" aria-live="polite"></div>
+  </div>
+
+  <div>
+    <h2>Veteran</h2>
+    <p id="teamVeteranMessage">Loading players...</p>
+    <div id="teamVeteranList" aria-live="polite"></div>
+  </div>
+
+  <template id="teamPlayerCardTemplate">
+    <article>
+      <img class="team-player-photo" src="" alt="" loading="lazy" />
+      <h3 class="team-player-name"></h3>
+      <p class="team-player-jersey"></p>
+      <p class="team-player-debut"></p>
+      <p class="team-player-caps"></p>
+      <p class="team-player-description"></p>
+      <button class="team-player-remove" type="button" hidden aria-hidden="true">Remove player</button>
+    </article>
+  </template>
+</section>
