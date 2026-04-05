@@ -57,7 +57,6 @@ function cacheDom() {
   dom.categoryInputs = Array.from(document.querySelectorAll('input[name="teamCategory"]'));
   dom.switchButtons = Array.from(document.querySelectorAll("[data-team-category]"));
   dom.list = document.getElementById("teamActiveList");
-  dom.message = document.getElementById("teamActiveMessage");
   dom.title = document.getElementById("teamActiveTitle");
   dom.overlay = document.getElementById("teamOverlay");
   dom.overlayImage = document.getElementById("teamOverlayImage");
@@ -131,13 +130,12 @@ async function isAdminUser(uid) {
 
 function renderPlayers() {
   const rows = currentRows();
-  if (!dom.list || !dom.message || !dom.title || !dom.template) return;
+  if (!dom.list || !dom.title || !dom.template) return;
 
   dom.list.innerHTML = "";
   setText(dom.title, TEAM_LABELS[activeCategory]);
   updateSwitchButtons();
   if (!rows.length) {
-    setText(dom.message, `No players in ${TEAM_LABELS[activeCategory]} yet.`);
     return;
   }
 
