@@ -257,33 +257,38 @@ function moveOverlay(step) {
   if (!rows.length || activeOverlayIndex < 0) return;
   const nextIndex = (activeOverlayIndex + step + rows.length) % rows.length;
   const distance = Math.sign(step) || 1;
-  const content = dom.overlay?.querySelector(".team-overlay__content");
+  const animatedEls = [
+    dom.overlay?.querySelector(".team-overlay__image"),
+    dom.overlay?.querySelector(".team-overlay__info")
+  ].filter(Boolean);
 
-  if (!content || typeof content.animate !== "function") {
+  if (!animatedEls.length || animatedEls.some((el) => typeof el.animate !== "function")) {
     showOverlayPlayer(nextIndex);
     return;
   }
 
-  content
-    .animate(
-      [
-        { transform: "translateX(0)", opacity: 1 },
-        { transform: `translateX(${-distance * 48}px)`, opacity: 0.55 }
-      ],
-      { duration: 170, easing: "ease-in" }
-    )
-    .finished
-    .catch(() => undefined)
-    .finally(() => {
-      showOverlayPlayer(nextIndex);
-      content.animate(
+  Promise.all(
+    animatedEls.map((el) =>
+      el.animate(
         [
+          { transform: "translateX(0)", opacity: 1 },
+          { transform: `translateX(${-distance * 48}px)`, opacity: 0.55 }
+        ],
+        { duration: 170, easing: "ease-in" }
+      ).finished.catch(() => undefined)
+    )
+  ).finally(() => {
+    showOverlayPlayer(nextIndex);
+    animatedEls.forEach((el) => {
+      el.animate(
+      [
           { transform: `translateX(${distance * 48}px)`, opacity: 0.55 },
           { transform: "translateX(0)", opacity: 1 }
         ],
         { duration: 260, easing: "cubic-bezier(.22,1,.36,1)" }
       );
     });
+  });
 }
 
 function setActiveCategory(category) {
