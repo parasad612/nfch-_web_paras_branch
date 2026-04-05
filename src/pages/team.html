@@ -117,7 +117,10 @@ is_homepage: true
               <span id="teamOverlayJersey" class="team-overlay__kit-number"></span>
             </div>
           </div>
-          <p id="teamOverlayDescription" class="team-overlay__description"></p>
+          <div id="teamOverlayDescriptionBlock" class="team-overlay__description-block">
+            <span class="team-overlay__stat-label">Description</span>
+            <p id="teamOverlayDescription" class="team-overlay__description"></p>
+          </div>
         </div>
         <button class="team-overlay__nav team-overlay__nav--next" type="button" id="teamOverlayNext" aria-label="Next player">&gt;</button>
       </div>
@@ -129,12 +132,9 @@ is_homepage: true
     <article class="team-card">
       <button class="team-player-open" type="button">
         <img class="team-player-photo" src="" alt="" loading="lazy" />
+        <span class="team-player-jersey-badge" aria-hidden="true"></span>
         <span class="team-player-copy">
           <span class="team-player-name"></span>
-          <span class="team-player-jersey"></span>
-          <span class="team-player-debut"></span>
-          <span class="team-player-caps"></span>
-          <span class="team-player-description"></span>
         </span>
       </button>
       <button class="team-player-remove" type="button" hidden aria-hidden="true">Remove player</button>

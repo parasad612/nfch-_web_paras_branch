@@ -78,6 +78,7 @@ function cacheDom() {
   dom.overlayCaps = document.getElementById("teamOverlayCaps");
   dom.overlayDebut = document.getElementById("teamOverlayDebut");
   dom.overlayJersey = document.getElementById("teamOverlayJersey");
+  dom.overlayDescriptionBlock = document.getElementById("teamOverlayDescriptionBlock");
   dom.overlayDescription = document.getElementById("teamOverlayDescription");
   dom.overlayPrev = document.getElementById("teamOverlayPrev");
   dom.overlayNext = document.getElementById("teamOverlayNext");
@@ -154,22 +155,16 @@ function renderPlayers() {
     const card = dom.template.content.firstElementChild.cloneNode(true);
     const openBtn = card.querySelector(".team-player-open");
     const image = card.querySelector(".team-player-photo");
+    const jerseyBadge = card.querySelector(".team-player-jersey-badge");
     const name = card.querySelector(".team-player-name");
-    const jersey = card.querySelector(".team-player-jersey");
-    const debut = card.querySelector(".team-player-debut");
-    const caps = card.querySelector(".team-player-caps");
-    const description = card.querySelector(".team-player-description");
     const removeBtn = card.querySelector(".team-player-remove");
 
     if (image) {
       image.src = row.photoUrl || FALLBACK_IMAGE;
       image.alt = row.name ? `${row.name} photo` : "Player photo";
     }
+    setText(jerseyBadge, row.jerseyNr !== undefined && row.jerseyNr !== null ? row.jerseyNr : "--");
     setText(name, row.name || "Unnamed player");
-    setText(jersey, row.jerseyNr !== undefined && row.jerseyNr !== null ? `Jersey ${row.jerseyNr}` : "");
-    setText(debut, row.debutDate ? `Debut ${row.debutDate}` : "");
-    setText(caps, Number.isFinite(row.caps) ? `${row.caps} caps` : "");
-    setText(description, row.description || "");
     openBtn?.addEventListener("click", () => openOverlay(index));
 
     if (removeBtn) {
@@ -242,6 +237,10 @@ function showOverlayPlayer(index) {
   setText(dom.overlayDebut, row.debutDate ? formatOverlayDate(row.debutDate) : "NO DATE");
   setText(dom.overlayJersey, row.jerseyNr !== undefined && row.jerseyNr !== null ? String(row.jerseyNr) : "--");
   setText(dom.overlayDescription, row.description || "");
+  if (dom.overlayDescriptionBlock) {
+    const hasDescription = Boolean(row.description && row.description.trim());
+    dom.overlayDescriptionBlock.hidden = !hasDescription;
+  }
   if (dom.overlayEdit) {
     dom.overlayEdit.hidden = !activeIsAdmin;
     dom.overlayEdit.setAttribute("aria-hidden", activeIsAdmin ? "false" : "true");
