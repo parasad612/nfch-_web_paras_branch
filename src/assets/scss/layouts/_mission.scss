@@ -6,16 +6,18 @@
   letter-spacing: 1px;
   position: absolute;
   bottom: 36px;
-  left: 0;
-  margin: 0 auto;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
   width: 100%;
   max-width: 1120px;
-  padding-left: rem-calc(24);
+  padding-left: 1rem;
   padding-right: 1rem;
   color: #ffffff;
   z-index: 50;
+  text-align: center;
   @include breakpoint(medium up) {
-    padding-left: rem-calc(80);
+    padding-left: 1rem;
     font-size: rem-calc(56);
     bottom: 54px;
   }
