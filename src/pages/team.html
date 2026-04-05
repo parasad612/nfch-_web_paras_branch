@@ -73,32 +73,56 @@ is_homepage: true
     </div>
   </div>
 
-  <div>
-    <h2>Mens Team</h2>
-    <p id="teamMensMessage">Loading players...</p>
-    <div id="teamMensList" aria-live="polite"></div>
+  <div class="team-browser">
+    <div class="team-browser__header">
+      <div>
+        <h2 id="teamActiveTitle">Mens Team</h2>
+        <p id="teamActiveMessage">Loading players...</p>
+      </div>
+
+      <div class="team-switch" aria-label="Select team view">
+        <button class="team-switch__button is-active" type="button" data-team-category="mens">Mens</button>
+        <button class="team-switch__button" type="button" data-team-category="womens">Womens</button>
+        <button class="team-switch__button" type="button" data-team-category="veteran">Veteran</button>
+      </div>
+    </div>
+
+    <div id="teamActiveList" class="team-grid" aria-live="polite"></div>
   </div>
 
-  <div>
-    <h2>Womens Team</h2>
-    <p id="teamWomensMessage">Loading players...</p>
-    <div id="teamWomensList" aria-live="polite"></div>
-  </div>
-
-  <div>
-    <h2>Veteran</h2>
-    <p id="teamVeteranMessage">Loading players...</p>
-    <div id="teamVeteranList" aria-live="polite"></div>
+  <div id="teamOverlay" class="team-overlay" hidden aria-hidden="true">
+    <div class="team-overlay__backdrop" data-team-close></div>
+    <div class="team-overlay__dialog" role="dialog" aria-modal="true" aria-labelledby="teamOverlayName">
+      <div class="team-overlay__content">
+        <div class="team-overlay__actions">
+          <button class="team-overlay__edit" type="button" id="teamOverlayEdit" hidden aria-hidden="true">Edit player</button>
+          <button class="team-overlay__close" type="button" data-team-close aria-label="Close player gallery">Close</button>
+        </div>
+        <button class="team-overlay__nav team-overlay__nav--prev" type="button" id="teamOverlayPrev" aria-label="Previous player">&lt;</button>
+        <img id="teamOverlayImage" class="team-overlay__image" src="" alt="" />
+        <div class="team-overlay__info">
+          <h3 id="teamOverlayName"></h3>
+          <p id="teamOverlayMeta" class="team-overlay__meta"></p>
+          <p id="teamOverlayDescription" class="team-overlay__description"></p>
+        </div>
+        <button class="team-overlay__nav team-overlay__nav--next" type="button" id="teamOverlayNext" aria-label="Next player">&gt;</button>
+      </div>
+      <div id="teamOverlayDock" class="team-overlay__dock" aria-label="Players in this team"></div>
+    </div>
   </div>
 
   <template id="teamPlayerCardTemplate">
-    <article>
-      <img class="team-player-photo" src="" alt="" loading="lazy" />
-      <h3 class="team-player-name"></h3>
-      <p class="team-player-jersey"></p>
-      <p class="team-player-debut"></p>
-      <p class="team-player-caps"></p>
-      <p class="team-player-description"></p>
+    <article class="team-card">
+      <button class="team-player-open" type="button">
+        <img class="team-player-photo" src="" alt="" loading="lazy" />
+        <span class="team-player-copy">
+          <span class="team-player-name"></span>
+          <span class="team-player-jersey"></span>
+          <span class="team-player-debut"></span>
+          <span class="team-player-caps"></span>
+          <span class="team-player-description"></span>
+        </span>
+      </button>
       <button class="team-player-remove" type="button" hidden aria-hidden="true">Remove player</button>
     </article>
   </template>
