@@ -33,8 +33,10 @@ const FALLBACK_IMAGE = "assets/img/logo_new.png";
 
 const dom = {};
 let activeMediaId = "";
+let activeMediaIndex = -1;
 let activeIsAdmin = false;
 let initialized = false;
+let galleryItems = [];
 
 function pageName() {
   return (
@@ -75,6 +77,8 @@ function cacheDom() {
   dom.modalMeta = document.getElementById("galleryModalMeta");
   dom.modalClose = document.getElementById("galleryModalCloseBtn");
   dom.modalRemove = document.getElementById("galleryModalRemoveBtn");
+  dom.modalPrev = document.getElementById("galleryModalPrevBtn");
+  dom.modalNext = document.getElementById("galleryModalNextBtn");
 
   dom.likeBtn = document.getElementById("galleryLikeBtn");
   dom.likeLabel = document.getElementById("galleryLikeLabel");
@@ -264,11 +268,13 @@ function closeModal() {
 }
 
 async function openMediaModal(mediaId) {
-  const mediaDoc = await getDoc(doc(db, MEDIA_COLLECTION, mediaId));
-  if (!mediaDoc.exists() || !dom.modalImage || !dom.modalVideo || !dom.modalMeta || !dom.modalRemove) return;
+  const itemIndex = galleryItems.findIndex((item) => item.id === mediaId);
+  const mediaDoc = itemIndex >= 0 ? null : await getDoc(doc(db, MEDIA_COLLECTION, mediaId));
+  const data = itemIndex >= 0 ? galleryItems[itemIndex] : mediaDoc?.exists() ? { id: mediaId, ...mediaDoc.data() } : null;
+  if (!data || !dom.modalImage || !dom.modalVideo || !dom.modalMeta || !dom.modalRemove) return;
 
-  const data = mediaDoc.data();
   activeMediaId = mediaId;
+  activeMediaIndex = itemIndex;
   const imageUrl = (data?.imageUrl || "").trim();
   const videoUrl = (data?.videoEmbedUrl || "").trim();
   const showVideo = data?.mediaType === "youtube" && !!videoUrl;
@@ -287,6 +293,8 @@ async function openMediaModal(mediaId) {
 
   setText(dom.modalTitle, showVideo ? "Video" : showImage ? "Photo" : "Media");
   setText(dom.modalMeta, `Uploaded ${formatReactionDate(data?.createdAt)} by ${data?.authorName || "Admin"}`);
+  if (dom.modalPrev) dom.modalPrev.disabled = galleryItems.length <= 1;
+  if (dom.modalNext) dom.modalNext.disabled = galleryItems.length <= 1;
 
   if (activeIsAdmin) {
     dom.modalRemove.hidden = false;
@@ -322,18 +330,21 @@ async function openMediaModal(mediaId) {
 
 function renderGallery(items) {
   if (!dom.list || !dom.template || !dom.listMessage) return;
+  galleryItems = items.filter((item) => {
+    const isVideo = item.mediaType === "youtube";
+    const previewUrl = (isVideo ? item.thumbnailUrl || FALLBACK_IMAGE : item.imageUrl || "").trim();
+    return !!previewUrl;
+  });
   dom.list.innerHTML = "";
-  if (!items.length) {
+  if (!galleryItems.length) {
     setText(dom.listMessage, "No media available yet.");
     return;
   }
 
   const fragment = document.createDocumentFragment();
-  let visibleCount = 0;
-  items.forEach((item) => {
+  galleryItems.forEach((item) => {
     const isVideo = item.mediaType === "youtube";
     const previewUrl = (isVideo ? item.thumbnailUrl || FALLBACK_IMAGE : item.imageUrl || "").trim();
-    if (!previewUrl) return;
 
     const card = dom.template.content.firstElementChild.cloneNode(true);
     const trigger = card.querySelector(".gallery-card__trigger");
@@ -345,11 +356,18 @@ function renderGallery(items) {
     card.classList.toggle("gallery-card--video", isVideo);
     trigger?.addEventListener("click", () => openMediaModal(item.id).catch(console.error));
     fragment.appendChild(card);
-    visibleCount += 1;
   });
 
   dom.list.appendChild(fragment);
-  setText(dom.listMessage, visibleCount ? `${visibleCount} item(s)` : "No media available yet.");
+  setText(dom.listMessage, `${galleryItems.length} item(s)`);
+}
+
+function stepMedia(step) {
+  if (galleryItems.length <= 1) return;
+  const currentIndex = activeMediaIndex >= 0 ? activeMediaIndex : galleryItems.findIndex((item) => item.id === activeMediaId);
+  if (currentIndex < 0) return;
+  const nextIndex = (currentIndex + step + galleryItems.length) % galleryItems.length;
+  openMediaModal(galleryItems[nextIndex].id).catch(console.error);
 }
 
 async function loadGallery() {
@@ -418,12 +436,16 @@ async function syncAuthState() {
 function bindEvents() {
   dom.uploadBtn?.addEventListener("click", uploadPhoto);
   dom.modalClose?.addEventListener("click", closeModal);
+  dom.modalPrev?.addEventListener("click", () => stepMedia(-1));
+  dom.modalNext?.addEventListener("click", () => stepMedia(1));
   dom.modal?.addEventListener("click", (event) => {
     const target = event.target;
     if (target instanceof HTMLElement && target.dataset.galleryClose === "1") closeModal();
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && dom.modal?.classList.contains("is-open")) closeModal();
+    if (event.key === "ArrowLeft" && dom.modal?.classList.contains("is-open")) stepMedia(-1);
+    if (event.key === "ArrowRight" && dom.modal?.classList.contains("is-open")) stepMedia(1);
   });
   onAuthStateChanged(auth, () => {
     syncAuthState().catch(console.error);

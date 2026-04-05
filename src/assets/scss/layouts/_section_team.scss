@@ -508,8 +508,8 @@
   position: absolute;
   top: 50%;
   z-index: 2;
-  width: 4.25rem;
-  height: 5.25rem;
+  width: 3.4rem;
+  height: 4.2rem;
   border: 0;
   border-radius: 1.6rem;
   transform: translateY(-50%);
@@ -524,6 +524,49 @@
   box-shadow: 0 18px 40px rgba(10, 4, 4, 0.3);
   backdrop-filter: blur(8px);
   cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease,
+    opacity 180ms ease;
+}
+
+.team-page .team-overlay__nav:hover,
+.team-page .team-overlay__nav:focus-visible {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.12) 100%);
+  box-shadow: 0 22px 44px rgba(10, 4, 4, 0.34);
+}
+
+.team-page .team-overlay__nav:active {
+  transform: translateY(calc(-50% + 0.2rem)) scale(0.96);
+  box-shadow: 0 10px 22px rgba(10, 4, 4, 0.24);
+}
+
+.team-page .team-overlay__nav:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.team-page .team-overlay__nav-icon {
+  display: block;
+  width: 1.45rem;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 180ms ease, filter 180ms ease, opacity 180ms ease;
+}
+
+.team-page .team-overlay__nav:hover .team-overlay__nav-icon,
+.team-page .team-overlay__nav:focus-visible .team-overlay__nav-icon {
+  filter: brightness(1.08);
+}
+
+.team-page .team-overlay__nav:active .team-overlay__nav-icon {
+  transform: scale(0.92);
+}
+
+.team-page .team-overlay__nav:disabled .team-overlay__nav-icon {
+  opacity: 0.75;
 }
 
 .team-page .team-overlay__nav--prev {
@@ -599,9 +642,13 @@
     top: auto;
     bottom: 1.25rem;
     transform: none;
-    width: 3.6rem;
-    height: 4.4rem;
+    width: 3rem;
+    height: 3.7rem;
     font-size: 2.15rem;
+  }
+
+  .team-page .team-overlay__nav:active {
+    transform: translateY(0.2rem) scale(0.96);
   }
 
   .team-page .team-overlay__nav--prev {

@@ -55,6 +55,9 @@
     </div>
     <div class="gallery-modal__content">
       <section class="gallery-modal__main">
+        <button class="gallery-modal__nav gallery-modal__nav--prev" type="button" id="galleryModalPrevBtn" aria-label="Previous media">
+          <img class="gallery-modal__nav-icon" src="{{root}}assets/img/prev.png" alt="" aria-hidden="true" />
+        </button>
         <figure class="gallery-modal__media-wrap">
           <img id="galleryModalImage" class="gallery-modal__image" src="" alt="" loading="lazy" />
           <iframe
@@ -73,6 +76,9 @@
             <p id="galleryModalMeta"></p>
           </figcaption>
         </figure>
+        <button class="gallery-modal__nav gallery-modal__nav--next" type="button" id="galleryModalNextBtn" aria-label="Next media">
+          <img class="gallery-modal__nav-icon" src="{{root}}assets/img/next.png" alt="" aria-hidden="true" />
+        </button>
       </section>
 
       <aside class="gallery-modal__side">
