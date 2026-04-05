@@ -2,12 +2,10 @@ import { auth, db } from "./firebase";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut,
   updateProfile
 } from "firebase/auth";
 import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { uploadJpgToCloudinary } from "./cloudinary";
-import { confirmModal } from "./confirm-modal";
 
 function setMessage(el, text) {
   if (!el) return;
@@ -71,42 +69,10 @@ function initAuthUI() {
   const loginForm = document.querySelector(".auth-box .login-form");
   const registerForm = document.querySelector(".auth-box .register-form");
   const messageEl = document.getElementById("authMessage");
-  const authMenu = document.querySelector(".nav-item-auth");
-  const loginLink = document.getElementById("navLoginLink");
-  const logoutBtn = document.getElementById("navLogoutBtn");
 
   if (loginForm && registerForm) {
     toggleForms(loginForm, registerForm, false);
   }
-
-  loginLink?.addEventListener("click", (event) => {
-    if (!auth.currentUser) return;
-    event.preventDefault();
-    authMenu?.classList.toggle("is-open");
-  });
-
-  logoutBtn?.addEventListener("click", async () => {
-    const confirmed = await confirmModal({
-      title: "Log out",
-      message: "Are you sure you want to log out now?",
-      confirmLabel: "Log out"
-    });
-    if (!confirmed) return;
-
-    try {
-      await signOut(auth);
-      authMenu?.classList.remove("is-open");
-    } catch (err) {
-      setMessage(messageEl, err?.message || "Logout failed.");
-    }
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!authMenu) return;
-    if (!authMenu.contains(event.target)) {
-      authMenu.classList.remove("is-open");
-    }
-  });
 
   if (!loginBtn || !registerBtn) return;
 

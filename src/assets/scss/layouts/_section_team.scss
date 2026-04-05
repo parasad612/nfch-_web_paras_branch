@@ -62,14 +62,6 @@
   }
 }
 
-.team-page .team-player-remove {
-  border: 1px solid #ffd0d5;
-  background: #fff5f6;
-  color: #a6162b;
-  border-radius: 6px;
-  padding: 0.3rem 0.55rem;
-}
-
 .team-page {
   max-width: 1120px;
   margin: 0 auto;
@@ -493,10 +485,6 @@
   font-weight: 700;
   cursor: pointer;
   pointer-events: auto;
-}
-
-.team-page .team-overlay__close,
-.team-page .team-overlay__edit {
   box-shadow: 0 10px 26px rgba(34, 10, 10, 0.16);
 }
 
@@ -579,9 +567,6 @@
 
 .team-page .team-overlay__description {
   margin-bottom: 0;
-}
-
-.team-page .team-overlay__description {
   margin-top: 0.2rem;
   max-width: none;
   font-size: 0.82rem;
@@ -612,10 +597,28 @@
   .team-page .team-browser__header {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .team-page .team-browser__header h2 {
+    font-size: clamp(2rem, 8vw, 2.7rem);
   }
 
   .team-page .team-switch {
-    align-self: flex-end;
+    align-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    gap: 0.15rem;
+    padding: 0.2rem;
+    min-width: 0;
+  }
+
+  .team-page .team-switch__button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.5rem 0.35rem;
+    font-size: 0.8rem;
+    text-align: center;
   }
 
   .team-page .team-overlay__dialog {
@@ -626,7 +629,13 @@
   }
 
   .team-page .team-overlay__content {
-    max-height: calc(100vh - 10.5rem);
+    aspect-ratio: auto;
+    min-height: calc(100vh - 12.5rem);
+    max-height: calc(100vh - 10rem);
+    padding-top: 4rem;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
   }
 
   .team-page .team-overlay__dock {
@@ -639,26 +648,29 @@
   }
 
   .team-page .team-overlay__nav {
-    top: auto;
-    bottom: 1.25rem;
-    transform: none;
-    width: 3rem;
-    height: 3.7rem;
+    top: clamp(8.5rem, 23vh, 11rem);
+    bottom: auto;
+    transform: translateY(-50%);
+    width: 2.55rem;
+    height: 3.1rem;
+    border-radius: 1.2rem;
     font-size: 2.15rem;
   }
 
   .team-page .team-overlay__nav:active {
-    transform: translateY(0.2rem) scale(0.96);
+    transform: translateY(calc(-50% + 0.18rem)) scale(0.96);
   }
 
   .team-page .team-overlay__nav--prev {
-    left: 1rem;
-    transform: none;
+    left: 0.55rem;
   }
 
   .team-page .team-overlay__nav--next {
-    right: 1rem;
-    transform: none;
+    right: 0.55rem;
+  }
+
+  .team-page .team-overlay__nav-icon {
+    width: 1.2rem;
   }
 
   .team-page .team-overlay__actions {
@@ -668,33 +680,65 @@
   }
 
   .team-page .team-overlay__info {
-    right: 0.75rem;
-    bottom: 0.75rem;
-    left: calc(58% + 0.15rem);
-    top: 4rem;
-    padding: 0 0 0 0.75rem;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    top: auto;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 0;
+    margin-top: 0.9rem;
+    padding: 0 1rem 1rem;
+    overflow-x: visible;
+    overflow-y: auto;
   }
 
   .team-page .team-overlay__image {
-    inset: 0 auto 0 0;
-    width: 58%;
-    height: 100%;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(240px, 38vh, 340px);
+    object-position: center top;
+    border-radius: 0;
   }
 
   .team-page .team-overlay__headline {
-    gap: 0.65rem;
+    gap: 0.5rem;
   }
 
   .team-page .team-overlay__stats {
-    gap: 0.4rem;
+    gap: 0.32rem;
   }
 
   .team-page .team-overlay__stat {
-    padding: 0 0 0.4rem;
+    padding: 0 0 0.28rem;
+  }
+
+  .team-page .team-overlay__meta {
+    margin-bottom: 0.35rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.11em;
+  }
+
+  .team-page .team-overlay__info h3 {
+    font-size: 1.05rem;
+    line-height: 0.92;
+  }
+
+  .team-page .team-overlay__stat-label {
+    font-size: 0.6rem;
+  }
+
+  .team-page .team-overlay__stat-value {
+    font-size: 0.74rem;
   }
 
   .team-page .team-overlay__description {
-    font-size: 0.75rem;
+    font-size: 0.68rem;
+    line-height: 1.28;
   }
 
   .team-page .team-overlay__description-block {

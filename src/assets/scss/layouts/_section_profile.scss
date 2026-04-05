@@ -1,7 +1,8 @@
 .profile-box {
-  width: min(1100px, 92%);
-  margin: clamp(1.5rem, 3vw, 2.75rem) auto clamp(2rem, 4vw, 3.5rem);
-  padding: clamp(1rem, 2.4vw, 2rem);
+  position: relative;
+  width: min(1040px, 92%);
+  margin: clamp(1rem, 2.2vw, 2rem) auto clamp(1.25rem, 2.6vw, 2.25rem);
+  padding: clamp(0.85rem, 1.7vw, 1.35rem);
   display: grid;
   grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas:
@@ -11,12 +12,34 @@
     "account-actions email email"
     "admin-title admin-title admin-title"
     "admin-panel admin-panel admin-panel";
-  gap: 0.85rem 1rem;
-  border-radius: 18px;
+  gap: 0.6rem 0.8rem;
+  border-radius: 14px;
   border: 1px solid #d8dee9;
   background: linear-gradient(165deg, #ffffff 0%, #f4f7fc 100%);
   box-shadow: 0 22px 50px rgba(15, 23, 42, 0.12);
   color: #1f2937;
+}
+
+.profile-logout-btn {
+  position: absolute;
+  top: clamp(1rem, 2.4vw, 2rem);
+  right: clamp(1rem, 2.4vw, 2rem);
+  z-index: 2;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid #9f1239;
+  border-radius: 9px;
+  background: #be123c;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.profile-logout-btn:hover,
+.profile-logout-btn:focus-visible {
+  background: #9f1239;
+  box-shadow: 0 8px 18px rgba(159, 18, 57, 0.35);
+  transform: translateY(-1px);
 }
 
 .profile-box > h3 {
@@ -27,22 +50,22 @@
 
 .profile-box > h3:first-of-type {
   grid-area: intro;
-  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+  font-size: clamp(1.1rem, 1.35vw, 1.35rem);
   align-self: center;
 }
 
 .profile-box > h3:nth-of-type(2) {
   grid-area: admin-title;
-  margin-top: 0.25rem;
-  padding-top: 0.65rem;
+  margin-top: 0.1rem;
+  padding-top: 0.45rem;
   border-top: 1px solid #d9e2ef;
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
 }
 
 .profile-box > p {
   margin: 0;
-  padding: 0.75rem 0.9rem;
-  border-radius: 12px;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
   border: 1px solid #e6ebf3;
   background: #ffffff;
   color: #334155;
@@ -81,9 +104,9 @@
   display: grid;
   align-content: start;
   justify-items: center;
-  gap: 0.85rem;
-  padding: 1rem;
-  border-radius: 14px;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border-radius: 10px;
   border: 1px solid #dde5f2;
   background: #f8fbff;
 }
@@ -92,16 +115,17 @@
   grid-area: account-actions;
   display: grid;
   align-content: start;
-  gap: 0.65rem;
-  padding: 0.9rem;
-  border-radius: 12px;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  border-radius: 10px;
   border: 1px solid #dde5f2;
   background: #f8fbff;
 }
 
 .profile-photo-card img {
-  width: clamp(120px, 16vw, 170px);
-  height: clamp(120px, 16vw, 170px);
+  width: clamp(104px, 13.5vw, 144px);
+  height: clamp(104px, 13.5vw, 144px);
   border-radius: 50%;
   object-fit: cover;
   border: 4px solid #ffffff;
@@ -119,7 +143,7 @@
 .profile-account-actions button {
   width: 100%;
   max-width: 230px;
-  padding: 0.65rem 0.85rem;
+  padding: 0.55rem 0.75rem;
   border: 1px solid #1f4e82;
   border-radius: 9px;
   background: #1f4e82;
@@ -136,6 +160,17 @@
   background: #173b62;
   box-shadow: 0 8px 18px rgba(23, 59, 98, 0.3);
   transform: translateY(-1px);
+}
+
+#profileDeleteAccountBtn {
+  border-color: #9f1239;
+  background: #be123c;
+}
+
+#profileDeleteAccountBtn:hover,
+#profileDeleteAccountBtn:focus-visible {
+  background: #9f1239;
+  box-shadow: 0 8px 18px rgba(159, 18, 57, 0.35);
 }
 
 #profilePhotoMessage {
@@ -177,9 +212,12 @@
       "admin-panel admin-panel";
   }
 
-  .profile-photo-card,
-  .profile-account-actions {
+  .profile-photo-card {
     justify-items: start;
+  }
+
+  .profile-account-actions {
+    justify-items: center;
   }
 
   #profilePhotoMessage {
@@ -188,6 +226,11 @@
 }
 
 @media (max-width: 640px) {
+  .profile-logout-btn {
+    top: 0.8rem;
+    right: 0.8rem;
+  }
+
   .profile-box {
     width: min(96%, 520px);
     padding: 1rem;

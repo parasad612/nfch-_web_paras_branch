@@ -1,5 +1,5 @@
 import { auth, db } from "./firebase";
-import { deleteUser, onAuthStateChanged, updateProfile } from "firebase/auth";
+import { deleteUser, onAuthStateChanged, signOut, updateProfile } from "firebase/auth";
 import { deleteDoc, doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import { uploadJpgToCloudinary } from "./cloudinary";
 import { confirmModal } from "./confirm-modal";
@@ -58,12 +58,14 @@ function updateAccountUI(user, isAdmin, userProfile = null) {
       loginText.textContent = name;
       if (loginAvatar) loginAvatar.src = user.photoURL || DEFAULT_PROFILE_PICTURE;
       loginLink?.setAttribute("aria-label", `Logged in as ${name}`);
+      loginLink?.setAttribute("href", "profile.html");
       authMenu?.classList.remove("is-open");
       authMenu?.classList.add("is-authenticated");
     } else {
       loginText.textContent = "Login";
       if (loginAvatar) loginAvatar.src = "";
       loginLink?.setAttribute("aria-label", "Login");
+      loginLink?.setAttribute("href", "login.html");
       authMenu?.classList.remove("is-open");
       authMenu?.classList.remove("is-authenticated");
     }
@@ -137,6 +139,7 @@ function initAccountUI() {
   onAuthStateChanged(auth, handleAuthChange);
   initProfilePictureUploader();
   initDeleteAccountButton();
+  initProfileLogoutButton();
 }
 
 function initProfilePictureUploader() {
@@ -219,6 +222,35 @@ function initDeleteAccountButton() {
       }
     } finally {
       deleteAccountBtn.disabled = false;
+    }
+  });
+}
+
+function initProfileLogoutButton() {
+  const profileLogoutBtn = document.getElementById("profileLogoutBtn");
+  if (!profileLogoutBtn) return;
+
+  profileLogoutBtn.addEventListener("click", async () => {
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      location.replace("login.html");
+      return;
+    }
+
+    const confirmed = await confirmModal({
+      title: "Log out",
+      message: "Are you sure you want to log out now?",
+      confirmLabel: "Log out"
+    });
+    if (!confirmed) return;
+
+    profileLogoutBtn.disabled = true;
+    try {
+      await signOut(auth);
+      location.replace("index.html");
+    } catch (err) {
+      console.error("Logout failed:", err);
+      profileLogoutBtn.disabled = false;
     }
   });
 }
