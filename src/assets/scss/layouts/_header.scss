@@ -7,6 +7,7 @@
   --glass-bg: rgba(9, 32, 67, 0.9);
   --glass-border: rgba(255, 255, 255, 0.18);
   --glass-gap: 0;
+  --header-item-gap: 10px;
   color: #f6f7fb;
   position: relative;
   a {
@@ -31,14 +32,15 @@
   }
 
   .header-inner {
-    max-width: 1200px;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 7px 20px;
+    padding: 7px 0.25rem;
     min-height: var(--glass-height);
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto auto;
+    justify-content: center;
     align-items: center;
-    gap: 18px;
+    gap: var(--header-item-gap);
     background: transparent;
     border: none;
     border-radius: 0;
@@ -72,12 +74,16 @@
   }
 
   .nav-menu {
-    display: contents;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--header-item-gap);
+    width: auto;
   }
 
   .nav-pill {
-    justify-self: center;
-    width: 100%;
+    justify-self: start;
+    width: auto;
     background: transparent;
     border: none;
     border-radius: 0;
@@ -91,10 +97,11 @@
   .nav-list {
     display: flex;
     align-items: center;
-    gap: 4px;
+    justify-content: flex-start;
+    gap: var(--header-item-gap);
     margin: 0;
     overflow: visible;
-    width: 100%;
+    width: auto;
   }
 
   .nav-item {
@@ -103,7 +110,7 @@
     align-items: center;
     gap: 4px;
     z-index: 2;
-    flex: 1 1 0;
+    flex: 0 0 auto;
 
     .submenu-toggle {
       position: absolute;
@@ -139,8 +146,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 16px;
-      width: 100%;
+      padding: 8px 10px;
+      width: auto;
       justify-content: center;
       border-radius: 0;
       position: relative;
@@ -321,7 +328,7 @@
     justify-self: end;
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--header-item-gap);
     transform: translateZ(0);
   }
 
@@ -385,7 +392,7 @@
   .lang-switch {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--header-item-gap);
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -504,8 +511,8 @@
   .nav-toggle {
     display: none;
     justify-self: end;
-    width: 42px;
-    height: 42px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: rgba(110, 124, 151, 0.22);
     border: 1px solid rgba(110, 124, 151, 0.38);
@@ -516,8 +523,8 @@
     cursor: pointer;
     span {
       display: block;
-      width: 20px;
-      height: 2px;
+      width: 28px;
+      height: 3px;
       border-radius: 2px;
       background: #ffffff;
     }
@@ -702,41 +709,6 @@
   a {
     text-underline-offset: 4px;
     color: #ffffff;
-  }
-  .channel-title {
-    font-family: "Anton", sans-serif;
-    font-size: rem-calc(40);
-    font-weight: 700;
-    line-height: 120%;
-    letter-spacing: 1px;
-    position: absolute;
-    bottom: 36px;
-    left: 0;
-    margin: 0 auto;
-    width: 100%;
-    max-width: 1120px;
-    padding-left: rem-calc(24);
-    padding-right: 1rem;
-    color: #ffffff;
-    z-index: 50;
-    @include breakpoint(medium up) {
-      padding-left: rem-calc(80);
-      font-size: rem-calc(56);
-      bottom: 54px;
-    }
-    @include breakpoint(large up) {
-      font-size: rem-calc(100);
-    }
-    p {
-      margin-bottom: 0;
-      color: #e6ecf2;
-      line-height: 1;
-    }
-    strong {
-      display: block;
-      font-weight: 700;
-      color: #c62828;
-    }
   }
 }
 .main-video {
