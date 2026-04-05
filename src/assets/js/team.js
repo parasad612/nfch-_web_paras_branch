@@ -44,6 +44,18 @@ function setText(el, text) {
   if (el) el.textContent = text;
 }
 
+function formatOverlayDate(value) {
+  if (!value) return "NO DATE";
+  const parsed = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return value.toUpperCase();
+
+  return parsed.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  }).replace(/ /g, " ").toUpperCase();
+}
+
 function cacheDom() {
   dom.name = document.getElementById("teamPlayerName");
   dom.photo = document.getElementById("teamPlayerPhoto");
@@ -63,6 +75,9 @@ function cacheDom() {
   dom.overlayDock = document.getElementById("teamOverlayDock");
   dom.overlayName = document.getElementById("teamOverlayName");
   dom.overlayMeta = document.getElementById("teamOverlayMeta");
+  dom.overlayCaps = document.getElementById("teamOverlayCaps");
+  dom.overlayDebut = document.getElementById("teamOverlayDebut");
+  dom.overlayJersey = document.getElementById("teamOverlayJersey");
   dom.overlayDescription = document.getElementById("teamOverlayDescription");
   dom.overlayPrev = document.getElementById("teamOverlayPrev");
   dom.overlayNext = document.getElementById("teamOverlayNext");
@@ -95,17 +110,12 @@ function currentRows() {
 function playerMeta(row) {
   const parts = [];
 
+  parts.push(TEAM_LABELS[activeCategory] || "NFCH");
   if (row.jerseyNr !== undefined && row.jerseyNr !== null) {
-    parts.push(`Jersey ${row.jerseyNr}`);
-  }
-  if (row.debutDate) {
-    parts.push(`Debut ${row.debutDate}`);
-  }
-  if (Number.isFinite(row.caps)) {
-    parts.push(`${row.caps} caps`);
+    parts.push(`No. ${row.jerseyNr}`);
   }
 
-  return parts.join(" . ");
+  return parts.join(" / ");
 }
 
 function updateSwitchButtons() {
@@ -228,6 +238,9 @@ function showOverlayPlayer(index) {
 
   setText(dom.overlayName, row.name || "Unnamed player");
   setText(dom.overlayMeta, playerMeta(row));
+  setText(dom.overlayCaps, Number.isFinite(row.caps) ? String(row.caps) : "00");
+  setText(dom.overlayDebut, row.debutDate ? formatOverlayDate(row.debutDate) : "NO DATE");
+  setText(dom.overlayJersey, row.jerseyNr !== undefined && row.jerseyNr !== null ? String(row.jerseyNr) : "--");
   setText(dom.overlayDescription, row.description || "");
   if (dom.overlayEdit) {
     dom.overlayEdit.hidden = !activeIsAdmin;

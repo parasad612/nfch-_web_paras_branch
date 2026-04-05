@@ -97,8 +97,26 @@ is_homepage: true
         <button class="team-overlay__nav team-overlay__nav--prev" type="button" id="teamOverlayPrev" aria-label="Previous player">&lt;</button>
         <img id="teamOverlayImage" class="team-overlay__image" src="" alt="" />
         <div class="team-overlay__info">
-          <h3 id="teamOverlayName"></h3>
           <p id="teamOverlayMeta" class="team-overlay__meta"></p>
+          <div class="team-overlay__headline">
+            <div class="team-overlay__headline-copy">
+              <h3 id="teamOverlayName"></h3>
+              <div class="team-overlay__stats">
+                <div class="team-overlay__stat">
+                  <span class="team-overlay__stat-label">Caps</span>
+                  <span id="teamOverlayCaps" class="team-overlay__stat-value"></span>
+                </div>
+                <div class="team-overlay__stat">
+                  <span class="team-overlay__stat-label">Debut</span>
+                  <span id="teamOverlayDebut" class="team-overlay__stat-value team-overlay__stat-value--debut"></span>
+                </div>
+              </div>
+            </div>
+            <div class="team-overlay__kit" aria-hidden="true">
+              <img class="team-overlay__kit-image" src="{{root}}assets/img/Kit.png" alt="" />
+              <span id="teamOverlayJersey" class="team-overlay__kit-number"></span>
+            </div>
+          </div>
           <p id="teamOverlayDescription" class="team-overlay__description"></p>
         </div>
         <button class="team-overlay__nav team-overlay__nav--next" type="button" id="teamOverlayNext" aria-label="Next player">&gt;</button>
