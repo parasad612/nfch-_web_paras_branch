@@ -108,13 +108,6 @@ function currentRows() {
   return teamRows[activeCategory] || [];
 }
 
-function playerMeta(row) {
-  const parts = [];
-  parts.push(row.position || "Position N/A");
-
-  return parts.join(" / ");
-}
-
 function updateSwitchButtons() {
   let activeButton = null;
   dom.switchButtons.forEach((button) => {
