@@ -65,10 +65,9 @@ function cacheDom() {
   dom.description = document.getElementById("teamPlayerDescription");
   dom.saveBtn = document.getElementById("teamPlayerSaveBtn");
   dom.saveMessage = document.getElementById("teamPlayerSaveMessage");
-  dom.template = document.getElementById("teamPlayerCardTemplate");
   dom.categoryInputs = Array.from(document.querySelectorAll('input[name="teamCategory"]'));
   dom.switchButtons = Array.from(document.querySelectorAll("[data-team-category]"));
-  dom.list = document.getElementById("teamActiveList");
+  dom.switch = document.querySelector(".team-switch");
   dom.title = document.getElementById("teamActiveTitle");
   dom.overlay = document.getElementById("teamOverlay");
   dom.overlayImage = document.getElementById("teamOverlayImage");
@@ -83,7 +82,6 @@ function cacheDom() {
   dom.overlayPrev = document.getElementById("teamOverlayPrev");
   dom.overlayNext = document.getElementById("teamOverlayNext");
   dom.overlayEdit = document.getElementById("teamOverlayEdit");
-  dom.overlayClose = Array.from(document.querySelectorAll("[data-team-close]"));
 }
 
 function selectedCategory() {
@@ -120,11 +118,18 @@ function playerMeta(row) {
 }
 
 function updateSwitchButtons() {
+  let activeButton = null;
   dom.switchButtons.forEach((button) => {
     const isActive = button.dataset.teamCategory === activeCategory;
     button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", isActive ? "true" : "false");
+    if (isActive) activeButton = button;
   });
+
+  if (dom.switch && activeButton) {
+    dom.switch.style.setProperty("--switch-active-top", `${activeButton.offsetTop}px`);
+    dom.switch.style.setProperty("--switch-active-height", `${activeButton.offsetHeight}px`);
+  }
 }
 
 function currentPlayer() {
@@ -141,61 +146,35 @@ async function isAdminUser(uid) {
 
 function renderPlayers() {
   const rows = currentRows();
-  if (!dom.list || !dom.title || !dom.template) return;
-
-  dom.list.innerHTML = "";
+  if (!dom.title) return;
   setText(dom.title, TEAM_LABELS[activeCategory]);
   updateSwitchButtons();
   if (!rows.length) {
+    activeOverlayIndex = -1;
+    if (dom.overlayDock) dom.overlayDock.innerHTML = "";
+    if (dom.overlayImage) dom.overlayImage.src = FALLBACK_IMAGE;
+    setText(dom.overlayName, "No players yet");
+    setText(dom.overlayMeta, TEAM_LABELS[activeCategory]);
+    setText(dom.overlayCaps, "--");
+    setText(dom.overlayDebut, "NO DATE");
+    setText(dom.overlayJersey, "--");
+    setText(dom.overlayDescription, "");
+    if (dom.overlayDescriptionBlock) dom.overlayDescriptionBlock.hidden = true;
+    if (dom.overlayPrev) dom.overlayPrev.disabled = true;
+    if (dom.overlayNext) dom.overlayNext.disabled = true;
     return;
   }
 
-  const fragment = document.createDocumentFragment();
-  rows.forEach((row, index) => {
-    const card = dom.template.content.firstElementChild.cloneNode(true);
-    const openBtn = card.querySelector(".team-player-open");
-    const image = card.querySelector(".team-player-photo");
-    const jerseyBadge = card.querySelector(".team-player-jersey-badge");
-    const name = card.querySelector(".team-player-name");
-    const removeBtn = card.querySelector(".team-player-remove");
-
-    if (image) {
-      image.src = row.photoUrl || FALLBACK_IMAGE;
-      image.alt = row.name ? `${row.name} photo` : "Player photo";
-    }
-    setText(jerseyBadge, row.jerseyNr !== undefined && row.jerseyNr !== null ? row.jerseyNr : "--");
-    setText(name, row.name || "Unnamed player");
-    openBtn?.addEventListener("click", () => openOverlay(index));
-
-    if (removeBtn) {
-      if (activeIsAdmin) {
-        removeBtn.hidden = false;
-        removeBtn.removeAttribute("aria-hidden");
-        removeBtn.addEventListener("click", (event) => {
-          event.stopPropagation();
-          removePlayer(activeCategory, row.id, row.name, removeBtn).catch(console.error);
-        });
-      } else {
-        removeBtn.hidden = true;
-        removeBtn.setAttribute("aria-hidden", "true");
-      }
-    }
-    fragment.appendChild(card);
-  });
-
-  dom.list.appendChild(fragment);
-  setText(dom.message, `${rows.length} player(s)`);
+  const index = activeOverlayIndex >= 0 && activeOverlayIndex < rows.length ? activeOverlayIndex : 0;
+  showOverlayPlayer(index);
 }
 
 function showOverlayPlayer(index) {
   const rows = currentRows();
   const row = rows[index];
-  if (!row || !dom.overlay) return;
+  if (!row) return;
 
   activeOverlayIndex = index;
-  dom.overlay.hidden = false;
-  dom.overlay.setAttribute("aria-hidden", "false");
-  document.body.classList.add("team-overlay-open");
 
   if (dom.overlayImage) {
     dom.overlayImage.src = row.photoUrl || FALLBACK_IMAGE;
@@ -240,6 +219,7 @@ function showOverlayPlayer(index) {
   if (dom.overlayDescriptionBlock) {
     const hasDescription = Boolean(row.description && row.description.trim());
     dom.overlayDescriptionBlock.hidden = !hasDescription;
+    dom.overlay?.classList.toggle("has-description", hasDescription);
   }
   if (dom.overlayEdit) {
     dom.overlayEdit.hidden = !activeIsAdmin;
@@ -248,18 +228,6 @@ function showOverlayPlayer(index) {
 
   if (dom.overlayPrev) dom.overlayPrev.disabled = rows.length <= 1;
   if (dom.overlayNext) dom.overlayNext.disabled = rows.length <= 1;
-}
-
-function openOverlay(index) {
-  showOverlayPlayer(index);
-}
-
-function closeOverlay() {
-  if (!dom.overlay) return;
-  activeOverlayIndex = -1;
-  dom.overlay.hidden = true;
-  dom.overlay.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("team-overlay-open");
 }
 
 function moveOverlay(step) {
@@ -304,7 +272,6 @@ function moveOverlay(step) {
 function setActiveCategory(category) {
   if (!TEAM_COLLECTIONS[category]) return;
   activeCategory = category;
-  closeOverlay();
   renderPlayers();
 }
 
@@ -330,7 +297,7 @@ function startEditingPlayer(row) {
   setText(dom.saveMessage, `Editing ${row.name || "player"}. Upload a new photo only if needed.`);
 
   document.querySelector(".team-admin-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  closeOverlay();
+  activeOverlayIndex = -1;
 }
 
 async function removePlayer(category, playerId, playerName, buttonEl) {
@@ -468,15 +435,11 @@ function bindEvents() {
   });
   dom.overlayPrev?.addEventListener("click", () => moveOverlay(-1));
   dom.overlayNext?.addEventListener("click", () => moveOverlay(1));
-  dom.overlayClose.forEach((button) => {
-    button.addEventListener("click", closeOverlay);
-  });
   dom.overlayEdit?.addEventListener("click", () => {
     startEditingPlayer(currentPlayer());
   });
   document.addEventListener("keydown", (event) => {
-    if (dom.overlay?.hidden) return;
-    if (event.key === "Escape") closeOverlay();
+    if (activeOverlayIndex < 0) return;
     if (event.key === "ArrowLeft") moveOverlay(-1);
     if (event.key === "ArrowRight") moveOverlay(1);
   });

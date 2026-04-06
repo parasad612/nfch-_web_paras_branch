@@ -8,10 +8,6 @@ is_homepage: true
 ---
 
 
-<section style="width: 50%; margin: 2rem auto 0; text-align: center;">
-  <h1>Meet Our Team</h1>
-</section>
-
 <section class="news-page team-page">
   <div class="admin-panel callout primary" data-admin-only hidden aria-hidden="true">
     <h3>Add Player</h3>
@@ -22,11 +18,11 @@ is_homepage: true
         <div class="team-admin-form__category-options">
           <label>
             <input type="radio" name="teamCategory" value="mens" checked />
-            <span>Mens Team</span>
+            <span>Men</span>
           </label>
           <label>
             <input type="radio" name="teamCategory" value="womens" />
-            <span>Womens Team</span>
+            <span>Women</span>
           </label>
           <label>
             <input type="radio" name="teamCategory" value="veteran" />
@@ -71,77 +67,63 @@ is_homepage: true
   </div>
 
   <div class="team-browser">
-    <div class="team-browser__header">
-      <div>
+    <aside class="team-browser__sidebar">
+      <section class="team-page-title">
+        <h1>Meet Our</h1>
+      </section>
+
+      <div class="team-browser__header">
         <h2 id="teamActiveTitle">Mens Team</h2>
-      </div>
-
-      <div class="team-switch" aria-label="Select team view">
-        <button class="team-switch__button is-active" type="button" data-team-category="mens">Mens</button>
-        <button class="team-switch__button" type="button" data-team-category="womens">Womens</button>
-        <button class="team-switch__button" type="button" data-team-category="veteran">Veteran</button>
-      </div>
-    </div>
-
-    <div id="teamActiveList" class="team-grid" aria-live="polite"></div>
-  </div>
-
-  <div id="teamOverlay" class="team-overlay" hidden aria-hidden="true">
-    <div class="team-overlay__backdrop" data-team-close></div>
-    <div class="team-overlay__dialog" role="dialog" aria-modal="true" aria-labelledby="teamOverlayName">
-      <div class="team-overlay__content">
-        <div class="team-overlay__actions">
-          <button class="team-overlay__edit" type="button" id="teamOverlayEdit" hidden aria-hidden="true">Edit player</button>
-          <button class="team-overlay__close" type="button" data-team-close aria-label="Close player gallery">Close</button>
+        <div class="team-switch" aria-label="Select team view">
+          <button class="team-switch__button is-active" type="button" data-team-category="mens">Mens Team</button>
+          <button class="team-switch__button" type="button" data-team-category="womens">Womens Team</button>
+          <button class="team-switch__button" type="button" data-team-category="veteran">Veteran</button>
         </div>
-        <button class="team-overlay__nav team-overlay__nav--prev" type="button" id="teamOverlayPrev" aria-label="Previous player">
-          <img class="team-overlay__nav-icon" src="{{root}}assets/img/prev.png" alt="" aria-hidden="true" />
-        </button>
-        <img id="teamOverlayImage" class="team-overlay__image" src="" alt="" />
-        <div class="team-overlay__info">
-          <p id="teamOverlayMeta" class="team-overlay__meta"></p>
-          <div class="team-overlay__headline">
-            <div class="team-overlay__headline-copy">
-              <h3 id="teamOverlayName"></h3>
-              <div class="team-overlay__stats">
-                <div class="team-overlay__stat">
-                  <span class="team-overlay__stat-label">Caps</span>
-                  <span id="teamOverlayCaps" class="team-overlay__stat-value"></span>
-                </div>
-                <div class="team-overlay__stat">
-                  <span class="team-overlay__stat-label">Debut</span>
-                  <span id="teamOverlayDebut" class="team-overlay__stat-value team-overlay__stat-value--debut"></span>
+      </div>
+    </aside>
+
+    <div id="teamOverlay" class="team-overlay team-overlay--inline" aria-hidden="false">
+      <div class="team-overlay__dialog" aria-labelledby="teamOverlayName">
+        <div class="team-overlay__content">
+          <div class="team-overlay__actions">
+            <button class="team-overlay__edit" type="button" id="teamOverlayEdit" hidden aria-hidden="true">Edit player</button>
+          </div>
+          <button class="team-overlay__nav team-overlay__nav--prev" type="button" id="teamOverlayPrev" aria-label="Previous player">
+            <img class="team-overlay__nav-icon" src="{{root}}assets/img/prev.png" alt="" aria-hidden="true" />
+          </button>
+          <img id="teamOverlayImage" class="team-overlay__image" src="" alt="" />
+          <div class="team-overlay__info">
+            <p id="teamOverlayMeta" class="team-overlay__meta"></p>
+            <div class="team-overlay__headline">
+              <div class="team-overlay__headline-copy">
+                <h3 id="teamOverlayName"></h3>
+                <div class="team-overlay__stats">
+                  <div class="team-overlay__stat">
+                    <span class="team-overlay__stat-label">Caps</span>
+                    <span id="teamOverlayCaps" class="team-overlay__stat-value"></span>
+                  </div>
+                  <div class="team-overlay__stat">
+                    <span class="team-overlay__stat-label">Debut</span>
+                    <span id="teamOverlayDebut" class="team-overlay__stat-value team-overlay__stat-value--debut"></span>
+                  </div>
                 </div>
               </div>
+              <div class="team-overlay__kit" aria-hidden="true">
+                <img class="team-overlay__kit-image" src="{{root}}assets/img/Kit.png" alt="" />
+                <span id="teamOverlayJersey" class="team-overlay__kit-number"></span>
+              </div>
             </div>
-            <div class="team-overlay__kit" aria-hidden="true">
-              <img class="team-overlay__kit-image" src="{{root}}assets/img/Kit.png" alt="" />
-              <span id="teamOverlayJersey" class="team-overlay__kit-number"></span>
+            <div id="teamOverlayDescriptionBlock" class="team-overlay__description-block">
+              <span class="team-overlay__stat-label">Description</span>
+              <p id="teamOverlayDescription" class="team-overlay__description"></p>
             </div>
           </div>
-          <div id="teamOverlayDescriptionBlock" class="team-overlay__description-block">
-            <span class="team-overlay__stat-label">Description</span>
-            <p id="teamOverlayDescription" class="team-overlay__description"></p>
-          </div>
+          <button class="team-overlay__nav team-overlay__nav--next" type="button" id="teamOverlayNext" aria-label="Next player">
+            <img class="team-overlay__nav-icon" src="{{root}}assets/img/next.png" alt="" aria-hidden="true" />
+          </button>
         </div>
-        <button class="team-overlay__nav team-overlay__nav--next" type="button" id="teamOverlayNext" aria-label="Next player">
-          <img class="team-overlay__nav-icon" src="{{root}}assets/img/next.png" alt="" aria-hidden="true" />
-        </button>
+        <div id="teamOverlayDock" class="team-overlay__dock" aria-label="Players in this team"></div>
       </div>
-      <div id="teamOverlayDock" class="team-overlay__dock" aria-label="Players in this team"></div>
     </div>
   </div>
-
-  <template id="teamPlayerCardTemplate">
-    <article class="team-card">
-      <button class="team-player-open" type="button">
-        <img class="team-player-photo" src="" alt="" loading="lazy" />
-        <span class="team-player-jersey-badge" aria-hidden="true"></span>
-        <span class="team-player-copy">
-          <span class="team-player-name"></span>
-        </span>
-      </button>
-      <button class="team-player-remove" type="button" hidden aria-hidden="true">Remove player</button>
-    </article>
-  </template>
 </section>
