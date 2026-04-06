@@ -60,6 +60,7 @@ function cacheDom() {
   dom.name = document.getElementById("teamPlayerName");
   dom.photo = document.getElementById("teamPlayerPhoto");
   dom.jerseyNr = document.getElementById("teamPlayerJerseyNr");
+  dom.position = document.getElementById("teamPlayerPosition");
   dom.debutDate = document.getElementById("teamPlayerDebutDate");
   dom.caps = document.getElementById("teamPlayerCaps");
   dom.description = document.getElementById("teamPlayerDescription");
@@ -92,6 +93,7 @@ function resetForm() {
   if (dom.name) dom.name.value = "";
   if (dom.photo) dom.photo.value = "";
   if (dom.jerseyNr) dom.jerseyNr.value = "";
+  if (dom.position) dom.position.value = "";
   if (dom.debutDate) dom.debutDate.value = "";
   if (dom.caps) dom.caps.value = "";
   if (dom.description) dom.description.value = "";
@@ -108,11 +110,7 @@ function currentRows() {
 
 function playerMeta(row) {
   const parts = [];
-
-  parts.push(TEAM_LABELS[activeCategory] || "NFCH");
-  if (row.jerseyNr !== undefined && row.jerseyNr !== null) {
-    parts.push(`No. ${row.jerseyNr}`);
-  }
+  parts.push(row.position || "Position N/A");
 
   return parts.join(" / ");
 }
@@ -154,7 +152,6 @@ function renderPlayers() {
     if (dom.overlayDock) dom.overlayDock.innerHTML = "";
     if (dom.overlayImage) dom.overlayImage.src = FALLBACK_IMAGE;
     setText(dom.overlayName, "No players yet");
-    setText(dom.overlayMeta, TEAM_LABELS[activeCategory]);
     setText(dom.overlayCaps, "--");
     setText(dom.overlayDebut, "NO DATE");
     setText(dom.overlayJersey, "--");
@@ -211,7 +208,7 @@ function showOverlayPlayer(index) {
   }
 
   setText(dom.overlayName, row.name || "Unnamed player");
-  setText(dom.overlayMeta, playerMeta(row));
+  setText(dom.overlayMeta, row.position || "Position N/A");
   setText(dom.overlayCaps, Number.isFinite(row.caps) ? String(row.caps) : "00");
   setText(dom.overlayDebut, row.debutDate ? formatOverlayDate(row.debutDate) : "NO DATE");
   setText(dom.overlayJersey, row.jerseyNr !== undefined && row.jerseyNr !== null ? String(row.jerseyNr) : "--");
@@ -290,6 +287,7 @@ function startEditingPlayer(row) {
   if (dom.name) dom.name.value = row.name || "";
   if (dom.photo) dom.photo.value = "";
   if (dom.jerseyNr) dom.jerseyNr.value = row.jerseyNr ?? "";
+  if (dom.position) dom.position.value = row.position || "";
   if (dom.debutDate) dom.debutDate.value = row.debutDate || "";
   if (dom.caps) dom.caps.value = row.caps ?? "";
   if (dom.description) dom.description.value = row.description || "";
@@ -317,7 +315,7 @@ async function removePlayer(category, playerId, playerName, buttonEl) {
     await loadCategory(category);
   } catch (err) {
     console.error(err);
-    setText(dom.message, `Could not remove player from ${TEAM_LABELS[category]}.`);
+    setText(dom.saveMessage, `Could not remove player from ${TEAM_LABELS[category]}.`);
     if (buttonEl) buttonEl.disabled = false;
   }
 }
@@ -338,7 +336,7 @@ async function loadCategory(category) {
   } catch (err) {
     console.error(err);
     if (category === activeCategory) {
-      setText(dom.message, `Could not load ${TEAM_LABELS[category]}.`);
+      setText(dom.saveMessage, `Could not load ${TEAM_LABELS[category]}.`);
     }
   }
 }
@@ -348,7 +346,7 @@ async function loadAllTeams() {
 }
 
 async function savePlayer() {
-  if (!dom.saveBtn || !dom.saveMessage || !dom.name || !dom.photo || !dom.jerseyNr) return;
+  if (!dom.saveBtn || !dom.saveMessage || !dom.name || !dom.photo || !dom.jerseyNr || !dom.position) return;
 
   const user = auth.currentUser;
   if (!user) return setText(dom.saveMessage, "Please log in to add players.");
@@ -357,6 +355,7 @@ async function savePlayer() {
   const name = dom.name.value.trim();
   const file = dom.photo.files?.[0];
   const jerseyNrValue = dom.jerseyNr.value.trim();
+  const position = dom.position.value.trim();
   const debutDate = dom.debutDate?.value || "";
   const capsValue = dom.caps?.value.trim() || "";
   const description = dom.description?.value.trim() || "";
@@ -367,6 +366,7 @@ async function savePlayer() {
   if (!name) return setText(dom.saveMessage, "Name is required.");
   if (!file && !isEditing) return setText(dom.saveMessage, "Photo is required.");
   if (!jerseyNrValue) return setText(dom.saveMessage, "Jersey nr is required.");
+  if (!position) return setText(dom.saveMessage, "Position is required.");
 
   const jerseyNr = Number.parseInt(jerseyNrValue, 10);
   if (!Number.isInteger(jerseyNr) || jerseyNr < 0) {
@@ -388,6 +388,7 @@ async function savePlayer() {
     const payload = {
       name,
       jerseyNr,
+      position,
       authorUid: user.uid,
       authorName: user.displayName || user.email || "Admin"
     };

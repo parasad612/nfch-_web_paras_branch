@@ -56,9 +56,88 @@
   box-shadow: none;
 }
 
+.team-page .admin-panel[data-admin-only] {
+  margin-bottom: 0.6rem;
+  padding: 0.65rem 0.75rem;
+}
+
+.team-page .admin-panel[data-admin-only] h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1.05;
+}
+
+.team-page .team-admin-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem 0.55rem;
+}
+
+.team-page .team-admin-form > div {
+  margin: 0;
+}
+
+.team-page .team-admin-form label {
+  margin: 0 0 0.15rem;
+  font-size: 0.74rem;
+  line-height: 1.1;
+}
+
+.team-page .team-admin-form input,
+.team-page .team-admin-form select,
+.team-page .team-admin-form textarea {
+  margin: 0;
+  min-height: 1.95rem;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.82rem;
+}
+
+.team-page .team-admin-form input[type="file"] {
+  min-height: 1.95rem;
+  line-height: 1.1;
+}
+
+.team-page .team-admin-form textarea {
+  min-height: 4.3rem;
+}
+
+.team-page .team-admin-form__category,
+.team-page .team-admin-form__full,
+.team-page #teamPlayerSaveBtn,
+.team-page #teamPlayerSaveMessage {
+  grid-column: 1 / -1;
+}
+
+.team-page #teamPlayerSaveBtn {
+  margin-top: 0;
+  padding: 0.5rem 0.75rem;
+  min-height: 2rem;
+  font-size: 0.82rem;
+}
+
+.team-page #teamPlayerSaveMessage {
+  margin: 0.1rem 0 0;
+  min-height: 0.9rem;
+  font-size: 0.76rem;
+  line-height: 1.1;
+}
+
 @media (max-width: 780px) {
+  .team-page .admin-panel[data-admin-only] {
+    padding: 0.55rem 0.65rem;
+  }
+
   .team-page .team-admin-form__category-options {
     grid-template-columns: 1fr;
+  }
+
+  .team-page .team-admin-form {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .team-page .team-admin-form label {
+    font-size: 0.72rem;
   }
 }
 

@@ -47,6 +47,26 @@ is_homepage: true
       </div>
 
       <div>
+        <label for="teamPlayerPosition">Position</label>
+        <select id="teamPlayerPosition">
+          <option value="">Select position</option>
+          <option value="Goalkeeper">Goalkeeper</option>
+          <option value="Right Back">Right Back</option>
+          <option value="Left Back">Left Back</option>
+          <option value="Center Back">Center Back</option>
+          <option value="Defensive Midfielder">Defensive Midfielder</option>
+          <option value="Central Midfielder">Central Midfielder</option>
+          <option value="Attacking Midfielder">Attacking Midfielder</option>
+          <option value="Right Midfielder">Right Midfielder</option>
+          <option value="Left Midfielder">Left Midfielder</option>
+          <option value="Right Winger">Right Winger</option>
+          <option value="Left Winger">Left Winger</option>
+          <option value="Second Striker">Second Striker</option>
+          <option value="Center Forward">Center Forward</option>
+        </select>
+      </div>
+
+      <div>
         <label for="teamPlayerDebutDate">Debut date</label>
         <input id="teamPlayerDebutDate" type="date" />
       </div>
@@ -56,7 +76,7 @@ is_homepage: true
         <input id="teamPlayerCaps" type="number" min="0" step="1" />
       </div>
 
-      <div>
+      <div class="team-admin-form__full">
         <label for="teamPlayerDescription">Description</label>
         <textarea id="teamPlayerDescription" rows="5"></textarea>
       </div>
