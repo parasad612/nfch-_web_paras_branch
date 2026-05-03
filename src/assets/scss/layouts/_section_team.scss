@@ -225,6 +225,7 @@
   object-fit: cover;
   border-radius: 10px;
   background: #eef2f7;
+  transition: transform 360ms cubic-bezier(.22, 1, .36, 1), opacity 360ms ease;
 }
 
 .team-page .team-overlay__info {
@@ -232,19 +233,33 @@
   gap: 0.8rem;
   width: min(100%, 520px);
   text-align: center;
+  transition: transform 360ms cubic-bezier(.22, 1, .36, 1), opacity 360ms ease;
+}
+
+.team-page .team-overlay__content.is-swapping .team-overlay__image,
+.team-page .team-overlay__content.is-swapping .team-overlay__info {
+  transform: translateX(-28px);
+  opacity: 0.62;
+}
+
+.team-page .team-overlay__content.is-swapping.is-reverse .team-overlay__image,
+.team-page .team-overlay__content.is-swapping.is-reverse .team-overlay__info {
+  transform: translateX(28px);
 }
 
 .team-page .team-overlay__info h3 {
   margin: 0;
   color: #1f2937;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-family: "canada-type-gibson", "Open Sans", Arial, Helvetica, sans-serif;
+  font-size: clamp(2rem, 3.8vw, 2.8rem);
+  letter-spacing: 0.01em;
   line-height: 1.05;
 }
 
 .team-page .team-overlay__meta {
   margin: 0;
-  color: #5b6776;
-  font-size: 0.9rem;
+  color: #203453;
+  font-size: 1.08rem;
   font-weight: 600;
 }
 
@@ -399,11 +414,11 @@
 }
 
 .team-page .team-overlay__nav--prev {
-  left: calc(50% - (var(--team-photo-size) / 2) - 3rem);
+  left: calc(50% - (var(--team-photo-size) / 2) - 4.2rem);
 }
 
 .team-page .team-overlay__nav--next {
-  right: calc(50% - (var(--team-photo-size) / 2) - 3rem);
+  right: calc(50% - (var(--team-photo-size) / 2) - 4.2rem);
 }
 
 .team-page .team-overlay__description {

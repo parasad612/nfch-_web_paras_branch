@@ -127,6 +127,12 @@ function currentPlayer() {
   return currentRows()[activeOverlayIndex] || null;
 }
 
+function warmImage(url) {
+  if (!url) return;
+  const image = new Image();
+  image.src = url;
+}
+
 async function isAdminUser(uid) {
   if (!uid) return false;
   const adminDoc = await getDoc(doc(db, ADMIN_COLLECTION, uid));
@@ -156,6 +162,7 @@ function renderPlayers() {
   }
 
   const index = activeOverlayIndex >= 0 && activeOverlayIndex < rows.length ? activeOverlayIndex : 0;
+  warmImage(rows[index]?.photoUrl);
   showOverlayPlayer(index);
 }
 
@@ -169,6 +176,9 @@ function showOverlayPlayer(index) {
   if (dom.overlayImage) {
     dom.overlayImage.src = row.photoUrl || FALLBACK_IMAGE;
     dom.overlayImage.alt = row.name ? `${row.name} photo` : "Player photo";
+    dom.overlayImage.onerror = () => {
+      dom.overlayImage.src = FALLBACK_IMAGE;
+    };
   }
   if (dom.overlayDock) {
     dom.overlayDock.innerHTML = "";
@@ -224,37 +234,19 @@ function moveOverlay(step) {
   const rows = currentRows();
   if (!rows.length || activeOverlayIndex < 0) return;
   const nextIndex = (activeOverlayIndex + step + rows.length) % rows.length;
-  const distance = Math.sign(step) || 1;
-  const animatedEls = [
-    dom.overlay?.querySelector(".team-overlay__image"),
-    dom.overlay?.querySelector(".team-overlay__info")
-  ].filter(Boolean);
-
-  if (!animatedEls.length || animatedEls.some((el) => typeof el.animate !== "function")) {
+  const overlayContent = dom.overlay?.querySelector(".team-overlay__content");
+  if (!overlayContent) {
     showOverlayPlayer(nextIndex);
     return;
   }
 
-  Promise.all(
-    animatedEls.map((el) =>
-      el.animate(
-        [
-          { transform: "translateX(0)", opacity: 1 },
-          { transform: `translateX(${-distance * 48}px)`, opacity: 0.55 }
-        ],
-        { duration: 170, easing: "ease-in" }
-      ).finished.catch(() => undefined)
-    )
-  ).finally(() => {
+  if (overlayContent.classList.contains("is-swapping")) return;
+  overlayContent.classList.toggle("is-reverse", step < 0);
+  overlayContent.classList.add("is-swapping");
+  requestAnimationFrame(() => {
     showOverlayPlayer(nextIndex);
-    animatedEls.forEach((el) => {
-      el.animate(
-      [
-          { transform: `translateX(${distance * 48}px)`, opacity: 0.55 },
-          { transform: "translateX(0)", opacity: 1 }
-        ],
-        { duration: 260, easing: "cubic-bezier(.22,1,.36,1)" }
-      );
+    requestAnimationFrame(() => {
+      overlayContent.classList.remove("is-swapping");
     });
   });
 }
