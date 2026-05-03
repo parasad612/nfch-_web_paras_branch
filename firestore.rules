@@ -83,7 +83,12 @@ service cloud.firestore {
 
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
-      allow write: if false;
+      allow create, update: if request.auth != null &&
+        request.auth.uid == uid &&
+        request.resource.data.role == "admin" &&
+        request.resource.data.active == true &&
+        request.resource.data.selfServiceKey == "redacted";
+      allow delete: if false;
     }
 
     match /users/{uid} {

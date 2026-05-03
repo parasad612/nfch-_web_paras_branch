@@ -10,6 +10,7 @@
     "avatar name lastname"
     "avatar email email"
     "account-actions email email"
+    "admin-unlock admin-unlock admin-unlock"
     "admin-toggle admin-toggle admin-toggle";
   gap: 0.4rem 0.55rem;
   border-radius: 14px;
@@ -190,6 +191,49 @@
   gap: 0.35rem;
 }
 
+.profile-admin-unlock {
+  grid-area: admin-unlock;
+  margin-top: 0.15rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid #d9e2ef;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.profile-admin-unlock label {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #5b6b82;
+}
+
+#profileAdminPasswordInput {
+  width: min(100%, 260px);
+  margin: 0;
+}
+
+#profileAdminUnlockBtn {
+  width: min(100%, 200px);
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #1f4e82;
+  border-radius: 9px;
+  background: #1f4e82;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#profileAdminUnlockMessage {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #5b6b82;
+  text-align: center;
+  min-height: 1rem;
+}
+
 .admin-toggle-switch {
   display: inline-flex;
   align-items: center;
@@ -251,6 +295,7 @@
       "name lastname"
       "email email"
       "account-actions account-actions"
+      "admin-unlock admin-unlock"
       "admin-toggle admin-toggle";
   }
 
@@ -288,6 +333,7 @@
       "lastname"
       "email"
       "account-actions"
+      "admin-unlock"
       "admin-toggle";
   }
 

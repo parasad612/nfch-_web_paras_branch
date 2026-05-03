@@ -9,6 +9,7 @@ const USER_COLLECTION = "users";
 const DEFAULT_PROFILE_PICTURE = "assets/img/logo_new.png";
 const AUTH_UI_HINT_KEY = "nfch_auth_hint";
 const ADMIN_PANELS_PREF_KEY = "nfch_admin_panels_enabled";
+const ADMIN_SELF_SERVICE_PASSWORD = "NFCH-ADMIN-2026";
 
 let adminUserActive = false;
 let adminPanelsEnabled = false;
@@ -94,6 +95,7 @@ function updateAccountUI(user, isAdmin, userProfile = null) {
   adminPanelsEnabled = adminUserActive ? loadAdminPanelsPreference() : false;
   setAdminUI();
   syncAdminToggleUI();
+  syncAdminUnlockUI(!!user);
   if (!user) {
     const page = location.pathname
       .replace(/\/$/, "")
@@ -105,6 +107,36 @@ function updateAccountUI(user, isAdmin, userProfile = null) {
     }
     return;
   }
+}
+
+function syncAdminUnlockUI(isLoggedIn) {
+  const wrap = document.getElementById("profileAdminUnlock");
+  const message = document.getElementById("profileAdminUnlockMessage");
+  const passwordInput = document.getElementById("profileAdminPasswordInput");
+  const unlockBtn = document.getElementById("profileAdminUnlockBtn");
+  if (!wrap || !message || !passwordInput || !unlockBtn) return;
+
+  if (!isLoggedIn) {
+    wrap.hidden = true;
+    wrap.setAttribute("aria-hidden", "true");
+    message.textContent = "";
+    passwordInput.value = "";
+    unlockBtn.disabled = true;
+    return;
+  }
+
+  if (adminUserActive) {
+    wrap.hidden = true;
+    wrap.setAttribute("aria-hidden", "true");
+    message.textContent = "";
+    passwordInput.value = "";
+    unlockBtn.disabled = false;
+    return;
+  }
+
+  wrap.hidden = false;
+  wrap.setAttribute("aria-hidden", "false");
+  unlockBtn.disabled = false;
 }
 
 function setAdminUI() {
@@ -172,6 +204,57 @@ function initAdminPanelsToggleButton() {
   });
 }
 
+function initAdminUnlockButton() {
+  const passwordInput = document.getElementById("profileAdminPasswordInput");
+  const unlockBtn = document.getElementById("profileAdminUnlockBtn");
+  const message = document.getElementById("profileAdminUnlockMessage");
+  if (!passwordInput || !unlockBtn || !message) return;
+
+  unlockBtn.addEventListener("click", async () => {
+    const user = auth.currentUser;
+    if (!user) {
+      message.textContent = "Please log in first.";
+      return;
+    }
+    if (adminUserActive) {
+      message.textContent = "You already have admin privileges.";
+      return;
+    }
+
+    const entered = passwordInput.value.trim();
+    if (!entered) {
+      message.textContent = "Please enter the admin password.";
+      return;
+    }
+    if (entered !== ADMIN_SELF_SERVICE_PASSWORD) {
+      message.textContent = "Invalid admin password.";
+      return;
+    }
+
+    unlockBtn.disabled = true;
+    message.textContent = "Granting admin access...";
+    try {
+      await setAdminByUid(user.uid, {
+        grantedBy: "self-service-password",
+        selfServiceKey: entered
+      });
+      adminUserActive = true;
+      adminPanelsEnabled = true;
+      saveAdminPanelsPreference(true);
+      setAdminUI();
+      syncAdminToggleUI();
+      syncAdminUnlockUI(true);
+      message.textContent = "Admin access enabled.";
+      passwordInput.value = "";
+    } catch (err) {
+      const code = err?.code ? ` (${err.code})` : "";
+      message.textContent = (err?.message || "Could not enable admin access.") + code;
+    } finally {
+      unlockBtn.disabled = false;
+    }
+  });
+}
+
 export async function setAdminByUid(uid, meta = {}) {
   if (!uid) throw new Error("uid is required");
   const payload = {
@@ -195,6 +278,7 @@ function initAccountUI() {
   /* Main */
   onAuthStateChanged(auth, handleAuthChange);
   initAdminPanelsToggleButton();
+  initAdminUnlockButton();
   initProfilePictureUploader();
   initDeleteAccountButton();
   initProfileLogoutButton();
@@ -352,3 +436,4 @@ function loadNavbarCache() {
     return null;
   }
 }
+
