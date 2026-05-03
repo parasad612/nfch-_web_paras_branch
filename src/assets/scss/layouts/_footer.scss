@@ -1,133 +1,51 @@
-.nfchFooter {
+.site-footer {
   background: #092043;
-  max-width: 1040px;
-  min-height: var(--glass-height, 80px);
-  padding: 16px 0.5rem;
+}
+
+.site-footer__inner {
+  width: min(1040px, 92%);
   margin: 0 auto;
-  position: relative;
-  z-index: 1;
-  @include breakpoint(large up) {
-    padding: 16px 0.5rem;
-  }
-  a {
-    text-underline-offset: 4px;
-  }
-  ul.fnGrpFooterLinks li a:hover {
-    text-decoration: underline;
-  }
-  li {
-    margin-bottom: 0;
-  }
-  .frnGroupSocialIcon {
-    margin-top: 22px;
-    @include breakpoint(large up) {
-      margin-top: 5px;
-      justify-content: flex-end;
-    }
-
-    .socialIconLink {
-      position: relative;
-      &:focus:before{
-        content: "";
-        width: 36px;
-        height: 36px;
-        left: 8px;
-        top: 6px;
-        position: absolute;
-        z-index: 10;
-        background: transparent;
-        border: solid 1px #6e73b7;
-        border-radius: 20px;
-      }
-      &:hover {
-        img {
-          filter: brightness(0.9);
-        }
-      }
-    }
-  }
-
-  .frnGroupLogo {
-    width: 100%;
-  }
-
-  figure {
-    margin: 0;
-  }
+  padding: 16px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 1rem;
 }
-footer {
-  position: relative;
-  overflow: hidden;
+
+.site-footer__links {
   margin: 0;
-  margin-bottom: 0;
-  &:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: #092043;
-    z-index: 0;
-  }
+  padding: 0;
 }
-.footer-title {
-  font-family: "canada-type-gibson";
-  font-weight: 700;
-  letter-spacing: 1px;
-  font-size: 40px;
-  padding-bottom: 40px;
-  @include breakpoint(large up) {
-    padding-bottom: 0px;
-  }
-  p {
-    line-height: 40px;
-  }
+
+.site-footer__links li {
+  margin: 0;
 }
-.fnGrpFooterTitle a {
-  font-size: 12px;
-  font-weight: 800;
-  color: #FBFDFF;
-  line-height: 38px;
-}
-.fnGrpFooterLinks a {
+
+.site-footer__links a {
+  color: #c3cddb;
   font-size: 16px;
   font-weight: 600;
-  color: #C3CDDB;
-  line-height: 38px;
-  &:hover {
-    color: #fff;
-  }
+  line-height: 2.2;
 }
-.fnGrpFooterLinksButtom li {
+
+.site-footer__links a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-footer__logo img {
   display: block;
-  padding: 9px 15px 9px 15px;
+  width: auto;
+  height: 100%;
+  max-height: 180px;
+}
 
-  @include breakpoint(large up) {
-    display: inline-block;
-    padding: 15px;
+@media (max-width: 780px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
   }
 
-  a {
-    color: #C3CDDB;
-    font-size: 16px;
-    font-weight: 600;
-    &:hover {
-      color: #fff;
-      text-decoration: underline;
-    }
+  .site-footer__logo {
+    justify-self: end;
   }
-}
-.frnGroupFooter .footer-title strong {
-  display: block;
-  font-weight: 700;
-  color: #84bc34;
-}
-
-.frnGroupFooter .submenu-unten {
-  padding-left: 5px;
-}
-
-.frnGroupFooter .submenu-unten:before {
-  content: "";
-  display: block;
-  border-top: 1px solid #6D7C97;
-  margin: 40px -80px 38px -75px;
 }

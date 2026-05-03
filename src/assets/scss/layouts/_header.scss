@@ -32,9 +32,10 @@
   }
 
   .header-inner {
-    max-width: 1040px;
+    width: min(1040px, 92%);
+    max-width: none;
     margin: 0 auto;
-    padding: 7px 0.25rem;
+    padding: 7px 0;
     min-height: var(--glass-height);
     display: grid;
     grid-template-columns: auto auto;
@@ -60,7 +61,7 @@
     border: none;
     transition: transform 0.2s ease, filter 0.2s ease;
     img {
-      width: 64px;
+      width: 52px;
       height: auto;
       transition: transform 0.2s ease, filter 0.2s ease;
     }

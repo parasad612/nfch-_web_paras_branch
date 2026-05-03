@@ -145,13 +145,18 @@ function syncAdminToggleUI() {
   if (!adminUserActive) {
     toggleWrap.hidden = true;
     toggleWrap.setAttribute("aria-hidden", "true");
+    toggleWrap.style.display = "none";
+    toggleInput.checked = false;
+    toggleInput.disabled = true;
     return;
   }
 
   toggleWrap.hidden = false;
   toggleWrap.setAttribute("aria-hidden", "false");
+  toggleWrap.style.display = "";
+  toggleInput.disabled = false;
   toggleInput.checked = adminPanelsEnabled;
-  toggleBtn.textContent = `Reveal Admin Panels`;
+  toggleBtn.textContent = `Admin Panels: ${adminPanelsEnabled ? "ON" : "OFF"}`;
 }
 
 function initAdminPanelsToggleButton() {

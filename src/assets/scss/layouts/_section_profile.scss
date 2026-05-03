@@ -1,7 +1,7 @@
 .profile-box {
   position: relative;
   width: min(1040px, 92%);
-  margin: clamp(0.45rem, 1.1vw, 0.85rem) auto clamp(0.55rem, 1.3vw, 1rem);
+  margin: clamp(1.25rem, 2.8vw, 2rem) auto clamp(0.55rem, 1.3vw, 1rem);
   padding: clamp(0.6rem, 1vw, 0.85rem);
   display: grid;
   grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(0, 1fr);
