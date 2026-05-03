@@ -393,6 +393,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--header-item-gap);
+    margin-left: 0.7rem;
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -411,13 +412,17 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 9px 18px;
-    border-radius: 0;
-    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 1.1rem;
+    font-size: 16px;
     font-weight: 600;
-    background: rgba(110, 124, 151, 0.22);
-    border: 1px solid rgba(110, 124, 151, 0.38);
-    color: rgba(246, 250, 255, 0.95);
+    letter-spacing: 0.2px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(244, 250, 246, 0.92);
+    box-shadow: 0 8px 18px rgba(10, 4, 4, 0.14);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     position: relative;
     overflow: hidden;
     transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
@@ -453,16 +458,16 @@
   }
 
   .action-pill-login {
-    width: 140px;
-    min-width: 140px;
-    max-width: 140px;
+    width: auto;
+    min-width: 0;
+    max-width: none;
     display: inline-flex;
     align-items: center;
-    gap: 18px;
-    border: 1px solid rgba(110, 124, 151, 0.38);
-    background: rgba(110, 124, 151, 0.22);
-    color: rgba(246, 250, 255, 0.95);
-    box-shadow: none;
+    gap: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+    color: rgba(244, 250, 246, 0.92);
+    box-shadow: 0 8px 18px rgba(10, 4, 4, 0.14);
     text-decoration: none;
     #navLoginAvatar {
       width: 24px;
@@ -488,6 +493,10 @@
     &:before {
       background: #d11b3a;
     }
+  }
+
+  .nav-item-auth > a.action-pill-login {
+    border-radius: 1.1rem;
   }
 
   .nav-item-auth.is-authenticated .action-pill-login #navLoginAvatar {
@@ -673,6 +682,7 @@
     .lang-switch {
       justify-content: center;
       width: 100%;
+      margin-left: 0;
     }
 
     .nav-actions > * {
