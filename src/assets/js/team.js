@@ -16,6 +16,7 @@ const TEAM_LABELS = {
   veteran: "Veteran"
 };
 const FALLBACK_IMAGE = "assets/img/logo_new.png";
+const ADMIN_PANELS_PREF_KEY = "nfch_admin_panels_enabled";
 
 const dom = {};
 let activeIsAdmin = false;
@@ -42,6 +43,20 @@ function pageName() {
 
 function setText(el, text) {
   if (el) el.textContent = text;
+}
+
+function areAdminPanelsEnabled() {
+  try {
+    const saved = localStorage.getItem(ADMIN_PANELS_PREF_KEY);
+    if (saved === null) return true;
+    return saved === "1";
+  } catch {
+    return true;
+  }
+}
+
+function canShowAdminControls() {
+  return activeIsAdmin && areAdminPanelsEnabled();
 }
 
 function formatOverlayDate(value) {
@@ -222,8 +237,9 @@ function showOverlayPlayer(index) {
     dom.overlay?.classList.toggle("has-description", hasDescription);
   }
   if (dom.overlayEdit) {
-    dom.overlayEdit.hidden = !activeIsAdmin;
-    dom.overlayEdit.setAttribute("aria-hidden", activeIsAdmin ? "false" : "true");
+    const showAdminControls = canShowAdminControls();
+    dom.overlayEdit.hidden = !showAdminControls;
+    dom.overlayEdit.setAttribute("aria-hidden", showAdminControls ? "false" : "true");
   }
 
   if (dom.overlayPrev) dom.overlayPrev.disabled = rows.length <= 1;

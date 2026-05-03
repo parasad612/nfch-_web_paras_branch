@@ -32,6 +32,7 @@ const NEWS_COLLECTION = "newsArticles";
 const FALLBACK_COVER_IMAGE = "assets/img/logo_new.png";
 const NEWS_LIKES = "likes";
 const NEWS_COMMENTS = "comments";
+const ADMIN_PANELS_PREF_KEY = "nfch_admin_panels_enabled";
 let newsInitialized = false;
 
 function pageName() {
@@ -47,6 +48,20 @@ function pageName() {
 function setText(el, text) {
   if (!el) return;
   el.textContent = text;
+}
+
+function areAdminPanelsEnabled() {
+  try {
+    const saved = localStorage.getItem(ADMIN_PANELS_PREF_KEY);
+    if (saved === null) return true;
+    return saved === "1";
+  } catch {
+    return true;
+  }
+}
+
+function canShowAdminControls(isAdmin) {
+  return !!isAdmin && areAdminPanelsEnabled();
 }
 
 async function isAdminUser(uid) {
@@ -128,7 +143,8 @@ async function loadArticleList() {
   const messageEl = document.getElementById("newsListMessage");
   try {
     const user = auth.currentUser;
-    const canDeleteArticles = user ? await isAdminUser(user.uid) : false;
+    const isAdmin = user ? await isAdminUser(user.uid) : false;
+    const canDeleteArticles = canShowAdminControls(isAdmin);
     const q = query(collection(db, NEWS_COLLECTION), orderBy("createdAt", "desc"));
     const snapshot = await getDocs(q);
     const rows = snapshot.docs.map((row) => ({ id: row.id, ...row.data() }));
@@ -244,7 +260,8 @@ async function loadArticleDetail() {
     setText(messageEl, "");
 
     const user = auth.currentUser;
-    const canDeleteArticle = user ? await isAdminUser(user.uid) : false;
+    const isAdmin = user ? await isAdminUser(user.uid) : false;
+    const canDeleteArticle = canShowAdminControls(isAdmin);
     if (removeBtn && canDeleteArticle) {
       removeBtn.hidden = false;
       removeBtn.removeAttribute("aria-hidden");
@@ -340,7 +357,8 @@ async function setupArticleReactions(articleId) {
 
   const user = auth.currentUser;
   const canInteract = !!user;
-  const canDeleteComments = user ? await isAdminUser(user.uid) : false;
+  const isAdmin = user ? await isAdminUser(user.uid) : false;
+  const canDeleteComments = canShowAdminControls(isAdmin);
   setReactionInteractionState({ likeBtn, commentBtn, commentInput, loginHint }, canInteract);
 
   if (!canInteract) setReactionMessage("Log in to leave a like or comment.");

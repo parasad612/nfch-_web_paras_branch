@@ -30,6 +30,7 @@ import {
 const ADMIN_COLLECTION = "admins";
 const MEDIA_COLLECTION = "galleryMedia";
 const FALLBACK_IMAGE = "assets/img/logo_new.png";
+const ADMIN_PANELS_PREF_KEY = "nfch_admin_panels_enabled";
 
 const dom = {};
 let activeMediaId = "";
@@ -50,6 +51,20 @@ function pageName() {
 
 function setText(el, text) {
   if (el) el.textContent = text;
+}
+
+function areAdminPanelsEnabled() {
+  try {
+    const saved = localStorage.getItem(ADMIN_PANELS_PREF_KEY);
+    if (saved === null) return true;
+    return saved === "1";
+  } catch {
+    return true;
+  }
+}
+
+function canShowAdminControls() {
+  return activeIsAdmin && areAdminPanelsEnabled();
 }
 
 async function isAdminUser(uid) {
@@ -143,7 +158,7 @@ async function loadComments(mediaId) {
   renderReactionComments({
     commentsEl: dom.comments,
     rows: snapshot.docs,
-    canDelete: activeIsAdmin,
+    canDelete: canShowAdminControls(),
     onRemove: async ({ rowId, removeBtn }) => {
       const confirmed = await confirmModal({
         title: "Remove comment",
@@ -296,7 +311,7 @@ async function openMediaModal(mediaId) {
   if (dom.modalPrev) dom.modalPrev.disabled = galleryItems.length <= 1;
   if (dom.modalNext) dom.modalNext.disabled = galleryItems.length <= 1;
 
-  if (activeIsAdmin) {
+  if (canShowAdminControls()) {
     dom.modalRemove.hidden = false;
     dom.modalRemove.removeAttribute("aria-hidden");
     dom.modalRemove.onclick = async () => {
