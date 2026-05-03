@@ -8,6 +8,10 @@ const ADMIN_COLLECTION = "admins";
 const USER_COLLECTION = "users";
 const DEFAULT_PROFILE_PICTURE = "assets/img/logo_new.png";
 const AUTH_UI_HINT_KEY = "nfch_auth_hint";
+const ADMIN_PANELS_PREF_KEY = "nfch_admin_panels_enabled";
+
+let adminUserActive = false;
+let adminPanelsEnabled = false;
 
 async function isAdminUser(uid) {
   if (!uid) return false;
@@ -76,22 +80,21 @@ function updateAccountUI(user, isAdmin, userProfile = null) {
   const profileNameEl = document.getElementById("profileNameValue");
   const profileLastNameEl = document.getElementById("profileLastNameValue");
   const profileEmailEl = document.getElementById("profileEmailValue");
-  const adminModeEl = document.getElementById("adminModeValue");
   const profileImageEl = document.getElementById("profileAvatarImage");
   if (greetEl) greetEl.textContent = name;
   if (profileNameEl) profileNameEl.textContent = firstName;
   if (profileLastNameEl) profileLastNameEl.textContent = lastName;
   if (profileEmailEl) profileEmailEl.textContent = email;
-  if (adminModeEl) adminModeEl.textContent = isAdmin ? "ON" : "OFF";
   if (profileImageEl) {
     profileImageEl.src = user?.photoURL || DEFAULT_PROFILE_PICTURE;
   }
 
   // Admin Panel
-  setAdminUI(isAdmin);
-  const uidEl = document.getElementById("adminUidValue");
+  adminUserActive = !!isAdmin;
+  adminPanelsEnabled = adminUserActive ? loadAdminPanelsPreference() : false;
+  setAdminUI();
+  syncAdminToggleUI();
   if (!user) {
-    if (uidEl) uidEl.textContent = "Log in to see UID.";
     const page = location.pathname
       .replace(/\/$/, "")
       .split("/")
@@ -102,19 +105,65 @@ function updateAccountUI(user, isAdmin, userProfile = null) {
     }
     return;
   }
-
-  if (uidEl) uidEl.textContent = user.uid;
 }
 
-function setAdminUI(isAdmin) {
+function setAdminUI() {
+  const showAdminPanels = adminUserActive && adminPanelsEnabled;
   document.querySelectorAll("[data-admin-only]").forEach((el) => {
-    if (isAdmin) {
+    if (showAdminPanels) {
       el.removeAttribute("hidden");
       el.removeAttribute("aria-hidden");
     } else {
       el.setAttribute("hidden", "");
       el.setAttribute("aria-hidden", "true");
     }
+  });
+}
+
+function loadAdminPanelsPreference() {
+  try {
+    const saved = localStorage.getItem(ADMIN_PANELS_PREF_KEY);
+    if (saved === null) return true;
+    return saved === "1";
+  } catch (err) {
+    return true;
+  }
+}
+
+function saveAdminPanelsPreference(enabled) {
+  try {
+    localStorage.setItem(ADMIN_PANELS_PREF_KEY, enabled ? "1" : "0");
+  } catch (err) {}
+}
+
+function syncAdminToggleUI() {
+  const toggleWrap = document.getElementById("profileAdminToggle");
+  const toggleBtn = document.getElementById("adminPanelsToggleBtn");
+  const toggleInput = document.getElementById("adminPanelsToggleInput");
+  if (!toggleWrap || !toggleBtn || !toggleInput) return;
+
+  if (!adminUserActive) {
+    toggleWrap.hidden = true;
+    toggleWrap.setAttribute("aria-hidden", "true");
+    return;
+  }
+
+  toggleWrap.hidden = false;
+  toggleWrap.setAttribute("aria-hidden", "false");
+  toggleInput.checked = adminPanelsEnabled;
+  toggleBtn.textContent = `Reveal Admin Panels`;
+}
+
+function initAdminPanelsToggleButton() {
+  const toggleInput = document.getElementById("adminPanelsToggleInput");
+  if (!toggleInput) return;
+
+  toggleInput.addEventListener("change", () => {
+    if (!adminUserActive) return;
+    adminPanelsEnabled = toggleInput.checked;
+    saveAdminPanelsPreference(adminPanelsEnabled);
+    setAdminUI();
+    syncAdminToggleUI();
   });
 }
 
@@ -130,13 +179,17 @@ export async function setAdminByUid(uid, meta = {}) {
 }
 
 function initAccountUI() {
-  setAdminUI(false);
+  adminUserActive = false;
+  adminPanelsEnabled = false;
+  setAdminUI();
+  syncAdminToggleUI();
 
   /* To load navbar faster */
   updateAccountUI(auth.currentUser || loadNavbarCache(), false);
 
   /* Main */
   onAuthStateChanged(auth, handleAuthChange);
+  initAdminPanelsToggleButton();
   initProfilePictureUploader();
   initDeleteAccountButton();
   initProfileLogoutButton();

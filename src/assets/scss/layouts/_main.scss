@@ -7,8 +7,10 @@ body {
 body {
   min-height: 100dvh;
   overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-#nfchMain {
-  margin-top: 12px;
+body > footer {
+  margin-top: auto;
 }

@@ -10,8 +10,7 @@
     "avatar name lastname"
     "avatar email email"
     "account-actions email email"
-    "admin-title admin-title admin-title"
-    "admin-panel admin-panel admin-panel";
+    "admin-toggle admin-toggle admin-toggle";
   gap: 0.4rem 0.55rem;
   border-radius: 14px;
   border: 1px solid #d8dee9;
@@ -52,14 +51,6 @@
   grid-area: intro;
   font-size: clamp(0.98rem, 1.1vw, 1.18rem);
   align-self: center;
-}
-
-.profile-box > h3:nth-of-type(2) {
-  grid-area: admin-title;
-  margin-top: 0.1rem;
-  padding-top: 0.3rem;
-  border-top: 1px solid #d9e2ef;
-  font-size: clamp(0.86rem, 0.95vw, 0.96rem);
 }
 
 .profile-box > p {
@@ -189,14 +180,66 @@
   min-height: 1rem;
 }
 
-.profile-box .admin-panel[data-admin-only] {
-  grid-area: admin-panel;
-  margin: 0;
-  border-radius: 12px;
+.profile-admin-toggle {
+  grid-area: admin-toggle;
+  margin-top: 0.1rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid #d9e2ef;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
 }
 
-.profile-box .admin-panel[data-admin-only] h3 {
-  margin-top: 0;
+.admin-toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-weight: 700;
+  color: #1f4e82;
+}
+
+#adminPanelsToggleInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.admin-toggle-slider {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: #c9d4e5;
+  transition: background-color 140ms ease;
+}
+
+.admin-toggle-slider::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.28);
+  transition: transform 140ms ease;
+}
+
+#adminPanelsToggleInput:checked + .admin-toggle-slider {
+  background: #1f4e82;
+}
+
+#adminPanelsToggleInput:checked + .admin-toggle-slider::after {
+  transform: translateX(20px);
+}
+
+.profile-admin-toggle p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #5b6b82;
+  text-align: center;
 }
 
 @media (max-width: 900px) {
@@ -208,8 +251,7 @@
       "name lastname"
       "email email"
       "account-actions account-actions"
-      "admin-title admin-title"
-      "admin-panel admin-panel";
+      "admin-toggle admin-toggle";
   }
 
   .profile-logout-btn {
@@ -246,8 +288,7 @@
       "lastname"
       "email"
       "account-actions"
-      "admin-title"
-      "admin-panel";
+      "admin-toggle";
   }
 
   .profile-logout-btn {

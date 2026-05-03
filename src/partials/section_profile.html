@@ -14,5 +14,12 @@
         <button id="profileDeleteAccountBtn" type="button">Delete Account</button>
         <p id="profileDeleteAccountMessage"></p>
     </div>
-    <h3 style="text-align: center;">Admin Mode : <span id="adminModeValue"></span>!</h3>
+    <div class="profile-admin-toggle" id="profileAdminToggle" hidden aria-hidden="true">
+        <label class="admin-toggle-switch" for="adminPanelsToggleInput">
+            <input id="adminPanelsToggleInput" type="checkbox" />
+            <span class="admin-toggle-slider" aria-hidden="true"></span>
+            <span id="adminPanelsToggleBtn">Reveal Admin Panels</span>
+        </label>
+        <p id="adminPanelsToggleMessage">Toggle admin panels.</p>
+    </div>
 </div>

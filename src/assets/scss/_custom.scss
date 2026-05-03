@@ -23,6 +23,28 @@
   display: none !important;
 }
 
+[data-admin-only]:not([hidden]) {
+  background: linear-gradient(165deg, #f5fff7 0%, #e9f9ee 100%) !important;
+  border-color: #b7e4c7 !important;
+}
+
+[data-admin-only]:not([hidden]) fieldset,
+[data-admin-only]:not([hidden]) .team-admin-form__category,
+[data-admin-only]:not([hidden]) .team-admin-form__category label,
+[data-admin-only]:not([hidden]) input,
+[data-admin-only]:not([hidden]) select,
+[data-admin-only]:not([hidden]) textarea {
+  background: #e3f3e8 !important;
+  border-color: #9ecfb0 !important;
+}
+
+[data-admin-only]:not([hidden]) .news-form__publish,
+[data-admin-only]:not([hidden]) button:not(.team-overlay__nav):not(.team-overlay__dock-item) {
+  background: #2f7d4f !important;
+  border-color: #2a7047 !important;
+  color: #eefaf1 !important;
+}
+
 //@include foundation-xy-grid-classes;
 @include foundation-prototype-spacing-between;
 
