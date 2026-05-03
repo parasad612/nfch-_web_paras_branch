@@ -87,54 +87,46 @@ is_homepage: true
   </div>
 
   <div class="team-browser">
-    <aside class="team-browser__sidebar">
-      <section class="team-page-title">
-        <h1>Meet Our</h1>
-      </section>
-
-      <div class="team-browser__header">
-        <h2 id="teamActiveTitle">Mens Team</h2>
-        <div class="team-switch" aria-label="Select team view">
-          <button class="team-switch__button is-active" type="button" data-team-category="mens">Mens Team</button>
-          <button class="team-switch__button" type="button" data-team-category="womens">Womens Team</button>
-          <button class="team-switch__button" type="button" data-team-category="veteran">Veteran</button>
-        </div>
+    <section class="team-page-title">
+      <h1>Meet Our</h1>
+      <h2 id="teamActiveTitle">Mens Team</h2>
+      <div class="team-tabs" aria-label="Select team view">
+        <button class="team-tab is-active" type="button" data-team-category="mens">Mens Team</button>
+        <button class="team-tab" type="button" data-team-category="womens">Womens Team</button>
+        <button class="team-tab" type="button" data-team-category="veteran">Veteran</button>
       </div>
-    </aside>
+    </section>
 
     <div id="teamOverlay" class="team-overlay team-overlay--inline" aria-hidden="false">
       <div class="team-overlay__dialog" aria-labelledby="teamOverlayName">
         <div class="team-overlay__content">
-          <div class="team-overlay__actions">
-            <button class="team-overlay__edit" type="button" id="teamOverlayEdit" hidden aria-hidden="true">Edit player</button>
-          </div>
+          <button class="team-overlay__edit" type="button" id="teamOverlayEdit" hidden aria-hidden="true">Edit player</button>
           <button class="team-overlay__nav team-overlay__nav--prev" type="button" id="teamOverlayPrev" aria-label="Previous player">
             <img class="team-overlay__nav-icon" src="{{root}}assets/img/prev.png" alt="" aria-hidden="true" />
           </button>
           <img id="teamOverlayImage" class="team-overlay__image" src="" alt="" />
           <div class="team-overlay__info">
+            <h3 id="teamOverlayName"></h3>
             <p id="teamOverlayMeta" class="team-overlay__meta"></p>
-            <div class="team-overlay__headline">
-              <div class="team-overlay__headline-copy">
-                <h3 id="teamOverlayName"></h3>
-                <div class="team-overlay__stats">
-                  <div class="team-overlay__stat">
-                    <span class="team-overlay__stat-label">Caps</span>
-                    <span id="teamOverlayCaps" class="team-overlay__stat-value"></span>
-                  </div>
-                  <div class="team-overlay__stat">
-                    <span class="team-overlay__stat-label">Debut</span>
-                    <span id="teamOverlayDebut" class="team-overlay__stat-value team-overlay__stat-value--debut"></span>
-                  </div>
-                </div>
+            <div class="team-overlay__stats">
+              <div class="team-overlay__stat">
+                <span class="team-overlay__stat-label">Caps</span>
+                <span id="teamOverlayCaps" class="team-overlay__stat-value"></span>
               </div>
-              <div class="team-overlay__kit" aria-hidden="true">
-                <img class="team-overlay__kit-image" src="{{root}}assets/img/Kit.png" alt="" />
-                <span id="teamOverlayJersey" class="team-overlay__kit-number"></span>
+              <div class="team-overlay__stat">
+                <span class="team-overlay__stat-label">Debut</span>
+                <span id="teamOverlayDebut" class="team-overlay__stat-value"></span>
+              </div>
+              <div class="team-overlay__stat team-overlay__kit-stat" aria-hidden="true">
+                <span class="team-overlay__stat-label">Jersey</span>
+                <div class="team-overlay__kit">
+                  <img class="team-overlay__kit-image" src="{{root}}assets/img/Kit.png" alt="" />
+                  <span id="teamOverlayJersey" class="team-overlay__kit-number"></span>
+                </div>
               </div>
             </div>
             <div id="teamOverlayDescriptionBlock" class="team-overlay__description-block">
-              <span class="team-overlay__stat-label">Description</span>
+              <span class="team-overlay__stat-label">Player details</span>
               <p id="teamOverlayDescription" class="team-overlay__description"></p>
             </div>
           </div>
