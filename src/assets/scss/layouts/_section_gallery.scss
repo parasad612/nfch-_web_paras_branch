@@ -224,6 +224,18 @@
   place-items: center;
   background: #fff;
   cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.gallery-modal__nav:hover:not(:disabled),
+.gallery-modal__nav:focus-visible:not(:disabled) {
+  box-shadow: 0 10px 24px rgba(8, 20, 36, 0.2);
+}
+
+.gallery-modal__nav:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.94);
+  box-shadow: 0 4px 10px rgba(8, 20, 36, 0.22) inset;
+  background: #f3f6fb;
 }
 
 .gallery-modal__nav:disabled {
