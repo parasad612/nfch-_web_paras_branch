@@ -201,6 +201,11 @@
   gap: 0.35rem;
 }
 
+.profile-admin-unlock[hidden],
+.profile-admin-toggle[hidden] {
+  display: none !important;
+}
+
 .profile-admin-unlock label {
   margin: 0;
   font-size: 0.78rem;

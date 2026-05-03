@@ -31,23 +31,23 @@ async function getUserProfileData(uid) {
 async function handleAuthChange(user) {
   /* To load navbar faster */
   saveNavbarCache(user);
-  updateAccountUI(user, false);
+  updateAccountUI(user, false, null, false);
 
   if (!user) {
     return;
   }
   try {
     const [isAdmin, userProfile] = await Promise.all([isAdminUser(user.uid), getUserProfileData(user.uid)]);
-    updateAccountUI(user, isAdmin, userProfile);
+    updateAccountUI(user, isAdmin, userProfile, true);
   } catch (err) {
     console.error("Admin check failed:", err);
-    updateAccountUI(user, false);
+    updateAccountUI(user, false, null, true);
   }
 }
 
 // Main function to update UI based on account role
 
-function updateAccountUI(user, isAdmin, userProfile = null) {
+function updateAccountUI(user, isAdmin, userProfile = null, adminCheckResolved = true) {
   const loginLink = document.querySelector(".action-pill-login");
   const loginText = document.getElementById("navLoginText") || loginLink?.querySelector("span");
   const loginAvatar = document.getElementById("navLoginAvatar");
@@ -95,7 +95,7 @@ function updateAccountUI(user, isAdmin, userProfile = null) {
   adminPanelsEnabled = adminUserActive ? loadAdminPanelsPreference() : false;
   setAdminUI();
   syncAdminToggleUI();
-  syncAdminUnlockUI(!!user);
+  syncAdminUnlockUI(!!user, adminCheckResolved);
   if (!user) {
     const page = location.pathname
       .replace(/\/$/, "")
@@ -109,7 +109,7 @@ function updateAccountUI(user, isAdmin, userProfile = null) {
   }
 }
 
-function syncAdminUnlockUI(isLoggedIn) {
+function syncAdminUnlockUI(isLoggedIn, adminCheckResolved = true) {
   const wrap = document.getElementById("profileAdminUnlock");
   const message = document.getElementById("profileAdminUnlockMessage");
   const passwordInput = document.getElementById("profileAdminPasswordInput");
@@ -125,7 +125,7 @@ function syncAdminUnlockUI(isLoggedIn) {
     return;
   }
 
-  if (adminUserActive) {
+  if (adminUserActive || !adminCheckResolved) {
     wrap.hidden = true;
     wrap.setAttribute("aria-hidden", "true");
     message.textContent = "";
@@ -273,7 +273,7 @@ function initAccountUI() {
   syncAdminToggleUI();
 
   /* To load navbar faster */
-  updateAccountUI(auth.currentUser || loadNavbarCache(), false);
+  updateAccountUI(auth.currentUser || loadNavbarCache(), false, null, false);
 
   /* Main */
   onAuthStateChanged(auth, handleAuthChange);
