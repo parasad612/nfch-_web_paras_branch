@@ -14,6 +14,10 @@
         <label for="galleryYoutubeUrl">YouTube video URL</label>
         <input id="galleryYoutubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
 
+        <label for="galleryTaggedPlayers">Tag players in this media</label>
+        <select id="galleryTaggedPlayers" multiple size="1" aria-describedby="galleryTaggedPlayersHint"></select>
+        <p id="galleryTaggedPlayersHint" class="gallery-form__hint">Hold Ctrl (Windows) or Cmd (Mac) to tag multiple players.</p>
+
         <button id="galleryUploadBtn" class="news-form__publish" type="button">Publish media</button>
         <p id="galleryUploadMessage"></p>
       </div>
@@ -33,67 +37,4 @@
   </template>
 </section>
 
-<div id="galleryModal" class="gallery-modal" hidden aria-hidden="true">
-  <div class="gallery-modal__backdrop" data-gallery-close="1"></div>
-  <div class="gallery-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
-    <div class="gallery-modal__actions">
-      <button
-        id="galleryModalRemoveBtn"
-        class="gallery-modal__remove"
-        type="button"
-        hidden
-        aria-hidden="true"
-      >
-        Remove media
-      </button>
-      <button id="galleryModalCloseBtn" class="gallery-modal__close" type="button" aria-label="Close media dialog">
-        Close
-      </button>
-    </div>
-    <div class="gallery-modal__content">
-      <section class="gallery-modal__main">
-        <button class="gallery-modal__nav gallery-modal__nav--prev" type="button" id="galleryModalPrevBtn" aria-label="Previous media">
-          <img class="gallery-modal__nav-icon" src="{{root}}assets/img/prev.png" alt="" aria-hidden="true" />
-        </button>
-        <figure class="gallery-modal__media-wrap">
-          <img id="galleryModalImage" class="gallery-modal__image" src="" alt="" loading="lazy" />
-          <iframe
-            id="galleryModalVideo"
-            class="gallery-modal__video"
-            src=""
-            title="Gallery video"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            hidden
-            aria-hidden="true"
-          ></iframe>
-          <figcaption class="gallery-modal__caption">
-            <p id="galleryModalMeta"></p>
-          </figcaption>
-        </figure>
-        <button class="gallery-modal__nav gallery-modal__nav--next" type="button" id="galleryModalNextBtn" aria-label="Next media">
-          <img class="gallery-modal__nav-icon" src="{{root}}assets/img/next.png" alt="" aria-hidden="true" />
-        </button>
-      </section>
-
-      <aside class="gallery-modal__side">
-        {{> reactions_panel
-          reaction_block_class="gallery-modal__reactions"
-          like_btn_id="galleryLikeBtn"
-          like_label_id="galleryLikeLabel"
-          like_count_id="galleryLikeCount"
-          message_id="galleryReactionMessage"
-          login_hint_id="galleryLoginHint"
-          comments_heading="Comments"
-          comments_id="galleryComments"
-          comment_input_id="galleryCommentInput"
-          comment_btn_id="galleryCommentBtn"
-          comment_placeholder="Write a comment..."
-          comment_button_label="Post Comment"
-        }}
-      </aside>
-    </div>
-  </div>
-</div>
+{{> gallery_modal }}

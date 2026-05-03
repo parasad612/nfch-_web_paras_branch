@@ -414,7 +414,7 @@ if (page === 'news' || page === 'news_article') {
   import('./news').catch((err) => console.error('Failed to load news module', err));
 }
 
-if (page === 'gallery') {
+if (page === 'gallery' || page === 'team') {
   import('./gallery').catch((err) => console.error('Failed to load gallery module', err));
 }
 

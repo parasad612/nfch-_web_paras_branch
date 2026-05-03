@@ -135,8 +135,14 @@ is_homepage: true
         <div id="teamOverlayDescriptionBlock" class="team-overlay__description-block">
           <span class="team-overlay__stat-label">Player details</span>
           <p id="teamOverlayDescription" class="team-overlay__description"></p>
+          <div id="teamOverlayTaggedMediaBlock" class="team-overlay__tagged-media-block" hidden>
+            <span class="team-overlay__stat-label">Gallery</span>
+            <div id="teamOverlayTaggedMedia" class="team-overlay__tagged-media" aria-live="polite"></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+{{> gallery_modal }}

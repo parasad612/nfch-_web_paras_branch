@@ -178,6 +178,9 @@
       color: #e6edf7;
       transform: translateY(-1px);
     }
+    &.is-current > a:after {
+      transform: translateX(-50%) scaleX(1);
+    }
     > a:hover,
     > a:focus-visible {
       &:after {

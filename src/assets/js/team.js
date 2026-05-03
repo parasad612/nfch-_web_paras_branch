@@ -16,6 +16,7 @@ const TEAM_LABELS = {
   veteran: "Veteran"
 };
 const FALLBACK_IMAGE = "assets/img/logo_new.png";
+const MEDIA_COLLECTION = "galleryMedia";
 const ADMIN_PANELS_PREF_KEY = "nfch_admin_panels_enabled";
 
 const dom = {};
@@ -24,6 +25,7 @@ let initialized = false;
 let activeCategory = "mens";
 let activeOverlayIndex = -1;
 let editingPlayer = null;
+let taggedMediaRenderToken = 0;
 const teamRows = {
   mens: [],
   womens: [],
@@ -95,9 +97,64 @@ function cacheDom() {
   dom.overlayJersey = document.getElementById("teamOverlayJersey");
   dom.overlayDescriptionBlock = document.getElementById("teamOverlayDescriptionBlock");
   dom.overlayDescription = document.getElementById("teamOverlayDescription");
+  dom.overlayTaggedMediaBlock = document.getElementById("teamOverlayTaggedMediaBlock");
+  dom.overlayTaggedMedia = document.getElementById("teamOverlayTaggedMedia");
   dom.overlayPrev = document.getElementById("teamOverlayPrev");
   dom.overlayNext = document.getElementById("teamOverlayNext");
   dom.overlayEdit = document.getElementById("teamOverlayEdit");
+}
+
+async function renderTaggedMediaForPlayer(playerId) {
+  if (!dom.overlayTaggedMedia || !dom.overlayTaggedMediaBlock || !playerId) return;
+  const currentToken = ++taggedMediaRenderToken;
+  dom.overlayTaggedMedia.innerHTML = "";
+  dom.overlayTaggedMediaBlock.hidden = true;
+  try {
+    const snapshot = await getDocs(query(collection(db, MEDIA_COLLECTION), orderBy("createdAt", "desc")));
+    if (currentToken !== taggedMediaRenderToken) return;
+
+    const rows = snapshot.docs
+      .map((row) => ({ id: row.id, ...row.data() }))
+      .filter((item) => Array.isArray(item.taggedPlayerIds) && item.taggedPlayerIds.includes(playerId));
+
+    if (!rows.length) return;
+
+    const fragment = document.createDocumentFragment();
+    rows.forEach((item) => {
+      const isVideo = item.mediaType === "youtube";
+      const previewUrl = (isVideo ? item.thumbnailUrl || FALLBACK_IMAGE : item.imageUrl || "").trim();
+      if (!previewUrl) return;
+
+      const card = document.createElement("article");
+      const trigger = document.createElement("button");
+      const image = document.createElement("img");
+
+      card.className = `gallery-card${isVideo ? " gallery-card--video" : ""} team-overlay__tagged-media-item`;
+      trigger.className = "gallery-card__trigger";
+      trigger.type = "button";
+      trigger.setAttribute("aria-label", isVideo ? "Open tagged gallery video" : "Open tagged gallery photo");
+      trigger.addEventListener("click", () => {
+        document.dispatchEvent(new CustomEvent("open-gallery-media", {
+          detail: { mediaId: item.id }
+        }));
+      });
+
+      image.className = "gallery-card__image team-overlay__tagged-media-image";
+      image.src = previewUrl;
+      image.alt = isVideo ? "Tagged gallery video thumbnail" : "Tagged gallery photo";
+      image.loading = "lazy";
+
+      trigger.appendChild(image);
+      card.appendChild(trigger);
+      fragment.appendChild(card);
+    });
+
+    if (!fragment.childNodes.length) return;
+    dom.overlayTaggedMedia.appendChild(fragment);
+    dom.overlayTaggedMediaBlock.hidden = false;
+  } catch (err) {
+    console.error(err);
+  }
 }
 
 function selectedCategory() {
@@ -171,6 +228,8 @@ function renderPlayers() {
     setText(dom.overlayJersey, "--");
     setText(dom.overlayDescription, "");
     if (dom.overlayDescriptionBlock) dom.overlayDescriptionBlock.hidden = true;
+    if (dom.overlayTaggedMediaBlock) dom.overlayTaggedMediaBlock.hidden = true;
+    if (dom.overlayTaggedMedia) dom.overlayTaggedMedia.innerHTML = "";
     if (dom.overlayPrev) dom.overlayPrev.disabled = true;
     if (dom.overlayNext) dom.overlayNext.disabled = true;
     return;
@@ -233,9 +292,10 @@ function showOverlayPlayer(index) {
   setText(dom.overlayDescription, row.description || "");
   if (dom.overlayDescriptionBlock) {
     const hasDescription = Boolean(row.description && row.description.trim());
-    dom.overlayDescriptionBlock.hidden = !hasDescription;
+    dom.overlayDescriptionBlock.hidden = false;
     dom.overlay?.classList.toggle("has-description", hasDescription);
   }
+  renderTaggedMediaForPlayer(row.id).catch(console.error);
   if (dom.overlayEdit) {
     const showAdminControls = canShowAdminControls();
     dom.overlayEdit.hidden = !showAdminControls;

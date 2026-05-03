@@ -29,6 +29,16 @@ import {
 
 const ADMIN_COLLECTION = "admins";
 const MEDIA_COLLECTION = "galleryMedia";
+const TEAM_COLLECTIONS = {
+  mens: "mensTeamPlayers",
+  womens: "womensTeamPlayers",
+  veteran: "veteranTeamPlayers"
+};
+const TEAM_LABELS = {
+  mens: "Mens",
+  womens: "Womens",
+  veteran: "Veteran"
+};
 const FALLBACK_IMAGE = "assets/img/logo_new.png";
 const ADMIN_PANELS_PREF_KEY = "nfch_admin_panels_enabled";
 
@@ -38,6 +48,7 @@ let activeMediaIndex = -1;
 let activeIsAdmin = false;
 let initialized = false;
 let galleryItems = [];
+const playerIndex = new Map();
 
 function pageName() {
   return (
@@ -84,12 +95,14 @@ function cacheDom() {
   dom.uploadMessage = document.getElementById("galleryUploadMessage");
   dom.uploadFile = document.getElementById("galleryFile");
   dom.uploadYoutubeUrl = document.getElementById("galleryYoutubeUrl");
+  dom.uploadTaggedPlayers = document.getElementById("galleryTaggedPlayers");
 
   dom.modal = document.getElementById("galleryModal");
   dom.modalImage = document.getElementById("galleryModalImage");
   dom.modalVideo = document.getElementById("galleryModalVideo");
   dom.modalTitle = document.getElementById("galleryModalTitle");
   dom.modalMeta = document.getElementById("galleryModalMeta");
+  dom.modalTags = document.getElementById("galleryModalTags");
   dom.modalClose = document.getElementById("galleryModalCloseBtn");
   dom.modalRemove = document.getElementById("galleryModalRemoveBtn");
   dom.modalPrev = document.getElementById("galleryModalPrevBtn");
@@ -107,6 +120,46 @@ function cacheDom() {
 
 function setReactionMessage(text, isError = false) {
   setPanelMessage(dom.reactionMessage, text, isError);
+}
+
+function selectedTaggedPlayerIds() {
+  if (!dom.uploadTaggedPlayers) return [];
+  return Array.from(dom.uploadTaggedPlayers.selectedOptions)
+    .map((opt) => opt.value)
+    .filter(Boolean);
+}
+
+async function loadPlayersForTagging() {
+  playerIndex.clear();
+  const tasks = Object.entries(TEAM_COLLECTIONS).map(async ([category, collectionName]) => {
+    const snapshot = await getDocs(collection(db, collectionName));
+    snapshot.forEach((row) => {
+      const data = row.data() || {};
+      const name = (data.name || "").trim() || "Unnamed player";
+      playerIndex.set(row.id, {
+        id: row.id,
+        name,
+        category,
+        label: `${name} (${TEAM_LABELS[category] || category})`
+      });
+    });
+  });
+  await Promise.all(tasks);
+
+  if (!dom.uploadTaggedPlayers) return;
+  const selected = new Set(selectedTaggedPlayerIds());
+  dom.uploadTaggedPlayers.innerHTML = "";
+  const fragment = document.createDocumentFragment();
+  Array.from(playerIndex.values())
+    .sort((a, b) => a.name.localeCompare(b.name, "en"))
+    .forEach((player) => {
+      const option = document.createElement("option");
+      option.value = player.id;
+      option.textContent = player.label;
+      option.selected = selected.has(player.id);
+      fragment.appendChild(option);
+    });
+  dom.uploadTaggedPlayers.appendChild(fragment);
 }
 
 function getYouTubeVideoId(rawUrl) {
@@ -308,6 +361,14 @@ async function openMediaModal(mediaId) {
 
   setText(dom.modalTitle, showVideo ? "Video" : showImage ? "Photo" : "Media");
   setText(dom.modalMeta, `Uploaded ${formatReactionDate(data?.createdAt)} by ${data?.authorName || "Admin"}`);
+  if (dom.modalTags) {
+    const tagIds = Array.isArray(data?.taggedPlayerIds) ? data.taggedPlayerIds : [];
+    const tags = tagIds
+      .map((id) => playerIndex.get(id)?.name || "")
+      .filter(Boolean);
+    setText(dom.modalTags, tags.length ? `Tagged: ${tags.join(", ")}` : "");
+    dom.modalTags.hidden = !tags.length;
+  }
   if (dom.modalPrev) dom.modalPrev.disabled = galleryItems.length <= 1;
   if (dom.modalNext) dom.modalNext.disabled = galleryItems.length <= 1;
 
@@ -345,19 +406,19 @@ async function openMediaModal(mediaId) {
 
 function renderGallery(items) {
   if (!dom.list || !dom.template || !dom.listMessage) return;
-  galleryItems = items.filter((item) => {
+  const visibleItems = items.filter((item) => {
     const isVideo = item.mediaType === "youtube";
     const previewUrl = (isVideo ? item.thumbnailUrl || FALLBACK_IMAGE : item.imageUrl || "").trim();
     return !!previewUrl;
   });
   dom.list.innerHTML = "";
-  if (!galleryItems.length) {
+  if (!visibleItems.length) {
     setText(dom.listMessage, "No media available yet.");
     return;
   }
 
   const fragment = document.createDocumentFragment();
-  galleryItems.forEach((item) => {
+  visibleItems.forEach((item) => {
     const isVideo = item.mediaType === "youtube";
     const previewUrl = (isVideo ? item.thumbnailUrl || FALLBACK_IMAGE : item.imageUrl || "").trim();
 
@@ -374,7 +435,7 @@ function renderGallery(items) {
   });
 
   dom.list.appendChild(fragment);
-  setText(dom.listMessage, `${galleryItems.length} item(s)`);
+  setText(dom.listMessage, `${visibleItems.length} item(s)`);
 }
 
 function stepMedia(step) {
@@ -389,7 +450,8 @@ async function loadGallery() {
   try {
     const q = query(collection(db, MEDIA_COLLECTION), orderBy("createdAt", "desc"));
     const snapshot = await getDocs(q);
-    renderGallery(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })));
+    galleryItems = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+    renderGallery(galleryItems);
   } catch (err) {
     console.error(err);
     setText(dom.listMessage, "Could not load gallery media.");
@@ -403,6 +465,7 @@ async function uploadPhoto() {
   if (!activeIsAdmin) return setText(dom.uploadMessage, "Only admins can upload media.");
   const file = dom.uploadFile.files?.[0];
   const youtubeUrl = dom.uploadYoutubeUrl.value.trim();
+  const taggedPlayerIds = selectedTaggedPlayerIds();
   if (!file && !youtubeUrl) return setText(dom.uploadMessage, "Add a photo file or a YouTube URL.");
   if (file && youtubeUrl) return setText(dom.uploadMessage, "Use either photo upload or YouTube URL, not both.");
 
@@ -414,6 +477,7 @@ async function uploadPhoto() {
       await addDoc(collection(db, MEDIA_COLLECTION), {
         mediaType: "image",
         imageUrl,
+        taggedPlayerIds,
         authorUid: user.uid,
         authorName: user.displayName || user.email || "Admin",
         createdAt: serverTimestamp()
@@ -424,6 +488,7 @@ async function uploadPhoto() {
       if (!videoData) return setText(dom.uploadMessage, "Enter a valid YouTube video URL.");
       await addDoc(collection(db, MEDIA_COLLECTION), {
         ...videoData,
+        taggedPlayerIds,
         authorUid: user.uid,
         authorName: user.displayName || user.email || "Admin",
         createdAt: serverTimestamp()
@@ -433,6 +498,11 @@ async function uploadPhoto() {
 
     dom.uploadFile.value = "";
     dom.uploadYoutubeUrl.value = "";
+    if (dom.uploadTaggedPlayers) {
+      Array.from(dom.uploadTaggedPlayers.options).forEach((opt) => {
+        opt.selected = false;
+      });
+    }
     await loadGallery();
   } catch (err) {
     console.error(err);
@@ -444,6 +514,7 @@ async function uploadPhoto() {
 
 async function syncAuthState() {
   activeIsAdmin = await isAdminUser(auth.currentUser?.uid);
+  await loadPlayersForTagging();
   await loadGallery();
   if (activeMediaId) await openMediaModal(activeMediaId);
 }
@@ -462,6 +533,11 @@ function bindEvents() {
     if (event.key === "ArrowLeft" && dom.modal?.classList.contains("is-open")) stepMedia(-1);
     if (event.key === "ArrowRight" && dom.modal?.classList.contains("is-open")) stepMedia(1);
   });
+  document.addEventListener("open-gallery-media", (event) => {
+    const mediaId = event?.detail?.mediaId;
+    if (!mediaId) return;
+    openMediaModal(mediaId).catch(console.error);
+  });
   onAuthStateChanged(auth, () => {
     syncAuthState().catch(console.error);
   });
@@ -469,7 +545,7 @@ function bindEvents() {
 
 function initGallery() {
   if (initialized) return;
-  if (!["gallery", "gallery.html"].includes(pageName())) return;
+  if (!["gallery", "gallery.html", "team", "team.html"].includes(pageName())) return;
   initialized = true;
   cacheDom();
   bindEvents();
