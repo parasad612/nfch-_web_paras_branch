@@ -1,0 +1,9 @@
+<button
+  {{#if id}}id="{{id}}"{{/if}}
+  class="overlay-close{{#if class}} {{class}}{{/if}}"
+  type="button"
+  aria-label="{{aria_label}}"
+  {{#if data_attr}}data-{{data_attr}}{{/if}}
+>
+  <span aria-hidden="true">X</span>
+</button>
